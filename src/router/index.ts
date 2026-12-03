@@ -260,7 +260,15 @@ const router = createRouter({
     {
       path: "/signin",
       name: "signin",
-      component: () => import("../views/admin-views/SignInView.vue"),
+      redirect: (to) => {
+        const query = { ...(to.query as Record<string, any>) };
+        const hasInvite = query.invite || query.invite_token || query.inviteToken;
+        if (!hasInvite) {
+          query.signin = "admin";
+          query.tab = "signIn";
+        }
+        return { path: "/home", query };
+      },
     },
     {
       path: "/forgotpassword",

@@ -1,0 +1,31 @@
+VAPTFIX Teams app — update and revalidation process
+
+This note is the process for every later Store update. Writing this note does not submit an update. Do not click Submit or Distribute while preparing this document.
+
+Current package version: 1.0.3
+The only person allowed to click Submit in Partner Center: Ashish Sharma
+
+Steps
+
+1. Change the app, then rebuild the package.
+   Make the product change first. Build a new app package from that change. Do not upload a package that still contains the old change.
+
+2. Validate the package in the Teams Developer Portal.
+   Open https://dev.teams.microsoft.com and run validation (checklist item 9.2).
+   The validation report must show 0 errors before the package can go further.
+   Do not click Distribute on this screen.
+
+3. Increase the version number.
+   Each Store update must use a version higher than the version already in the package (checklist item 4.10).
+   The current package is 1.0.3. The next update must be 1.0.4 or higher.
+   Do not reuse 1.0.3.
+
+4. Submit the package in Partner Center.
+   Upload that same validated package to the existing VAPTFIX offer.
+   Only Ashish Sharma may click Submit.
+   Submit only when a real update is ready. Do not submit as part of writing this note.
+
+5. Smoke-test after release.
+   After Microsoft releases the update, open VAPTFIX in Teams.
+   Open the dashboard and open one finding.
+   Both must open. If either fails, treat the update as failed and do not send another package until it is fixed.
