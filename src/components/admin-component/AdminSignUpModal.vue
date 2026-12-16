@@ -735,9 +735,6 @@ export default {
       this.$emit('close');
       this.$emit('open-signin');
     },
-    getAdminId() {
-      return this.authStore.resolveAdminId();
-    },
     ensureAuthSessionFromOAuth(payload = null) {
       try {
         return this.authStore.hydrateAuthSessionFromOAuth(payload);
@@ -831,8 +828,7 @@ export default {
       try {
         const redirectUri = `${window.location.origin}/microsoft/callback`;
         const inviteToken = this.signupInviteToken || null;
-        const adminId = inviteToken ? null : this.getAdminId();
-        const res = await this.authStore.getMicrosoftOAuthUrl(redirectUri, adminId, inviteToken);
+        const res = await this.authStore.getMicrosoftOAuthUrl(redirectUri, null, inviteToken);
         if (res.status && res.data.auth_url) {
           openTeamsOAuthPopup(res.data.auth_url);
         } else {
@@ -945,8 +941,7 @@ export default {
       if (this.isSlackDisabled && !this.slackConnected) return;
       try {
         const inviteToken = this.signupInviteToken || null;
-        const adminId = inviteToken ? null : this.getAdminId();
-        const res = await this.authStore.getSlackOAuthUrl(this.backendBase, adminId, inviteToken);
+        const res = await this.authStore.getSlackOAuthUrl(this.backendBase, null, inviteToken);
 
         if (res.status && res.data?.auth_url) {
           const width = 1000;
