@@ -76,6 +76,11 @@ const router = createRouter({
       component: () => import("../views/admin-views/HowVaptfixWorksView.vue"),
     },
     {
+      path: "/our-team",
+      name: "our-team",
+      component: () => import("../views/admin-views/OurTeamView.vue"),
+    },
+    {
       path: "/nvidia-inception",
       name: "nvidia-inception",
       component: () => import("../views/admin-views/NvidiaInceptionView.vue"),
@@ -582,7 +587,8 @@ const router = createRouter({
       to.path === "/admindashboardonboarding" ||
       to.path === "/webinarform-thankyou" ||
       to.path === "/webinarform" ||
-      to.path === "/how-vaptfix-works"
+      to.path === "/how-vaptfix-works" ||
+      to.path === "/our-team"
     ) {
       return new Promise((resolve) => {
         setTimeout(() => resolve({ top: 0, left: 0 }), 0);
@@ -660,7 +666,7 @@ router.beforeEach(async (to, from, next) => {
   const isPublicMarketing =
     to.path === "/" || to.path === "/home" || to.path === "/features" ||
     to.path === "/integrations" || to.path === "/security" || to.path === "/how-vaptfix-works" ||
-    to.path === "/nvidia-inception";
+    to.path === "/nvidia-inception" || to.path === "/our-team";
 
   // Typed URL / refresh (no previous in-app route). Stay on the last real page.
   // Deep links (Teams / Slack / email) skip this lock and use token auth only.

@@ -52,6 +52,17 @@
                 How VAPTFIX Works
               </router-link>
             </li>
+            <li class="nav-item">
+              <router-link
+                to="/our-team"
+                class="nav-link text-white text-decoration-none"
+                :class="{ 'nav-link-current': $route.path === '/our-team' }"
+                style="font-size: 1rem;"
+                :aria-current="$route.path === '/our-team' ? 'page' : undefined"
+              >
+                Our Team
+              </router-link>
+            </li>
             <li class="nav-item dropdown">
               <a
                 class="nav-link dropdown-toggle text-white text-decoration-none"
