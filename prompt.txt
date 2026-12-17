@@ -1,1 +1,3 @@
-esa kro home par dev par google chat ka jo integration kioya hai vo google chat hta do abhi
+vaptfix-team-page (2)
+
+ye new page hai our team ka html to old jo dala hai uske jagah bss ye same integrate krdo view me old vala replace krke okay
