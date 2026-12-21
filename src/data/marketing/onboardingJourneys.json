@@ -1,0 +1,600 @@
+{
+  "email": {
+    "title": "From Sign-Up to Full Access",
+    "intro": "Admin signs up directly on the VAPTFIX website using their company email address and a password. Five clear steps take the admin from registration to full dashboard access.",
+    "badge": "",
+    "parts": [
+      {
+        "name": "",
+        "note": "",
+        "steps": [
+          {
+            "t": "Sign-Up & Sign-In",
+            "d": "Admin arrives at the VAPTFIX website and clicks \"Get Started.\" Enters company email, sets a password and confirms it, then signs in. At this stage also, the admin can choose a plan based on their requirements before proceeding to the Upload Report page.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Report Submission",
+            "d": "Admin chooses one of two paths to get a VA report into the system:",
+            "tag": "",
+            "chips": [],
+            "paths": [
+              {
+                "t": "PATH A — UPLOAD EXISTING REPORT",
+                "d": "Admin uploads an existing VA report on the website. Accepted today: Nessus files, AWS Security Hub exports, and custom assessment files. There is no separate live connector for other scanners. The system reads the assets in the file and sets the plan from that count.",
+                "chips": [
+                  "Nessus",
+                  "AWS Security Hub",
+                  "Custom assessment"
+                ]
+              },
+              {
+                "t": "PATH B — PROVIDE SCOPE",
+                "d": "Admin provides the required scope by entering the IP ranges/assets, and they are then assessed using Nessus or equivalent tools. The generated report is uploaded into the backend. The applicable plan is determined based on the total number of IPs/assets provided in the scope.",
+                "chips": [
+                  "Internal IP",
+                  "External IP",
+                  "Web App",
+                  "Mobile App"
+                ]
+              }
+            ],
+            "opt": ""
+          },
+          {
+            "t": "Add Users",
+            "d": "Admin lands on the Add Users page and adds users to the workspace. The teams visible are based on the selected plan. On Freemium, only the team with the maximum number of assets is visible; Premium and Enterprise provide access to all four teams.",
+            "tag": "",
+            "chips": [
+              "Network Security",
+              "Configuration Management",
+              "Architecture Flaw",
+              "Patch Management"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Risk Criteria",
+            "d": "Admin lands on the Risk Criteria page and completes a one-time setup defining four risk criteria: Critical, High, Medium, and Low.",
+            "tag": "",
+            "chips": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Onboarding Complete",
+            "d": "Once risk criteria are submitted, the admin is fully onboarded and can begin using VAPTFIX — dashboard, vulnerability tracking, fix management, and team collaboration are all live.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      }
+    ],
+    "cta": "Get Started with Email",
+    "channels": []
+  },
+  "slack": {
+    "title": "Slack Onboarding Flow",
+    "intro": "The Slack journey follows the same onboarding logic, delivered through interactive Slack cards within the workspace.",
+    "badge": "Sign up with Slack and run remediation from cards in the workspace: assign a finding, approve a step, and close it with the audit record attached. The Slack app is available for that workflow. The Slack Marketplace listing is in review.",
+    "parts": [
+      {
+        "name": "Connect your Slack workspace",
+        "note": "Already have a Slack workspace? Skip steps 5 and 6.",
+        "steps": [
+          {
+            "t": "Sign up with Slack",
+            "d": "On VAPTFIX.ai, open Get Started and click Sign up with Slack.",
+            "tag": "VAPTFIX",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Choose Workspace",
+            "d": "Pick a workspace you are signed in to, or create a new one.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Enter Email",
+            "d": "Enter your work email, or continue with Google, Microsoft or Apple.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Verify Code",
+            "d": "Enter the 6-digit code Slack sends to your email.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Name Workspace",
+            "d": "Name your new workspace and finish the quick setup.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": "New users only"
+          },
+          {
+            "t": "Close Slack Window",
+            "d": "Your workspace is ready. Close the Slack window and return to VAPTFIX.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": "New users only"
+          },
+          {
+            "t": "Sign up with Slack Again",
+            "d": "In the Get Started modal, click Sign up with Slack once more.",
+            "tag": "VAPTFIX",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Select & Allow",
+            "d": "Select your workspace and click Allow to install the VAPTFIX app.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Verify Code Again",
+            "d": "Enter the new 6-digit code Slack emails you to confirm the install.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Land in Slack",
+            "d": "VAPTFIX creates your channels and opens the admin dashboard.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ],
+        "channels": [
+          "🔒 VAPTFIX-admin-dashboard",
+          "# VAPTFIX-network-security-team",
+          "# VAPTFIX-configuration-management-team",
+          "# VAPTFIX-architectural-flaws-team",
+          "# VAPTFIX-patch-management-team"
+        ],
+        "chTitle": "CHANNELS CREATED FOR YOU"
+      },
+      {
+        "name": "Onboard inside Slack",
+        "note": "",
+        "steps": [
+          {
+            "t": "Welcome Card",
+            "d": "VAPTFIX posts a Welcome Card in the Slack workspace confirming the Admin role. The admin is then prompted to begin onboarding by uploading a VA report or providing the required scope.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Report Submission",
+            "d": "Admin chooses one of two paths through Slack cards:",
+            "tag": "",
+            "chips": [],
+            "paths": [
+              {
+                "t": "PATH A — UPLOAD REPORT CARD",
+                "d": "Admin uploads an existing VA report directly in Slack. Accepted today: Nessus files, AWS Security Hub exports, and custom assessment files. There is no separate live connector for other scanners.",
+                "chips": [
+                  "Nessus",
+                  "AWS Security Hub",
+                  "Custom assessment"
+                ]
+              },
+              {
+                "t": "PATH B — PROVIDE SCOPE CARD",
+                "d": "Enter Internal assets, External assets, Web Apps, and Mobile Apps directly in the Slack card. VAPTFIX runs the scans and uploads the report to the backend.",
+                "chips": [
+                  "Internal IP",
+                  "External IP",
+                  "Web App",
+                  "Mobile App"
+                ]
+              }
+            ],
+            "opt": ""
+          },
+          {
+            "t": "Plan Limit Check",
+            "d": "If the selected plan's limits are exceeded, the Plan Limit Card will appear automatically in Slack. The Admin can either upgrade to Premium/Enterprise, which redirects to the VAPTFIX website, or adjust the scope to remain within the selected plan's limits.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": "Conditional"
+          },
+          {
+            "t": "Add Users Card",
+            "d": "Admin adds team members directly from Slack. The teams visible are based on the selected plan. On Freemium, only the team with the maximum number of assets is visible; Premium and Enterprise provide access to all four teams.",
+            "tag": "",
+            "chips": [
+              "Network Security",
+              "Configuration Management",
+              "Architecture Flaw",
+              "Patch Management"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Risk Criteria Form",
+            "d": "A one-time fillable form opens to define four risk criteria: Critical, High, Medium, and Low. These criteria establish the organisation’s vulnerability scoring baseline.",
+            "tag": "",
+            "chips": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Workspace Set Up",
+            "d": "Once the risk criteria are submitted, the workspace is fully set up. A final Slack card confirms onboarding is complete and provides a link to the live VAPTFIX dashboard.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Onboarding Complete",
+            "d": "A final Slack card confirms your workspace is fully set up. A link to the live VAPTFIX dashboard is provided directly in the card.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      },
+      {
+        "name": "Offboard: remove VAPTFIX from Slack",
+        "note": "Uninstalling only disconnects Slack. Your VAPTFIX data stays safe unless you confirm deletion from the email.",
+        "steps": [
+          {
+            "t": "Open Admin Tools",
+            "d": "In Slack, click Admin in the sidebar and open Apps & workflows.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Find VAPTFIX",
+            "d": "Under Installed apps, click ••• next to VAPTFIX and choose Uninstall.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Confirm Uninstall",
+            "d": "Tick \"I want to uninstall VAPTFIX from my team\" and click Uninstall.",
+            "tag": "SLACK",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Removal Email",
+            "d": "VAPTFIX emails you that Slack is disconnected. Your data is still safe.",
+            "tag": "EMAIL",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Delete Account",
+            "d": "Click the delete button within 48 hours to erase your account. This cannot be undone.",
+            "tag": "EMAIL",
+            "chips": [],
+            "paths": [],
+            "opt": "Optional"
+          },
+          {
+            "t": "Deletion Confirmed",
+            "d": "A page confirms your VAPTFIX account and all its data are permanently deleted.",
+            "tag": "VAPTFIX",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      }
+    ],
+    "cta": "Sign in with Slack"
+  },
+  "teams": {
+    "title": "Microsoft Teams Onboarding Flow",
+    "intro": "The MS Teams journey mirrors the Slack journey exactly. The VAPTFIX bot posts Adaptive Cards inside a Teams chat or channel. Richer views like Add Users can use a Teams Tab.",
+    "badge": "Sign up with Microsoft Teams and use the same remediation cards inside Teams: the plan, the approval, and the closure stay on the finding. The Microsoft Teams Marketplace listing is in review.",
+    "parts": [
+      {
+        "name": "Connect Microsoft Teams",
+        "note": "One pass only: no need to close the window and sign up again like Slack.",
+        "steps": [
+          {
+            "t": "Sign up with Microsoft Teams",
+            "d": "On VAPTFIX.ai, open Get Started and click Sign up with Microsoft Teams.",
+            "tag": "VAPTFIX",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Pick an Account",
+            "d": "Choose your signed-in work account, or click Use another account.",
+            "tag": "MICROSOFT",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Approve Sign-in",
+            "d": "Open Microsoft Authenticator and enter the number shown to approve the request.",
+            "tag": "MICROSOFT",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Open Microsoft Teams",
+            "d": "Click Open Microsoft Teams for the desktop app, or Cancel to stay in the browser.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Choose App or Web",
+            "d": "Click Launch it now for the desktop app, or Use the web app instead.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Land in Teams",
+            "d": "VAPTFIX creates your channels and opens the VAPTFIX admin dashboard channel.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ],
+        "channels": [
+          "# VAPTFIX admin dashboard",
+          "# VAPTFIX Network Security team",
+          "# VAPTFIX Configuration Management team",
+          "# VAPTFIX Architectural Flaws team",
+          "# VAPTFIX patch management team"
+        ],
+        "chTitle": "CHANNELS CREATED IN THE VAPTFIX TEAM"
+      },
+      {
+        "name": "Onboard inside Microsoft Teams",
+        "note": "",
+        "steps": [
+          {
+            "t": "Welcome Adaptive Card",
+            "d": "VAPTFIX bot posts a Welcome Adaptive Card on install inside your Teams chat or channel. Confirms Admin role and presents a CTA to begin onboarding.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Report Submission",
+            "d": "Choose one of two paths via Teams Adaptive Cards:",
+            "tag": "",
+            "chips": [],
+            "paths": [
+              {
+                "t": "PATH A — UPLOAD REPORT CARD",
+                "d": "Upload an existing VA report via the Teams card. Accepted today: Nessus files, AWS Security Hub exports, and custom assessment files. There is no separate live connector for other scanners.",
+                "chips": [
+                  "Nessus",
+                  "AWS Security Hub",
+                  "Custom assessment"
+                ]
+              },
+              {
+                "t": "PATH B — PROVIDE SCOPE CARD",
+                "d": "Enter asset scope in the Teams Adaptive Card — Internal IPs, External IPs, Web Apps, Mobile Apps. VAPTFIX runs the assessment and uploads the report.",
+                "chips": [
+                  "Internal IP",
+                  "External IP",
+                  "Web App",
+                  "Mobile App"
+                ]
+              }
+            ],
+            "opt": ""
+          },
+          {
+            "t": "Plan Limit Check",
+            "d": "If the selected plan's limits are exceeded, the Plan Limit Adaptive Card will appear automatically in Teams. The Admin can choose one of the following options: Upgrade Plan — upgrade to Premium/Enterprise and continue via the VAPTFIX website; or Edit Scope — adjust the assessment scope to remain within the limits of the selected plan.",
+            "tag": "",
+            "chips": [
+              "Upgrade Plan",
+              "Edit Scope"
+            ],
+            "paths": [],
+            "opt": "Conditional"
+          },
+          {
+            "t": "Add Users",
+            "d": "The Add Users Card or Teams Tab appears. The teams visible are based on the selected plan. On Freemium, only the team with the maximum number of assets is visible; Premium and Enterprise provide access to all four teams.",
+            "tag": "",
+            "chips": [
+              "Network Security",
+              "Configuration Management",
+              "Architecture Flaw",
+              "Patch Management"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Risk Criteria",
+            "d": "A one-time fillable form opens in Teams to define four risk criteria: Critical, High, Medium, and Low. Consistent with the Slack journey, the same four criteria are used.",
+            "tag": "",
+            "chips": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Onboarding Complete",
+            "d": "The Onboarding Complete Adaptive Card confirms setup is done and links to the live dashboard as a Teams Tab. You're ready to track and fix vulnerabilities from within Teams.",
+            "tag": "",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      },
+      {
+        "name": "Offboard: remove VAPTFIX from Microsoft Teams",
+        "note": "Removing the app only disconnects Microsoft Teams. Your VAPTFIX data stays safe unless you confirm deletion from the email.",
+        "steps": [
+          {
+            "t": "Open the Vaptfix team",
+            "d": "In Microsoft Teams, open the Vaptfix team from the sidebar.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Open Apps",
+            "d": "Inside the Vaptfix team, open the Apps tab.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Choose Remove",
+            "d": "Next to the VaptFix app, click ••• and choose Remove.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Confirm Remove",
+            "d": "In the Remove VaptFix dialog, click Remove.",
+            "tag": "TEAMS",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Removal Email",
+            "d": "VAPTFIX emails you that Microsoft Teams is disconnected. Your account and data are still safe.",
+            "tag": "EMAIL",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Delete Account",
+            "d": "From that email, click \"Yes, permanently delete my account & data\" within 48 hours. This cannot be undone. If you do nothing, nothing is deleted.",
+            "tag": "EMAIL",
+            "chips": [],
+            "paths": [],
+            "opt": "Optional"
+          },
+          {
+            "t": "Deletion Confirmed",
+            "d": "Clicking the button in the email permanently deletes your VAPTFIX account and all of its data.",
+            "tag": "VAPTFIX",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      }
+    ],
+    "cta": "Sign in with Microsoft"
+  },
+  "gws": {
+    "title": "Google Workspace in the Loop",
+    "intro": "Sign up with your company email, Slack or Microsoft Teams, then keep Google Workspace in the loop. Findings, patch windows and evidence reach the Google tools your team already uses.",
+    "badge": "",
+    "parts": [
+      {
+        "name": "What Google Workspace adds",
+        "note": "",
+        "steps": [
+          {
+            "t": "Gmail Digest",
+            "d": "The CISO gets a daily digest of open, closed and overdue findings.",
+            "tag": "GOOGLE",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Google Calendar Patch Windows",
+            "d": "Remediation work is scheduled as a patch window on the owner's calendar.",
+            "tag": "GOOGLE",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Google Chat Updates",
+            "d": "Assignments and acceptances are posted in the team's Chat space.",
+            "tag": "GOOGLE",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          },
+          {
+            "t": "Google Drive Evidence",
+            "d": "Audit reports and fix evidence are exported to a shared Drive folder.",
+            "tag": "GOOGLE",
+            "chips": [],
+            "paths": [],
+            "opt": ""
+          }
+        ]
+      }
+    ],
+    "cta": "Get Started"
+  }
+}

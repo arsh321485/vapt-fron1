@@ -1,0 +1,1309 @@
+[
+  {
+    "n": "01",
+    "name": "Executive Summary",
+    "kick": "EXECUTIVE SUMMARY",
+    "lead": "VAPTFIX is a web-based, real-time vulnerability management platform that identifies, classifies, prioritizes, and remediates security vulnerabilities across an organization's assets — giving security teams continuous visibility into where risk currently stands.",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "Security teams typically discover vulnerabilities faster than they can track, prioritize, and resolve them. Without a consistent way to connect each vulnerability to the asset it affects and route it to the team responsible for fixing it, findings can sit unassigned, remediation can lack a clear owner, and leadership can lose visibility into the organization's true security posture."
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX is a web-based, real-time vulnerability management platform built to close that gap. It identifies, classifies, prioritizes, and remediates security vulnerabilities across an organization's assets, and gives security teams continuous, real-time visibility into where risk currently stands."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Asset-based vulnerability mapping",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Severity and timeline-based prioritization",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automated assignment to specialized remediation teams",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Guided remediation workflows with escalation support",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Real-time vulnerability tracking and monitoring",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "Vulnerabilities are ingested from uploaded assessment files, mapped against the organization's asset inventory, and automatically routed to one of four specialized teams: Network Security, Patch Management, Configuration Management, or Architectural Flaw. This automated routing removes manual triage overhead and ensures each finding reaches the team best positioned to resolve it."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "A single platform for the full vulnerability lifecycle, from discovery to remediation",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Faster time-to-remediation through automated team assignment",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Continuous, real-time visibility into organizational security posture",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduced manual coordination between security and operational teams",
+        "step": false
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "02",
+    "name": "VAPTFIX Platform Guide",
+    "kick": "HOW VAPTFIX WORKS",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX follows a consistent, automated workflow that takes a vulnerability from initial upload through to tracked remediation. Every step in this workflow is recorded, giving both security teams and management full traceability of how a finding was handled."
+      },
+      {
+        "t": "h",
+        "x": "Platform Workflow"
+      },
+      {
+        "t": "li",
+        "k": "Upload",
+        "x": "A user submits a vulnerability assessment file through the VAPTFIX interface",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Validation",
+        "x": "The backend authenticates the request and validates the uploaded file before any storage operation begins",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Secure Ingestion",
+        "x": "The file is streamed directly into encrypted cloud object storage, while summary metadata (report identifiers, timestamps, severity counts, tags) is indexed in MongoDB",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Asset Mapping",
+        "x": "Each vulnerability identified in the file is mapped to its corresponding organizational asset",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Classification & Prioritization",
+        "x": "Findings are classified and ranked by severity and remediation timeline",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Automated Team Assignment",
+        "x": "Findings are automatically assigned to the relevant specialized team: Network Security, Patch Management, Configuration Management, or Architectural Flaw",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Guided Remediation",
+        "x": "The assigned team is provided guided remediation steps and escalation support",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Real-Time Tracking",
+        "x": "Remediation progress is tracked in real time as findings move toward resolution",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Dashboards & Reporting",
+        "x": "Dashboards and reports are updated to reflect current findings, severity summaries, and remediation status",
+        "step": true
+      },
+      {
+        "t": "li",
+        "k": "Audit Trail",
+        "x": "Every upload, validation step, access event, and administrative action is recorded in the audit log, maintaining a complete history for the report's lifecycle",
+        "step": true
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "A predictable, repeatable path from discovery to remediation",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automated handoffs remove manual coordination between teams",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Full lifecycle traceability, from upload through resolution",
+        "step": false
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "03",
+    "name": "Certifications & Compliance",
+    "kick": "CERTIFICATIONS AND COMPLIANCE ALIGNMENT",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX is designed in accordance with internationally recognized security, privacy, cloud security, and business continuity frameworks. Controls and operating practices are aligned with AICPA SOC, ISO 27001, ISO 22301, ISO 27017, and ISO 27701, giving customers assurance that the platform is built and operated against recognized industry benchmarks."
+      },
+      {
+        "t": "h",
+        "x": "Framework Alignment"
+      },
+      {
+        "t": "tbl",
+        "head": [
+          "FRAMEWORK",
+          "FOCUS AREA",
+          "HOW VAPTFIX ALIGNS"
+        ],
+        "rows": [
+          [
+            "AICPA SOC",
+            "Security, availability, operational integrity",
+            "Platform processes and services are designed and managed using recognized trust and assurance principles."
+          ],
+          [
+            "ISO 27001",
+            "Information security management",
+            "Establishes, implements, maintains, and continually improves controls protecting confidentiality, integrity, and availability."
+          ],
+          [
+            "ISO 22301",
+            "Business continuity management",
+            "Processes are designed to maintain service availability and support recovery from disruptions."
+          ],
+          [
+            "ISO 27017",
+            "Cloud security",
+            "Cloud-specific security controls and shared-responsibility management protect data hosted in cloud infrastructure."
+          ],
+          [
+            "ISO 27701",
+            "Privacy information management",
+            "Strengthens governance, handling, and regulatory compliance for personal and sensitive information."
+          ]
+        ]
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Assurance that platform controls map to recognized industry frameworks",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduced due-diligence burden during customer security reviews",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "A consistent compliance foundation spanning security, privacy, and resilience",
+        "step": false
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "04",
+    "name": "Platform Architecture",
+    "kick": "PLATFORM ARCHITECTURE",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX is built on a secure, scalable, and highly available architecture designed to support vulnerability management at enterprise scale. Rather than having one system do everything, the platform deliberately splits its work into three separate jobs: running the application, keeping track of information about files, and actually storing the files. Doing this separately — instead of bundling it all into one system — makes the platform more secure (a breach in one part doesn't expose everything), faster (the main application isn't slowed down by huge files), and more resilient (if one component has an issue, the others keep working)."
+      },
+      {
+        "t": "h",
+        "x": "Key Components"
+      },
+      {
+        "t": "tbl",
+        "head": [
+          "COMPONENT",
+          "HOSTED IN",
+          "WHAT IT ACTUALLY DOES"
+        ],
+        "rows": [
+          [
+            "Application Services",
+            "Contabo infrastructure",
+            "Runs the actual VAPTFIX application — this is what handles user logins, uploading assessment reports, showing dashboards, and processing remediation requests. Think of this as the \"engine\" of the platform."
+          ],
+          [
+            "Metadata Repository",
+            "MongoDB",
+            "Doesn't store the actual files — just stores information about the files, like who uploaded a report, when, its severity level, and an ID number to find it later. This is like a library catalog card, not the book itself."
+          ],
+          [
+            "Assessment Files",
+            "Azure Blob Storage / AWS S3",
+            "This is where the real uploaded files (assessment reports, scan results, etc.) physically live. These are specialized cloud storage services built to hold large files securely and reliably, instead of clogging up the main database."
+          ],
+          [
+            "Encryption Keys",
+            "Azure Key Vault / AWS KMS",
+            "The files stored in the cloud are encrypted, and the keys used to lock/unlock (encrypt/decrypt) that data are kept in a separate, dedicated vault service — not stored alongside the files or in the application itself. This way, even if someone got access to the storage, they couldn't read the files without also breaking into the key vault."
+          ],
+          [
+            "Access URLs",
+            "Temporary, time-limited client sessions",
+            "When someone needs to download or view a file, they aren't given permanent direct access to cloud storage. Instead, they get a special link that only works for a short window of time and then expires — reducing the risk of that link being leaked or misused later."
+          ],
+          [
+            "Audit Logs",
+            "Cloud monitoring services",
+            "Every action — uploads, downloads, access requests — is logged automatically by cloud monitoring tools, so there's a full record of who did what and when."
+          ]
+        ]
+      },
+      {
+        "t": "h",
+        "x": "How It Actually Works"
+      },
+      {
+        "t": "li",
+        "k": "Step 1",
+        "x": "Application layer: All user-facing actions (uploading files, running remediation workflows, viewing dashboards, calling APIs) are handled by the application services running on Contabo. This is the only layer users directly interact with.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Step 2",
+        "x": "Metadata only in MongoDB: MongoDB is intentionally kept lightweight. It only stores operational metadata — things like the report's ID, who owns it, when it was created, and a summary of its severity. It never stores the actual file content itself. This keeps the database fast and easy to manage, since large files aren't bogging it down.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Step 3",
+        "x": "Files go straight to cloud storage: The actual assessment files (the real documents/reports) are streamed directly into Azure Blob Storage or Amazon S3 — enterprise-grade storage systems built specifically to hold large volumes of files securely.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Step 4",
+        "x": "Upload process:",
+        "step": false
+      },
+      {
+        "t": "p",
+        "x": "When a file is uploaded, it first goes through authentication (verifying the user is allowed to upload) and validation (checking the file is legitimate/safe)."
+      },
+      {
+        "t": "p",
+        "x": "Once verified, a metadata record is created and indexed in MongoDB (the \"catalog card\")."
+      },
+      {
+        "t": "p",
+        "x": "The actual file is then streamed to Azure Blob Storage/AWS S3."
+      },
+      {
+        "t": "p",
+        "x": "A reference/link connecting the metadata record to the actual stored file is saved, so the system always knows which catalog entry points to which file."
+      },
+      {
+        "t": "li",
+        "k": "Step 5",
+        "x": "Retrieval process:",
+        "step": false
+      },
+      {
+        "t": "p",
+        "x": "The backend first looks up the file's metadata in MongoDB (to confirm it exists and the user has permission)."
+      },
+      {
+        "t": "p",
+        "x": "It then generates a temporary, secure access link (URL) that will only work for a limited time."
+      },
+      {
+        "t": "li",
+        "k": "The file is served directly from cloud storage using that link",
+        "x": "the application server itself doesn't have to handle the heavy file transfer.",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduced attack surface: Because processing (Contabo), metadata (MongoDB), and file storage (Azure/AWS) are all separate systems, a security issue in one doesn't automatically expose the others.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Better performance: Since large files never sit inside the metadata database, MongoDB stays fast and responsive even as the platform scales.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Full traceability: Every step of a file's journey",
+        "x": "upload, storage, access, download — is logged, so there's a complete audit trail for accountability and compliance.",
+        "step": false
+      }
+    ],
+    "mins": 4
+  },
+  {
+    "n": "05",
+    "name": "Data Protection",
+    "kick": "DATA PROTECTION AND ENCRYPTION",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX protects assessment files, metadata, and cryptographic keys by enforcing encryption across all data states and communication paths. Encryption is applied automatically at the infrastructure level, ensuring that data remains protected both at rest and in transit without relying on application-level configuration. This approach provides consistent protection while reducing the risk of security gaps caused by manual implementation."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Envelope encryption applied automatically to every stored assessment file – Each uploaded assessment file is protected using a unique encryption key, ensuring independent encryption and enhanced data security.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Customer-Managed Keys (CMKs) secured in Azure Key Vault or AWS Key Management Service (KMS) – Master encryption keys are protected within hardware-backed key management services and are never exposed in plaintext.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "TLS 1.2 or higher with AES-256-GCM enforced across all communication paths – All uploads, downloads, API communications, and internal data transfers are secured using strong, industry-standard encryption protocols.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Separation of metadata and assessment files",
+        "x": "Operational metadata is stored independently from assessment files, reducing the risk of exposing sensitive vulnerability data if a single repository is compromised.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "Automated encryption and secure key lifecycle management",
+        "x": "Encryption, key generation, wrapping, unwrapping, rotation, and secure disposal are handled automatically by the platform, minimizing operational risk and ensuring consistent protection.",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "How It Actually Works"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX uses an envelope encryption model to protect every uploaded assessment file throughout its lifecycle. Each file is encrypted using a unique Data Encryption Key (DEK) generated specifically for that object, ensuring that every assessment file is protected independently using AES-256 encryption."
+      },
+      {
+        "t": "p",
+        "x": "To strengthen key security, the DEK is immediately encrypted (wrapped) using a Customer Master Key (CMK) stored within Azure Key Vault or AWS Key Management Service (KMS). The CMK is protected by Hardware Security Modules (HSMs) and never leaves the secure key management environment, ensuring that encryption keys remain protected at all times."
+      },
+      {
+        "t": "p",
+        "x": "Only the encrypted DEK is stored alongside the encrypted assessment file, while the actual CMK remains securely managed within the cloud key management service. This design ensures that cloud infrastructure and application services never have direct access to usable encryption keys or unencrypted assessment files."
+      },
+      {
+        "t": "p",
+        "x": "When an authorized user requests a file, the platform securely retrieves and unwraps the encrypted DEK through the key management service, decrypts the file during the download process, and immediately removes the plaintext encryption key from memory after use. This minimizes key exposure while maintaining secure access to assessment data."
+      },
+      {
+        "t": "p",
+        "x": "All communication between users, application services, and cloud storage is protected using TLS 1.2 or higher with AES-256-GCM cipher suites. Unencrypted connections are rejected at the infrastructure level, and where private connectivity is enabled, traffic between application services and cloud storage remains within the cloud provider's private network, providing an additional layer of protection alongside encryption."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Protects assessment data throughout its lifecycle by enforcing encryption for both stored data and data transmitted across the platform.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduces the impact of a database compromise by storing only metadata in MongoDB while keeping encrypted assessment files in separate cloud object storage.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Strengthens key security through Customer-Managed Keys (CMKs) protected within Azure Key Vault or AWS Key Management Service (KMS), ensuring encryption keys remain isolated from application services.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Minimizes the risk of unauthorized data exposure through envelope encryption, secure key management, and automatic key lifecycle controls.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Supports secure cloud operations by combining strong encryption, protected key management, and secure communication channels across the platform.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Provides customers with greater control over encrypted data through customer-managed encryption keys that support secure access management and data protection.",
+        "step": false
+      }
+    ],
+    "mins": 3
+  },
+  {
+    "n": "06",
+    "name": "Identity & Access",
+    "kick": "IDENTITY AND ACCESS CONTROL",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX implements a layered Identity and Access Control framework to protect platform resources, assessment data, and supporting infrastructure. Access is enforced across independent identity, resource, application, and network control layers, ensuring that authentication, authorization, and data access remain protected even if a single security control is compromised. This defence-in-depth approach ensures that only authenticated users, authorized services, and approved platform components can access sensitive resources."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Azure Managed Identity or AWS IAM Role with temporary credentials for backend authentication",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Least-privilege access to cloud storage and key management services",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Role-Based Access Control (RBAC) with server-side authorization enforcement",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Public access permanently disabled for cloud storage resources",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Time-limited, single-object presigned URLs for secure assessment file retrieval",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Customer Master Key (CMK) access restricted exclusively to authorized backend services",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Strict data isolation across users, projects, and operational teams",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX eliminates the use of long-lived credentials by authenticating backend services through Azure Managed Identity or AWS IAM Roles with AWS STS AssumeRole. These platform-managed identities receive short-lived credentials automatically and are granted only the minimum permissions required to upload and retrieve assessment files. They cannot enumerate storage resources, delete objects, modify storage policies, or access resources outside their defined scope."
+      },
+      {
+        "t": "p",
+        "x": "Storage resources are protected through multiple layers of access control. Public access is disabled at the account level, while assessment files remain inaccessible through direct object paths or storage credentials. Every download request is validated by the backend application, which verifies user authorization, retrieves the corresponding metadata, and issues a cryptographically signed presigned URL that grants temporary access to a single object before automatically expiring. Access to Customer Master Keys (CMKs) in Azure Key Vault or AWS KMS is restricted exclusively to the backend service identity, ensuring that encryption and decryption operations can only be performed by authorized platform services. MongoDB authentication, cloud storage access, and key management operate as separate trust boundaries with independent credentials and network restrictions, reducing the risk of lateral movement across platform components."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Eliminates long-lived credentials by using cloud-managed service identities with temporary authentication.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Enforces least-privilege access, preventing unauthorized operations on storage and key management resources.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Protects assessment files through validated requests and time-limited presigned URLs rather than direct storage access.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Restricts encryption key operations exclusively to authorized backend services, strengthening data confidentiality.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Maintains strict separation between application, storage, database, and key management layers to reduce the attack surface.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Supports secure, auditable, and role-based access across the VAPTFIX platform.",
+        "step": false
+      }
+    ],
+    "mins": 2
+  },
+  {
+    "n": "07",
+    "name": "Network Security",
+    "kick": "NETWORK SECURITY",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX employs a layered network security architecture that minimizes exposure and enforces secure communication between platform components. Network controls work alongside identity, resource, and application-level access controls to ensure that only authenticated and authorized requests can reach platform resources. All client interactions are processed through the backend API, which serves as the primary security boundary between users and the underlying infrastructure."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "All client requests are routed exclusively through the backend API",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "TLS 1.2 or higher enforced for all client and service communications",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Private network connectivity between application services and cloud storage",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "No public access to storage endpoints",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Backend authentication using Azure Managed Identity or AWS IAM Role with temporary credentials",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Network-level access restrictions enforced through private endpoints and security policies",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "All upload and retrieval requests are validated by the backend before accessing storage resources. Clients never receive storage credentials, direct object paths, or encryption keys. Backend services authenticate to cloud resources using Azure Managed Identity or AWS IAM Roles with temporary credentials, eliminating the need for long-lived access keys. Cloud storage remains inaccessible from public networks and is reachable only through private connectivity mechanisms such as Azure Private Endpoints or AWS VPC Gateway Endpoints. Additional network security controls, including Network Security Groups, Security Groups, restrictive bucket policies, and network allow-lists, ensure that only authorized application services can communicate with storage resources. This layered approach combines secure communication, private connectivity, and controlled access to reduce the attack surface and protect assessment data throughout its lifecycle."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Eliminates direct public access to storage resources",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Protects cloud resources through identity-based authentication and least-privilege access",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Ensures assessment files are transferred over encrypted and private communication channels",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduces the attack surface through layered network and access controls",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Supports secure, end-to-end communication across the platform architecture",
+        "step": false
+      }
+    ],
+    "mins": 2
+  },
+  {
+    "n": "08",
+    "name": "Audit & Logging",
+    "kick": "AUDIT, LOGGING, AND MONITORING",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX provides comprehensive audit logging and monitoring capabilities to ensure complete visibility into platform activities, user interactions, and administrative operations. Security-relevant events are continuously recorded across the vulnerability management lifecycle, enabling organizations to monitor platform usage, investigate incidents, maintain accountability, and support regulatory and compliance requirements."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Comprehensive audit logging for user, administrative, and system activities",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Real-time monitoring of uploads, downloads, authentication events, and remediation actions",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Immutable, append-only audit logs to preserve event integrity",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Centralized logging across application, storage, and key management services",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Correlation of events using unique report identifiers for end-to-end traceability",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Integration with enterprise SIEM and cloud monitoring platforms",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Continuous monitoring for suspicious activities and unauthorized access attempts",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX automatically records security-relevant events throughout the platform, including user authentication, report uploads and downloads, vulnerability processing, administrative actions, encryption key operations, and remediation activities. Every event is timestamped and associated with the authenticated user, affected resource, and corresponding assessment report, creating a complete audit trail across the vulnerability management lifecycle."
+      },
+      {
+        "t": "p",
+        "x": "Audit logs are collected from application services, cloud storage, databases, and key management systems, providing centralized visibility across all platform components. Events can be integrated with enterprise Security Information and Event Management (SIEM) solutions and cloud-native monitoring services to support real-time alerting, anomaly detection, incident investigation, and long-term operational monitoring. Immutable logging mechanisms help preserve the integrity of recorded events, ensuring reliable evidence for security reviews, forensic investigations, and compliance reporting."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Provides complete visibility into user, administrative, and platform activities.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Enables rapid investigation through correlated, end-to-end audit trails.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Strengthens accountability by maintaining tamper-resistant records of security-relevant events.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Supports proactive detection of suspicious activities through continuous monitoring and SIEM integration.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Simplifies compliance, governance, and forensic investigations through centralized, comprehensive audit logging.",
+        "step": false
+      }
+    ],
+    "mins": 2
+  },
+  {
+    "n": "09",
+    "name": "Application Security",
+    "kick": "APPLICATION SECURITY AND USER MANAGEMENT",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX implements comprehensive application security controls to protect user identities, manage account lifecycles, and enforce secure access across the platform. Authentication, authorization, and user provisioning are centrally managed to ensure that only authenticated and authorized users can access platform resources. Users are assigned to specialized operational teams—Patch Management, Configuration Management, Network Security, and Architectural Flaw—with permissions enforced according to their assigned roles and responsibilities."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Mandatory Multi-Factor Authentication (MFA) for every user account",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Administrator-controlled account provisioning with no self-registration",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "JWT-based authentication with server-side validation for every request",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Role-Based Access Control (RBAC) aligned to operational teams",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Secure user onboarding with mandatory password creation and MFA enrolment",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Strict data isolation across users, projects, and assigned responsibilities",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Comprehensive audit logging for authentication, user management, and administrative actions",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "All user accounts are created and managed exclusively by platform administrators through a centralized provisioning process. Users receive a single-use, time-limited invitation to activate their account and must create a compliant password and complete Multi-Factor Authentication before access is granted. Until these steps are completed, the account remains inactive and cannot authenticate to the platform."
+      },
+      {
+        "t": "p",
+        "x": "Authentication is enforced using JWT-based session management, with every API request validated before any business logic is processed. Role-Based Access Control is applied server-side, preventing privilege escalation or unauthorized actions from the client. Users are assigned to one of four operational teams—Patch Management, Configuration Management, Network Security, or Architectural Flaw—and can access only the vulnerabilities, assets, projects, and remediation activities within their authorized scope. Administrative actions, authentication events, account provisioning, role changes, and deprovisioning activities are recorded through comprehensive audit logging to maintain accountability and support compliance."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Ensures only authenticated and authorized users can access platform resources.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Strengthens account security through mandatory Multi-Factor Authentication and centralized identity management.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Enforces least-privilege access using server-side Role-Based Access Control.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Protects organizational data through strict user, project, and team-based isolation.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Provides complete visibility and accountability through comprehensive authentication and administrative audit logs.",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Supports secure user lifecycle management from account provisioning through deprovisioning.",
+        "step": false
+      }
+    ],
+    "mins": 2
+  },
+  {
+    "n": "10",
+    "name": "Business Continuity",
+    "kick": "BUSINESS CONTINUITY",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX is built on a resilient platform architecture designed to maintain service availability and support rapid recovery if a disruption occurs. Recovery activities are prioritized according to the criticality of each service component, so that core platform functions are restored first."
+      },
+      {
+        "t": "h",
+        "x": "Resilient Architecture"
+      },
+      {
+        "t": "p",
+        "x": "Production services run on cloud infrastructure designed to minimize single points of failure. The platform's architecture also separates application processing, metadata, and file storage, further reducing the impact of any single component disruption on overall service availability."
+      },
+      {
+        "t": "h",
+        "x": "Backup and Recovery"
+      },
+      {
+        "t": "p",
+        "x": "Platform metadata, vulnerability findings, remediation records, and operational databases are backed up on automated schedules to encrypted repositories isolated from production workloads, reducing the risk of simultaneous compromise."
+      },
+      {
+        "t": "h",
+        "x": "Recovery Objectives"
+      },
+      {
+        "t": "p",
+        "x": "Core platform services, including vulnerability ingestion, dashboard availability, API services, authentication, scan processing, remediation workflows, and customer reporting, are treated as priority for restoration, with a target Recovery Time Objective of under four hours and a Recovery Point Objective of under one hour for critical services."
+      },
+      {
+        "t": "h",
+        "x": "Testing and Continuous Improvement"
+      },
+      {
+        "t": "p",
+        "x": "Backup integrity and recovery procedures are validated through scheduled restoration testing, including both full and partial restoration exercises that confirm application functionality and data consistency. Results from each exercise are reviewed and incorporated into updated recovery procedures, so that continuity capability improves over time."
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "11",
+    "name": "Incident Response",
+    "kick": "INCIDENT RESPONSE",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX incorporates monitoring, logging, and access-control capabilities that support the detection, investigation, containment, and recovery of security events affecting the platform and the data it holds."
+      },
+      {
+        "t": "h",
+        "x": "Detection and Monitoring"
+      },
+      {
+        "t": "p",
+        "x": "VAPTFIX records upload and download activity, user interactions, administrative operations, and encryption key usage in real time. These audit events can be integrated with enterprise SIEM platforms to detect unusual download patterns, excessive file access attempts, suspicious user activity, and abnormal key usage requiring investigation."
+      },
+      {
+        "t": "h",
+        "x": "Investigation"
+      },
+      {
+        "t": "p",
+        "x": "Because upload, storage, and key-management events are correlated through a shared report identifier, an anomaly detected in one part of the platform can be traced through the full, connected audit trail, identifying exactly which identity performed which action and when."
+      },
+      {
+        "t": "h",
+        "x": "Containment"
+      },
+      {
+        "t": "p",
+        "x": "Service identities are limited to least-privilege permissions, and the Customer-Managed Key protecting stored assessment files can be revoked at any time. Revoking the key immediately renders the affected encrypted objects unreadable, giving customers a direct control point for containing exposure of a specific dataset."
+      },
+      {
+        "t": "h",
+        "x": "Recovery"
+      },
+      {
+        "t": "p",
+        "x": "Recovery relies on the platform's backup and restoration capabilities described in the Business Continuity section, allowing affected services and data to be restored to a known-good state."
+      },
+      {
+        "t": "h",
+        "x": "Auditability"
+      },
+      {
+        "t": "p",
+        "x": "Every administrative action, access event, and key operation is written to an append-only, immutable log that cannot be modified or deleted, even by platform administrators, supporting thorough post-incident review."
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "12",
+    "name": "Assessment Reports",
+    "kick": "ASSESSMENT REPORT PROCESSING",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "In addition to its core vulnerability management workflow, VAPTFIX securely processes vulnerability assessment reports uploaded by customers. This uses the same upload, encryption, and audit pipeline described elsewhere in this proposal."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Secure upload of vulnerability assessment reports in the .nessus format",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automated validation of uploaded files",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Mapping of findings to corresponding organizational assets",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Classification by severity and remediation timeline",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automatic assignment of findings to the relevant specialized team",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Implementation"
+      },
+      {
+        "t": "p",
+        "x": "Uploaded reports follow the same handling as any other assessment file: the file is streamed directly to encrypted cloud object storage without being written to the backend server disk, only summary metadata is stored in MongoDB, and every upload and access is recorded in the audit log. Only the uploading account and team retain access to the underlying file. The processing pipeline is built around the .nessus XML format; support for additional formats can be considered based on customer demand."
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Uploaded reports are processed through the same secure pipeline used elsewhere on the platform",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Findings are automatically classified and routed without manual triage",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Uploaded files remain protected under the same encryption and access controls as all other platform data",
+        "step": false
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "13",
+    "name": "Business Value",
+    "kick": "BUSINESS VALUE",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "Beyond its technical capabilities, VAPTFIX delivers measurable business outcomes for organizations managing vulnerability risk at scale."
+      },
+      {
+        "t": "h",
+        "x": "Key Outcomes"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Centralized vulnerability management across all organizational assets",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Improved visibility into organizational risk through real-time tracking",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automated prioritization and assignment of findings, reducing manual triage",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Faster remediation workflows through guided steps and escalation support",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduced manual coordination between security and operational teams",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Improved governance and audit readiness through complete, correlated logging",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Better operational efficiency through a single platform for the full vulnerability lifecycle",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Support for compliance initiatives through alignment with recognized security and privacy frameworks",
+        "step": false
+      }
+    ],
+    "mins": 1
+  },
+  {
+    "n": "14",
+    "name": "Security Summary",
+    "kick": "SECURITY CAPABILITIES SUMMARY",
+    "lead": "",
+    "blocks": [
+      {
+        "t": "h",
+        "x": "Overview"
+      },
+      {
+        "t": "p",
+        "x": "This section summarizes the core security capabilities described throughout this proposal, bringing together the platform's approach to vulnerability workflow, encryption, authentication, access control, compliance alignment, and audit logging in a single view."
+      },
+      {
+        "t": "h",
+        "x": "Key Capabilities"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Automated vulnerability prioritization based on severity and remediation timelines, with automatic assignment to specialized remediation teams",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Envelope encryption of assessment files and metadata at rest using a Customer-Managed Key, with TLS 1.2 or higher for all data in transit",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Multi-factor authentication enforced for every account, with no exemptions",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Role-based access control scoped to four defined teams, enforced server-side on every request",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Alignment with AICPA SOC, ISO 27001, ISO 22301, ISO 27017, and ISO 27701",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Append-only, immutable audit logging across upload, download, administrative, and key-management events",
+        "step": false
+      },
+      {
+        "t": "h",
+        "x": "Benefits"
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "A consistent, layered security model spanning data, identity, network, and application controls",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "Reduced due-diligence effort during customer security evaluation",
+        "step": false
+      },
+      {
+        "t": "li",
+        "k": "",
+        "x": "A verifiable audit trail supporting internal review and compliance reporting",
+        "step": false
+      }
+    ],
+    "mins": 1
+  }
+]

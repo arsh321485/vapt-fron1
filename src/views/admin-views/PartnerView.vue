@@ -1,282 +1,378 @@
 <template>
-  <main class="partner-page">
-    <Header />
+  <div>
+    <Header ref="pageHeader" />
 
-    <section class="partner-hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <span class="kicker">Ecosystem Expansion</span>
-            <h1>
-              Powering the <br />
-              <span>Next Frontier</span> of Vulnerability Management Program.
-            </h1>
-            <p>
-              Join the VAPTFIX.ai. We are building an editorial intelligence
-              framework for cybersecurity professionals worldwide.
-            </p>
+    <main class="vfx">
+      <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
+        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
+        <div class="scan"></div>
+        <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 84px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+          <div class="up" style="flex: 1 1 540px; min-width: 0">
+            <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>ECOSYSTEM EXPANSION</div>
+            <h1 style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 66px); line-height: 1.05; letter-spacing: -.03em; color: #FFFFFF">Powering the Next Frontier of <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">Vulnerability Management</span></h1>
+            <p style="margin: 22px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 560px">Join the VAPTFIX.ai partner network. We are building an editorial intelligence framework for cybersecurity professionals worldwide.</p>
+            <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px">
+              <a href="#apply" class="nb" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px">Become a Partner</a>
+              <a href="#lead" style="border: 1px solid rgba(255,255,255,.22); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">Register a Lead</a>
+            </div>
           </div>
-          <div class="partner-tier-card">
-            <div class="tier-head">
-              <div class="tier-icon">
-                <i class="bi bi-shield-check"></i>
+          <div class="up" style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+            <div class="vf-art" style="position: relative; width: 480px; height: 380px; --vf-art-zoom: 0.65">
+              <svg width="480" height="380" viewBox="0 0 480 380" style="position: absolute; inset: 0" aria-hidden="true">
+                <line class="flow" x1="240" y1="190" x2="60" y2="70" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="390" y2="60" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="430" y2="250" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="250" y2="330" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="40" y2="260" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="150" y2="170" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+                <line class="flow" x1="240" y1="190" x2="330" y2="160" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
+              </svg>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M60 70 L240 190'); animation-delay: 0.0s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M390 60 L240 190'); animation-delay: 0.5s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M430 250 L240 190'); animation-delay: 1.0s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M250 330 L240 190'); animation-delay: 1.5s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M40 260 L240 190'); animation-delay: 2.0s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M150 170 L240 190'); animation-delay: 2.5s"></span>
+              <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M330 160 L240 190'); animation-delay: 3.0s"></span>
+              <span class="lit" style="position: absolute; left: 43px; top: 53px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.0s">P1</span>
+              <span class="lit" style="position: absolute; left: 373px; top: 43px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.4s">P2</span>
+              <span class="lit" style="position: absolute; left: 413px; top: 233px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.8s">P3</span>
+              <span class="lit" style="position: absolute; left: 233px; top: 313px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.2000000000000002s">P4</span>
+              <span class="lit" style="position: absolute; left: 23px; top: 243px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.6s">P5</span>
+              <span class="lit" style="position: absolute; left: 133px; top: 153px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.0s">P6</span>
+              <span class="lit" style="position: absolute; left: 313px; top: 143px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.4000000000000004s">P7</span>
+              <div style="position: absolute; left: 180px; top: 130px; width: 120px; height: 120px">
+                <span class="ring" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2DD4BF"></span>
+                <div style="position: absolute; inset: 0; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 50px rgba(45,212,191,.4); display: flex; align-items: center; justify-content: center">
+                  <img :src="markIcon" alt="" style="width: 54px; height: 54px" />
+                </div>
               </div>
-              <div class="tier-text">
-                <h3>Partner Tier: Gold</h3>
-                <p>Editorial Excellence Certified</p>
-              </div>
-            </div>
-            <div class="tier-progress">
-              <span class="tier-fill"></span>
-            </div>
-            <div class="tier-footer">
-              <span>Revenue Target</span>
-              <span>75% Achieved</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="partner-form-section">
-      <div class="container form-shell">
-        <form class="partner-form" @submit.prevent="submitApplication">
-
-          <!-- 01 Contact Information -->
-          <div class="form-card">
-            <div class="section-head">
-              <span>01</span>
-              <h2>Contact Information</h2>
-            </div>
-            <div class="grid two-col">
-              <label>
-                <span class="label-text">Full Name<span class="req">*</span></span>
-                <input type="text" placeholder="Enter your name" v-model="form.full_name" />
-                <span v-if="errors.full_name" class="field-error">{{ errors.full_name }}</span>
-              </label>
-              <label>
-                <span class="label-text">Job Title<span class="req">*</span></span>
-                <input type="text" placeholder="e.g. CEO, Director of Sales" v-model="form.job_title" />
-                <span v-if="errors.job_title" class="field-error">{{ errors.job_title }}</span>
-              </label>
-              <label>
-                <span class="label-text">Work Email<span class="req">*</span></span>
-                <input type="email" placeholder="email@company.com" v-model="form.work_email" />
-                <span v-if="errors.work_email" class="field-error">{{ errors.work_email }}</span>
-              </label>
-              <label>
-                <span class="label-text">Phone Number</span>
-                <div class="phone-row">
-                  <div class="cdd-wrap phone-code-wrap" ref="pcdWrap">
-                    <div
-                      class="cdd-trigger"
-                      :class="{ error: errors.phone_country_code }"
-                      @click="pcdOpen = !pcdOpen; pcdOpen && $nextTick(() => $refs.pcdSearchRef && $refs.pcdSearchRef.focus())"
-                    >
-                      <span class="pcd-label">{{ phoneCodeLabel }}</span>
-                      <i class="bi bi-chevron-down" style="font-size:12px;color:#6b7280;"></i>
-                    </div>
-                    <div v-if="pcdOpen" class="cdd-menu">
-                      <input
-                        v-model="pcdSearch"
-                        class="cdd-search"
-                        placeholder="Search..."
-                        ref="pcdSearchRef"
-                        @click.stop
-                      />
-                      <div class="cdd-list">
-                        <div
-                          v-for="item in pcdFiltered"
-                          :key="item.country + '-' + item.code"
-                          class="cdd-item"
-                          :class="{ active: form.phone_country_code === item.code }"
-                          @click.stop="selectPhoneCode(item)"
-                        >
-                          {{ item.country }} ({{ item.code }})
-                        </div>
-                        <div v-if="!pcdFiltered.length" class="cdd-empty">No results</div>
-                      </div>
-                    </div>
-                  </div>
-                  <input
-                    type="tel"
-                    class="phone-input"
-                    placeholder="9876543210"
-                    v-model="form.phone_number"
-                  />
-                </div>
-                <span v-if="errors.phone_number" class="field-error">{{ errors.phone_number }}</span>
-                <span v-if="errors.phone_country_code" class="field-error">{{ errors.phone_country_code }}</span>
-              </label>
-              <label class="full">LinkedIn Profile <input type="url" placeholder="https://linkedin.com/in/username" v-model="form.linkedin_profile" /></label>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 90px 24px 0">
+        <div style="text-align: center">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PARTNER TYPES</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Choose how you partner</h2>
+        </div>
+        <div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+            <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #2DD4BF">01</div>
+            <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Reseller</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Resell VAPTFIX plans to your clients.</p>
+          </div>
+          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+            <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #FBBF24">02</div>
+            <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Gold</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Deeper co-selling and joint go-to-market.</p>
+          </div>
+          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+            <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #A5ABF5">03</div>
+            <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Premium</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Priority enablement and specialist support.</p>
+          </div>
+          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+            <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #F472B6">04</div>
+            <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Strategic</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Long-term alliance across regions and products.</p>
+          </div>
+        </div>
+      </section>
+      <section id="apply" style="max-width: 1260px; margin: 0 auto; padding: 90px 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+          <div style="flex: 1 1 320px; min-width: 0">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PARTNER REGISTRATION</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Apply in four short steps</h2>
+            <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #B9B3D1">Tell us who you are, the company you represent, how you want to partner and the clients you serve. Our partnerships team reviews every application.</p>
+            <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px">
+              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
+                <span style="font-size: 14px; color: #E9E5F5">Contact Information</span>
+              </div>
+              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6" />
+                </svg>
+                <span style="font-size: 14px; color: #E9E5F5">Company Information</span>
+              </div>
+              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 12l3 3 5-6M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
+                </svg>
+                <span style="font-size: 14px; color: #E9E5F5">Partnership Details</span>
+              </div>
+              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                </svg>
+                <span style="font-size: 14px; color: #E9E5F5">Qualification</span>
+              </div>
             </div>
           </div>
-
-          <!-- 02 Company Information -->
-          <div class="form-card">
-            <div class="section-head">
-              <span>02</span>
-              <h2>Company Information</h2>
-            </div>
-            <div class="grid two-col">
-              <label>
-                <span class="label-text">Company Name<span class="req">*</span></span>
-                <input type="text" v-model="form.company_name" />
-                <span v-if="errors.company_name" class="field-error">{{ errors.company_name }}</span>
-              </label>
-              <label>
-                <span class="label-text">Website<span class="req">*</span></span>
-                <input type="url" placeholder="www.example.com" v-model="form.website" />
-                <span v-if="errors.website" class="field-error">{{ errors.website }}</span>
-              </label>
-              <label style="position:relative;">
-                <span class="label-text">Country<span class="req">*</span></span>
-                <div class="cdd-wrap" ref="cddWrap">
-                  <div class="cdd-trigger" :class="{error: errors.country}" @click="cddOpen=!cddOpen; cddOpen && $nextTick(()=>$refs.cddSearchRef&&$refs.cddSearchRef.focus())">
-                    <span :style="form.country ? '' : 'color:#9ca3af'">{{ form.country || 'Select Country' }}</span>
-                    <i class="bi bi-chevron-down" style="font-size:12px;color:#6b7280;"></i>
+          <div style="flex: 2 1 620px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: linear-gradient(180deg, #0E0920, #0B0718); border-radius: 22px; padding: 30px; box-shadow: 0 0 60px rgba(45,212,191,.08)">
+            <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 22px 22px 0 0"></div>
+            <form novalidate @submit.prevent="next">
+              <div class="steps-row" style="display: grid; gap: 8px">
+                <button v-for="(s, sIndex) in steps" :key="sIndex" type="button" @click="s.pick" :aria-current="s.cur" style="cursor: pointer; text-align: left; border: 0; background: transparent; padding: 0; font: inherit; color: inherit">
+                  <div style="height: 4px; border-radius: 4px" :style="{ background: s.bar, boxShadow: s.glow }"></div>
+                  <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px">
+                    <span style="width: 26px; height: 26px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700" :style="{ background: s.dotBg, color: s.dotFg }">{{ s.mark }}</span>
+                    <span style="font-size: 13px; font-weight: 600" :style="{ color: s.fg }">{{ s.t }}</span>
                   </div>
-                  <div v-if="cddOpen" class="cdd-menu">
-                    <input v-model="cddSearch" class="cdd-search" placeholder="Search..." ref="cddSearchRef" @click.stop />
-                    <div class="cdd-list">
-                      <div v-for="c in cddFiltered" :key="c" class="cdd-item" :class="{active: form.country===c}" @click.stop="form.country=c; cddOpen=false; cddSearch=''">{{ c }}</div>
-                      <div v-if="!cddFiltered.length" class="cdd-empty">No results</div>
-                    </div>
+                </button>
+              </div>
+              <div style="margin-top: 30px">
+                <div v-show="step === 0" class="tb">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: #2DD4BF; color: #07040F">01</span>
+                    <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #FFFFFF">Contact Information</h3>
+                  </div>
+                  <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Full Name <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.full_name" :aria-invalid="!!errors.full_name" type="text" placeholder="Jane Doe" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.full_name" class="field-error">{{ errors.full_name }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Job Title <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.job_title" :aria-invalid="!!errors.job_title" type="text" placeholder="Head of Security" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.job_title" class="field-error">{{ errors.job_title }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Work Email <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.work_email" :aria-invalid="!!errors.work_email" type="email" placeholder="jane@company.com" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.work_email" class="field-error">{{ errors.work_email }}</span>
+                </label>
+                    <label class="phone-field" style="display: flex; flex-direction: column; gap: 7px">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Phone</span>
+                  <span style="display: flex; gap: 8px">
+                    <select v-model="form.phone_country_code" aria-label="Country code" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; width: 118px; flex: none">
+                      <option v-for="item in phoneCountryCodes" :key="`${item.country}-${item.code}`" :value="item.code" style="background: #0E0920">{{ item.code }} {{ item.country }}</option>
+                    </select>
+                    <input v-model="form.phone_number" :aria-invalid="!!errors.phone_number" type="tel" placeholder="98765 43210" class="fi" style="flex: 1; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  </span>
+                  <span v-if="errors.phone_number" class="field-error">{{ errors.phone_number }}</span>
+                  <span v-if="errors.phone_country_code" class="field-error">{{ errors.phone_country_code }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">LinkedIn Profile</span>
+                  <input v-model="form.linkedin_profile" :aria-invalid="!!errors.linkedin_profile" type="text" placeholder="linkedin.com/in/…" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.linkedin_profile" class="field-error">{{ errors.linkedin_profile }}</span>
+                </label>
                   </div>
                 </div>
-                <span v-if="errors.country" class="field-error">{{ errors.country }}</span>
-              </label>
-              <label>
-                <span class="label-text">Industry<span class="req">*</span></span>
-                <input type="text" v-model="form.industry" />
-                <span v-if="errors.industry" class="field-error">{{ errors.industry }}</span>
-              </label>
-              <label class="split">
-                <span>Size</span>
-                <select v-model="form.company_size">
-                  <option value="">Select</option>
-                  <option v-for="s in companySizeOptions" :key="s" :value="s">{{ s }}</option>
-                </select>
-                <span v-if="errors.company_size" class="field-error">{{ errors.company_size }}</span>
-                <span>Year Founded</span>
-                <input type="number" placeholder="YYYY" v-model="form.year_founded" min="1900" :max="new Date().getFullYear()" />
-              </label>
-            </div>
-          </div>
-
-          <!-- 03 Partnership Details -->
-          <div class="form-card">
-            <div class="section-head">
-              <span>03</span>
-              <h2>Partnership Details</h2>
-            </div>
-            <div class="grid one-col">
-              <label>
-                <span class="label-text">Partner Type<span class="req">*</span></span>
-                <select v-model="form.partner_type">
-                  <option value="">Select Type</option>
-                  <option v-for="p in partnerTypeOptions" :key="p" :value="p">{{ p }}</option>
-                </select>
-                <span v-if="errors.partner_type" class="field-error">{{ errors.partner_type }}</span>
-              </label>
-              <label>
-                <span class="label-text">Why partner with us?<span class="req">*</span></span>
-                <textarea rows="5" placeholder="Tell us about your interest in VAPTFIX ..." v-model="form.why_partner"></textarea>
-                <span v-if="errors.why_partner" class="field-error">{{ errors.why_partner }}</span>
-              </label>
-              <div class="grid two-col">
-                <label>
-                  <span class="label-text">Markets/Regions<span class="req">*</span></span>
-                  <input type="text" placeholder="e.g. North America, EMEA" v-model="form.markets_regions" />
+                <div v-show="step === 1" class="tb">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: #2DD4BF; color: #07040F">02</span>
+                    <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #FFFFFF">Company Information</h3>
+                  </div>
+                  <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Name <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.company_name" :aria-invalid="!!errors.company_name" type="text" placeholder="Acme Security" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.company_name" class="field-error">{{ errors.company_name }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Website <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.website" :aria-invalid="!!errors.website" type="text" placeholder="https://" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.website" class="field-error">{{ errors.website }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Country <span style="color: #2DD4BF">*</span></span>
+                  <select v-model="form.country" :aria-invalid="!!errors.country" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option value="" style="background: #0E0920">Select Country</option>
+                    <option v-for="item in countries" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  </select>
+                  <span v-if="errors.country" class="field-error">{{ errors.country }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Industry <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.industry" :aria-invalid="!!errors.industry" type="text" placeholder="e.g. MSSP, IT services" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.industry" class="field-error">{{ errors.industry }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Size</span>
+                  <select v-model="form.company_size" :aria-invalid="!!errors.company_size" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option value="" style="background: #0E0920">Select</option>
+                    <option v-for="item in companySizeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  </select>
+                  <span v-if="errors.company_size" class="field-error">{{ errors.company_size }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Year Founded</span>
+                  <input v-model="form.year_founded" :aria-invalid="!!errors.year_founded" type="number" min="1900" :max="new Date().getFullYear()" placeholder="2015" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.year_founded" class="field-error">{{ errors.year_founded }}</span>
+                </label>
+                  </div>
+                </div>
+                <div v-show="step === 2" class="tb">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: #2DD4BF; color: #07040F">03</span>
+                    <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #FFFFFF">Partnership Details</h3>
+                  </div>
+                  <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Partner Type <span style="color: #2DD4BF">*</span></span>
+                  <select v-model="form.partner_type" :aria-invalid="!!errors.partner_type" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option value="" style="background: #0E0920">Select Type</option>
+                    <option v-for="item in partnerTypeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  </select>
+                  <span v-if="errors.partner_type" class="field-error">{{ errors.partner_type }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Why do you want to partner with us? <span style="color: #2DD4BF">*</span></span>
+                  <textarea v-model="form.why_partner" :aria-invalid="!!errors.why_partner" rows="3" placeholder="Tell us about your goals" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <span v-if="errors.why_partner" class="field-error">{{ errors.why_partner }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Markets / Regions you serve <span style="color: #2DD4BF">*</span></span>
+                  <input v-model="form.markets_regions" :aria-invalid="!!errors.markets_regions" type="text" placeholder="e.g. India, GCC" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.markets_regions" class="field-error">{{ errors.markets_regions }}</span>
                 </label>
-                <label>Target customer <input type="text" placeholder="e.g. Mid-market FinTech" v-model="form.target_customer" /></label>
-              </div>
-              <label>
-                Promotion plan
-                <textarea rows="4" placeholder="How do you plan to promote our services?" v-model="form.promotion_plan"></textarea>
-              </label>
-            </div>
-          </div>
-
-          <!-- 04 Qualification -->
-          <div class="form-card">
-            <div class="section-head">
-              <span>04</span>
-              <h2>Qualification</h2>
-            </div>
-            <div class="grid one-col">
-              <label class="inline">
-                <span class="label-text">Do you sell similar security Service?<span class="req">*</span></span>
-                <span><input type="radio" name="similar" :value="true" v-model="form.sells_similar_service" /> Yes</span>
-                <span><input type="radio" name="similar" :value="false" v-model="form.sells_similar_service" /> No</span>
-                <span v-if="errors.sells_similar_service" class="field-error">{{ errors.sells_similar_service }}</span>
-              </label>
-              <div class="grid two-col">
-                <label>
-                  <span class="label-text">Estimated referrals / Year<span class="req">*</span></span>
-                  <input type="number" v-model.number="form.estimated_referrals_per_year" min="0" />
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Target customer profile</span>
+                  <input v-model="form.target_customer" :aria-invalid="!!errors.target_customer" type="text" placeholder="e.g. mid-market SaaS" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <span v-if="errors.target_customer" class="field-error">{{ errors.target_customer }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">How will you promote VAPTFIX?</span>
+                  <textarea v-model="form.promotion_plan" :aria-invalid="!!errors.promotion_plan" rows="3" placeholder="Channels, campaigns, events" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <span v-if="errors.promotion_plan" class="field-error">{{ errors.promotion_plan }}</span>
+                </label>
+                  </div>
+                </div>
+                <div v-show="step === 3" class="tb">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 5px 9px; border-radius: 7px; background: #2DD4BF; color: #07040F">04</span>
+                    <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #FFFFFF">Qualification</h3>
+                  </div>
+                  <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Do you sell similar security services? <span style="color: #2DD4BF">*</span></span>
+                  <select v-model="form.sells_similar_service" :aria-invalid="!!errors.sells_similar_service" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option :value="null" style="background: #0E0920">Select</option>
+                    <option :value="true" style="background: #0E0920">Yes</option>
+                    <option :value="false" style="background: #0E0920">No</option>
+                  </select>
+                  <span v-if="errors.sells_similar_service" class="field-error">{{ errors.sells_similar_service }}</span>
+                </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Estimated referrals per year <span style="color: #2DD4BF">*</span></span>
+                  <input v-model.number="form.estimated_referrals_per_year" :aria-invalid="!!errors.estimated_referrals_per_year" type="number" min="0" placeholder="e.g. 10" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.estimated_referrals_per_year" class="field-error">{{ errors.estimated_referrals_per_year }}</span>
                 </label>
-                <label>
-                  <span class="label-text">Total no of active clients<span class="req">*</span></span>
-                  <input type="number" v-model.number="form.total_active_clients" min="0" />
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Total number of active clients <span style="color: #2DD4BF">*</span></span>
+                  <input v-model.number="form.total_active_clients" :aria-invalid="!!errors.total_active_clients" type="number" min="0" placeholder="e.g. 120" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.total_active_clients" class="field-error">{{ errors.total_active_clients }}</span>
                 </label>
+                    <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
+                  <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Describe your audience</span>
+                  <textarea v-model="form.audience_description" :aria-invalid="!!errors.audience_description" rows="3" placeholder="Who are your clients?" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <span v-if="errors.audience_description" class="field-error">{{ errors.audience_description }}</span>
+                </label>
+                    <label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #C9C3DE; cursor: pointer"><input v-model="form.agreed_privacy_policy" type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #2DD4BF" />
+                  <span>I agree to the <router-link to="/privacy" target="_blank">Privacy Policy</router-link> and understand that VAPTFIX will process my information for partner evaluation.<span v-if="errors.privacy" class="field-error" style="display: block">{{ errors.privacy }}</span></span></label>
+                    <label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #C9C3DE; cursor: pointer"><input v-model="form.consent_communications" type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #2DD4BF" />
+                  <span>I consent to receiving communications regarding the partner program, updates, and marketing materials.</span></label>
+                  </div>
+                </div>
               </div>
-              <label>Audience description
-                <textarea rows="4" placeholder="Describe your existing client base..." v-model="form.audience_description"></textarea>
-              </label>
+              <div style="margin-top: 30px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                <button type="button" :disabled="step === 0" @click="step -= 1" style="cursor: pointer; font: 600 15px Inter, sans-serif; padding: 14px 22px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: transparent" :style="{ color: step === 0 ? '#5B5575' : '#FFFFFF' }">← Back</button>
+                <button type="submit" :disabled="submitting" class="nb" style="cursor: pointer; font: 700 15px Inter, sans-serif; padding: 14px 26px; border-radius: 12px; border: 0; background: #2DD4BF; color: #07040F">{{ nextLabel }}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="lead" class="g" style="border-top: 1px solid rgba(45,212,191,.12)">
+        <div style="max-width: 1260px; margin: 0 auto; padding: 90px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+          <div style="flex: 1 1 440px; min-width: 0">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// STRATEGIC EXPANSION</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Lead Registration</h2>
+            <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: #B9B3D1">Submit your high-intent prospects into our Intelligence Framework. Accelerated validation and specialist support await.</p>
+            <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+              <span style="padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(45,212,191,.35); color: #5EEAD4">01 VERIFY PARTNER EMAIL</span>
+              <span style="padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); color: #B9B3D1">02 REGISTER LEAD</span>
+              <span style="padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); color: #B9B3D1">03 SPECIALIST FOLLOW-UP</span>
             </div>
           </div>
-
-          <!-- Consent -->
-          <div class="consent">
-            <label class="consent-row">
-              <input type="checkbox" v-model="form.agreed_privacy_policy" />
-              <span class="consent-text">
-                I agree to the <a href="#" class="policy-link">Privacy Policy</a> and understand that
-                VAPTFIX will process my information for partner evaluation.
-                <span v-if="errors.privacy" class="field-error d-block">{{ errors.privacy }}</span>
-              </span>
+          <div style="flex: 1 1 440px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: #0E0920; border-radius: 22px; padding: 30px; overflow: hidden">
+            <div class="scan"></div>
+            <div style="position: relative; display: flex; align-items: center; gap: 14px">
+              <div style="position: relative; width: 52px; height: 52px; flex: none">
+                <span class="spin" style="position: absolute; inset: 0; border-radius: 14px; border: 1px dashed #2DD4BF"></span>
+                <div style="position: absolute; inset: 6px; border-radius: 10px; background: #241447; display: flex; align-items: center; justify-content: center">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2" />
+                    <path d="M8 10V7a4 4 0 018 0v3" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF">Partner Verification</div>
+                <div style="font-size: 14px; color: #8E88A8">Verification required to access lead registration.</div>
+              </div>
+            </div>
+            <label style="position: relative; margin-top: 24px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #8E88A8">PARTNER EMAIL</span>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap">
+                <input type="email" v-model="leadEmail" @input="leadError = ''" @keyup.enter="verifyPartner" placeholder="you@partnercompany.com" class="fi" style="flex: 1 1 220px; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px" />
+                <button type="button" @click="verifyPartner" class="nb" style="cursor: pointer; font: 700 15px Inter, sans-serif; padding: 14px 22px; border-radius: 10px; border: 0; background: #2DD4BF; color: #07040F">Verify Email</button>
+              </div>
             </label>
-            <label class="consent-row">
-              <input type="checkbox" v-model="form.consent_communications" />
-              <span class="consent-text">
-                I consent to receiving communications regarding the partner program, updates, and
-                marketing materials.
-              </span>
-            </label>
+            <div v-if="leadError" role="alert" style="margin-top: 10px; font-size: 13px; color: #FCA5A5">{{ leadError }}</div>
+            <div style="position: relative; margin-top: 20px; font-size: 14px; color: #B9B3D1">Not a partner yet? <a href="#apply" style="color: #5EEAD4; font-weight: 600">Register as a Partner →</a></div>
           </div>
-
-          <button type="button" class="submit-btn" :disabled="submitting" @click="submitApplication">
-            <span v-if="submitting" class="spinner-border spinner-border-sm me-2"></span>
-            {{ submitting ? 'Submitting...' : 'Submit Application' }}
-          </button>
-        </form>
-      </div>
-    </section>
+        </div>
+      </section>
+    </main>
 
     <Footer />
-  </main>
+  </div>
 </template>
 
 <script>
-import Header from "@/components/admin-component/Header.vue";
-import Footer from "@/components/admin-component/Footer.vue";
+import Header from '@/components/admin-component/Header.vue';
+import Footer from '@/components/admin-component/Footer.vue';
+import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import markIcon from '@/assets/images/vaptfix-mark.svg';
 import axios from "axios";
 import Swal from "sweetalert2";
+import '@/assets/vfx.css';
+
 // Local: use Vite proxy. Production: call backend directly
 const PARTNERS_BASE = import.meta.env.DEV
   ? ''
   : 'https://vaptbackend.secureitlab.com';
 const publicApi = axios.create({ baseURL: PARTNERS_BASE });
 
+const STEP_TITLES = ['Contact', 'Company', 'Partnership', 'Qualification'];
+// Which step shows each field, so an error can open the right step.
+const STEP_FIELDS = [
+  ['full_name', 'job_title', 'work_email', 'phone_country_code', 'phone_number', 'linkedin_profile'],
+  ['company_name', 'website', 'country', 'industry', 'company_size', 'year_founded'],
+  ['partner_type', 'why_partner', 'markets_regions', 'target_customer', 'promotion_plan'],
+  ['sells_similar_service', 'estimated_referrals_per_year', 'total_active_clients', 'audience_description', 'privacy'],
+];
+
 export default {
   name: "PartnerView",
-  components: { Header, Footer },
+  components: { Header, Footer, MatrixRain },
   data() {
     return {
+      markIcon,
+      step: 0,
+      leadEmail: '',
+      leadError: '',
       countries: [],
       companySizeOptions: [],
       partnerTypeOptions: [],
@@ -309,10 +405,6 @@ export default {
         consent_communications: false,
       },
 
-      cddOpen: false,
-      cddSearch: '',
-      pcdOpen: false,
-      pcdSearch: '',
       errors: {},
       submitting: false,
       submitError: '',
@@ -335,47 +427,68 @@ export default {
     } catch (e) {
       console.error("Failed to load form options:", e);
     }
-    this._cddClose = (e) => {
-      if (this.$refs.cddWrap && !this.$refs.cddWrap.contains(e.target)) this.cddOpen = false;
-      if (this.$refs.pcdWrap && !this.$refs.pcdWrap.contains(e.target)) this.pcdOpen = false;
-    };
-    document.addEventListener('click', this._cddClose);
-  },
-  beforeUnmount() {
-    document.removeEventListener('click', this._cddClose);
   },
 
   computed: {
-    cddFiltered() {
-      const q = this.cddSearch.toLowerCase();
-      return q ? this.countries.filter(c => c.toLowerCase().includes(q)) : this.countries;
-    },
-    phoneCodeLabel() {
-      const selected = this.phoneCountryCodes.find(
-        (item) => item.code === this.form.phone_country_code,
-      );
-      return selected
-        ? `${selected.country} (${selected.code})`
-        : this.form.phone_country_code || 'Code';
-    },
-    pcdFiltered() {
-      const q = this.pcdSearch.toLowerCase().trim();
-      if (!q) return this.phoneCountryCodes;
-      return this.phoneCountryCodes.filter((item) => {
-        const label = `${item.country} ${item.code}`.toLowerCase();
-        return label.includes(q);
+    steps() {
+      return STEP_TITLES.map((t, index) => {
+        const on = index === this.step;
+        const past = index < this.step;
+        return {
+          t,
+          mark: past ? '✓' : String(index + 1),
+          cur: on ? 'step' : undefined,
+          pick: () => { this.step = index; },
+          bar: on || past ? '#2DD4BF' : 'rgba(255,255,255,.12)',
+          glow: on ? '0 0 12px rgba(45,212,191,.6)' : 'none',
+          dotBg: on ? '#2DD4BF' : past ? 'rgba(45,212,191,.2)' : 'rgba(255,255,255,.08)',
+          dotFg: on ? '#07040F' : past ? '#5EEAD4' : '#8E88A8',
+          fg: on ? '#FFFFFF' : '#8E88A8',
+        };
       });
+    },
+    nextLabel() {
+      if (this.submitting) return 'Submitting...';
+      return this.step === STEP_TITLES.length - 1 ? 'Submit Application' : 'Continue →';
     },
   },
   methods: {
-    selectPhoneCode(item) {
-      this.form.phone_country_code = item.code;
-      this.pcdOpen = false;
-      this.pcdSearch = '';
-      if (this.errors.phone_country_code) delete this.errors.phone_country_code;
+    next() {
+      if (this.step === STEP_TITLES.length - 1) {
+        this.submitApplication();
+        return;
+      }
+      // Only this step's problems matter until the final submit.
+      this.validateForm();
+      this.errors = Object.fromEntries(
+        Object.entries(this.errors).filter(([field]) => STEP_FIELDS[this.step].includes(field)),
+      );
+      if (Object.keys(this.errors).length) this.showFirstError();
+      else this.step += 1;
     },
-    async submitApplication() {
-      // Clear previous errors
+    showFirstError() {
+      const step = STEP_FIELDS.findIndex((names) => names.some((name) => this.errors[name]));
+      if (step >= 0) this.step = step;
+      this.$nextTick(() => {
+        const visible = [...this.$el.querySelectorAll('.field-error')].find((el) => el.offsetParent);
+        if (visible) visible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
+    /** Same check as the lead portal: only a registered partner email passes. */
+    verifyPartner() {
+      const email = this.leadEmail.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        this.leadError = 'Enter a valid work email address.';
+        return;
+      }
+      if (email !== (localStorage.getItem('partnerEmail') || '').toLowerCase()) {
+        this.leadError = 'Email not recognized as a registered partner. Please check your email or register as a partner.';
+        return;
+      }
+      this.$router.push('/partner-lead-portal');
+    },
+    /** Fills `errors` for the whole form; true when nothing is missing. */
+    validateForm() {
       this.errors = {};
       let hasError = false;
 
@@ -416,13 +529,11 @@ export default {
         hasError = true;
       }
       if (!this.form.agreed_privacy_policy){ this.errors.privacy = 'Please agree to the Privacy Policy.'; hasError = true; }
-
-      if (hasError) {
-        // Scroll to first error
-        this.$nextTick(() => {
-          const el = document.querySelector('.field-error');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
+      return !hasError;
+    },
+    async submitApplication() {
+      if (!this.validateForm()) {
+        this.showFirstError();
         return;
       }
 
@@ -476,10 +587,7 @@ export default {
             : data?.message || data?.detail || data?.error || 'Submission failed. Please try again.';
 
         if (fieldMessages.length) {
-          this.$nextTick(() => {
-            const el = document.querySelector('.field-error');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          });
+          this.showFirstError();
         }
 
         Swal.fire({
@@ -551,342 +659,16 @@ export default {
 </script>
 
 <style scoped>
-.partner-page {
-  background: #f8f9fc;
-}
+.vfx .fi { box-sizing: border-box; }
+.vfx .fi:focus { outline: none; border-color: #2DD4BF !important; box-shadow: 0 0 0 3px rgba(45, 212, 191, .2); }
+.vfx .fi::placeholder { color: #6B6585; }
+.vfx .fi[aria-invalid='true'] { border-color: #EF4444 !important; }
+.vfx .field-error { font-size: 13px; color: #FCA5A5; }
+.vfx .steps-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vfx .phone-field { grid-column: span 2; }
 
-.container {
-  width: min(1100px, 92%);
-  margin: 0 auto;
-}
-
-.partner-hero {
-  padding: 140px 0 70px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
-  gap: 28px;
-  align-items: center;
-}
-
-.hero-content .kicker {
-  color: #0f696e;
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  font-weight: 700;
-}
-
-.hero-content h1 {
-  margin: 14px 0;
-  color: #241447;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.hero-content h1 span {
-  color: #0f696e;
-}
-
-.hero-content p {
-  max-width: 720px;
-  color: #49454f;
-}
-
-.partner-tier-card {
-  background: #ffffff;
-  border-radius: 22px;
-  padding: 24px;
-  box-shadow: 0 16px 34px rgba(47, 72, 88, 0.1);
-}
-
-.tier-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.tier-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: #241447;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.tier-text h3 { margin: 0; color: #231645; font-size: 1rem; font-weight: 700; }
-.tier-text p  { margin: 2px 0 0; color: #5f6168; font-size: 12px; max-width: 100%; }
-
-.tier-progress {
-  margin-top: 18px;
-  height: 8px;
-  border-radius: 999px;
-  background: #d7dde4;
-  overflow: hidden;
-}
-
-.tier-fill {
-  display: block;
-  width: 75%;
-  height: 100%;
-  border-radius: 999px;
-  background: #0f696e;
-}
-
-.tier-footer {
-  margin-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #495159;
-  font-weight: 700;
-}
-
-.partner-form-section { padding: 0 0 90px; }
-.partner-form { display: grid; gap: 22px; }
-
-.form-card {
-  background: #f2f3f6;
-  border-radius: 24px;
-  padding: 28px;
-}
-
-.section-head {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.section-head span {
-  font-size: 2rem;
-  color: rgba(36, 20, 71, 0.25);
-  font-weight: 800;
-}
-
-.section-head h2 {
-  margin: 0;
-  color: #241447;
-  font-size: 1.5rem;
-}
-
-.grid { display: grid; gap: 14px; }
-.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.one-col  { grid-template-columns: 1fr; }
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  color: #5a5660;
-  text-transform: uppercase;
-}
-
-input, select, textarea {
-  border: none;
-  border-radius: 12px;
-  background: #fff;
-  color: #1f1f22;
-  font-size: 14px;
-  padding: 12px;
-  outline: none;
-}
-
-.phone-row {
-  display: grid;
-  grid-template-columns: minmax(160px, 220px) 1fr;
-  gap: 10px;
-}
-
-.phone-code-wrap,
-.phone-input {
-  width: 100%;
-  min-width: 0;
-}
-
-.phone-code-wrap .cdd-trigger {
-  min-height: 46px;
-}
-
-.pcd-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding-right: 6px;
-}
-
-@media (max-width: 576px) {
-  .phone-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-.full { grid-column: 1 / -1; }
-
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 10px;
-}
-
-.inline {
-  background: #fff;
-  border-radius: 12px;
-  padding: 12px;
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 14px;
-  color: #191c1e;
-}
-
-.inline span { margin-top: 8px; margin-right: 16px; font-weight: 500; }
-
-.consent { display: grid; gap: 16px; margin-top: 8px; }
-
-.consent-row {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  color: #545a61;
-  font-size: 14px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.consent-row input[type="checkbox"] {
-  width: 10px;
-  height: 10px;
-  margin-top: 4px;
-  padding: 0;
-  border: 1px solid #d2d7dd;
-  border-radius: 2px;
-  appearance: none;
-  background: #f8f9fc;
-  flex-shrink: 0;
-  cursor: pointer;
-  position: relative;
-}
-
-.consent-row input[type="checkbox"]:checked { border-color: #0f696e; background: #0f696e; }
-.consent-row input[type="checkbox"]:checked::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: -1px;
-  width: 3px;
-  height: 6px;
-  border: solid #ffffff;
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-}
-
-.consent-text {
-  line-height: 1.55;
-  color: #4f555c;
-  text-transform: none;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.policy-link { color: #1d6f73; font-weight: 700; text-decoration: none; }
-.policy-link:hover { text-decoration: underline; }
-
-.submit-error {
-  color: #dc2626;
-  font-size: 14px;
-  text-align: center;
-  margin: 0;
-}
-
-.submit-btn {
-  border: none;
-  width: 100%;
-  border-radius: 999px;
-  padding: 15px 20px;
-  background: #241447;
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.submit-btn:not(:disabled):hover { opacity: 0.88; }
-
-/* Country custom dropdown */
-.cdd-wrap { position: relative; }
-.cdd-trigger {
-  display: flex; justify-content: space-between; align-items: center;
-  background: #fff; border-radius: 12px; padding: 12px;
-  cursor: pointer; font-size: 14px; font-weight: 400;
-  text-transform: none; letter-spacing: 0; color: #1f1f22;
-}
-.cdd-menu {
-  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
-  background: #fff; border-radius: 12px; z-index: 9999;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.13); overflow: hidden;
-}
-.cdd-search {
-  width: 100%; border: none; border-bottom: 1px solid #e2e8f0;
-  border-radius: 0; padding: 10px 14px; font-size: 13px;
-  background: #f8f9fc; outline: none;
-}
-.cdd-list { max-height: 220px; overflow-y: auto; }
-.cdd-item {
-  padding: 10px 14px; font-size: 14px; color: #1f1f22;
-  cursor: pointer; font-weight: 400;
-  text-transform: none; letter-spacing: 0;
-}
-.cdd-item:hover { background: #f1f5f9; }
-.cdd-item.active { background: #e0f2f1; color: #0f696e; font-weight: 600; }
-.cdd-empty { padding: 10px 14px; font-size: 13px; color: #94a3b8; }
-.field-error { color: #dc2626; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-top: 2px; }
-
-.req {
-  color: #dc2626;
-  font-weight: 800;
-  margin-left: 2px;
-  display: inline;
-  font-size: 1.15em;
-}
-
-.label-text {
-  display: inline-block;
-}
-.cdd-trigger.error { outline: 1.5px solid #dc2626; }
-
-
-
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .partner-tier-card { max-width: 540px; }
-  .two-col { grid-template-columns: 1fr; }
-  .split { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 576px) {
-  .partner-hero { padding: 96px 0 48px; }
-  .partner-form-section { padding: 0 0 64px; }
-  .form-card { padding: 20px 18px; border-radius: 18px; }
-  .partner-tier-card { max-width: none; width: 100%; }
-  .container { width: min(1100px, 94%); }
-  .submit-btn { font-size: 1rem; padding: 14px 16px; }
+@media (max-width: 575px) {
+  .vfx .phone-field { grid-column: auto; }
+  .vfx .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

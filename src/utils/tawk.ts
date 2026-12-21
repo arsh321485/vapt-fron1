@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = new Set([
   "knowledge-base",
   "how-vaptfix-works",
   "our-team",
+  "live-threats",
   "nvidia-inception",
   "integrations",
   "security",
@@ -26,7 +27,10 @@ const PUBLIC_ROUTES = new Set([
   "sub-processors",
 ]);
 
+type TawkPlacement = { position: "bl" | "br"; xOffset: number; yOffset: number };
+
 type TawkApi = {
+  customStyle?: { visibility: { desktop: TawkPlacement; mobile: TawkPlacement } };
   hideWidget?: () => void;
   showWidget?: () => void;
   minimize?: () => void;
@@ -75,6 +79,14 @@ function applyVisibility() {
 function ensureScript() {
   if (document.getElementById(SCRIPT_ID)) return;
   window.Tawk_API = window.Tawk_API || {};
+  // Bottom left: the right corner belongs to the live threat radar. On phones the radar pill
+  // is nearly full width, so the chat sits above it. Must be set before the script loads.
+  window.Tawk_API.customStyle = {
+    visibility: {
+      desktop: { position: "bl", xOffset: 20, yOffset: 20 },
+      mobile: { position: "bl", xOffset: 12, yOffset: 76 },
+    },
+  };
   const previousOnLoad = window.Tawk_API.onLoad;
   window.Tawk_API.onLoad = () => {
     previousOnLoad?.();

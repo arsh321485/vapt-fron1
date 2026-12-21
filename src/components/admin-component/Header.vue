@@ -1,76 +1,35 @@
 <template>
   <main>
-    <nav class="navbar navbar-expand-lg fixed-top">
-      <div class="container-fluid">
-
-        <router-link :to="appHomePath"><img src="@/assets/images/vaptfix_white.png" alt="logo" class="me-5" width="90" height="30"></router-link>
-        <!-- <div class="browser-bar" style="height: 40px;">
-        <img src="@/assets/images/logo-capital.png" alt="">
-      </div>  -->
+    <nav class="navbar navbar-expand-xl fixed-top" :class="{ 'is-solid': !isMarketingPage }">
+      <div class="container-fluid nav-inner">
+        <router-link :to="appHomePath" class="nav-brand">
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX home" width="176" height="40">
+        </router-link>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
           aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-          <!-- Left nav links -->
-          <ul class="navbar-nav me-auto gap-4">
-            <li class="nav-item">
+          <ul class="navbar-nav mx-auto">
+            <li v-for="link in navLinks" :key="link.label" class="nav-item">
               <router-link
-                :to="appHomePath"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': isPublicHomePage }"
-                style="font-size: 1rem;"
-                :aria-current="isPublicHomePage ? 'page' : undefined"
+                :to="link.to"
+                class="nav-link"
+                :class="{ 'nav-link-current': link.current }"
+                :aria-current="link.current ? 'page' : undefined"
               >
-                Home
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link
-                to="/features"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': $route.path === '/features' }"
-                style="font-size: 1rem;"
-                :aria-current="$route.path === '/features' ? 'page' : undefined"
-              >
-                Features
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/pricingplan" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Pricing
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/knowledge-base" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Knowledge Base
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/how-vaptfix-works" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                How VAPTFIX Works
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link
-                to="/our-team"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': $route.path === '/our-team' }"
-                style="font-size: 1rem;"
-                :aria-current="$route.path === '/our-team' ? 'page' : undefined"
-              >
-                Our Team
+                {{ link.label }}
               </router-link>
             </li>
             <li class="nav-item dropdown">
               <a
-                class="nav-link dropdown-toggle text-white text-decoration-none"
+                class="nav-link dropdown-toggle"
+                :class="{ 'nav-link-current': isPartnerPage }"
                 href="#"
                 role="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
-                style="font-size: 1rem;"
               >
                 Partners
               </a>
@@ -87,19 +46,17 @@
                 </li>
               </ul>
             </li>
-            <!-- <li class="nav-item">
-              <router-link to="/vulnerabilityexplorer" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Vulnerability Explorer
+            <li class="nav-item">
+              <router-link
+                to="/live"
+                class="nav-link nav-live"
+                :class="{ 'nav-link-current': $route.path === '/live' }"
+                :aria-current="$route.path === '/live' ? 'page' : undefined"
+              >
+                ● Live Threats
               </router-link>
-            </li> -->
-            <!-- <li class="nav-item">
-              <router-link to="/usersignup" class="nav-link text-white text-decoration-none">
-                Dashboard screen
-              </router-link>
-            </li> -->
-
+            </li>
           </ul>
-
 
           <div class="header-cta d-flex align-items-center gap-3">
             <template v-if="showProfileInHeader">
@@ -173,42 +130,10 @@
               </div>
             </template>
             <template v-else>
-              <button type="button" class="btn hero-btn text-light text-decoration-none" @click="openAdminSignUpModal">
-               Get Started
-                <i class="bi bi-arrow-right-circle-fill fs-5 ms-1"></i>
-              </button>
-              <button type="button" class="btn signup-modal-btn text-light text-decoration-none" @click="openSignUpModal">
-                Sign In
-                <i class="bi bi-arrow-right-circle-fill fs-5 ms-1"></i>
-              </button>
+              <button type="button" class="nav-signin" @click="openSignUpModal">Sign In</button>
+              <button type="button" class="nav-start" @click="openAdminSignUpModal">Get Started</button>
             </template>
           </div>
-
-
-          <!-- <div class="d-flex justify-content-start gap-2">
-
-  <template v-if="!user">
-    <router-link to="/signup" class="text-white text-decoration-none" tag="button">Signup /</router-link>
-    <router-link to="/signin" class="text-white text-decoration-none" tag="button">Signin</router-link>
-  </template>
-
-
-<template v-else>
-    <router-link to="/profile" class="text-center text-decoration-none d-flex flex-column align-items-center">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/147/147144.png"
-        alt="Profile"
-        class="rounded-circle"
-        width="25"
-        height="25"
-      />
-      <p class="text-light mb-0" style="font-size: 14px;">
-  {{ user.firstname }} {{ user.lastname }}
-</p>
-    </router-link>
-  </template>
-</div> -->
-
         </div>
       </div>
     </nav>
@@ -275,6 +200,18 @@ function hasAuthToken() {
   return !!(token && token !== 'null' && token !== 'undefined');
 }
 
+// Pages that use the dark marketing design; the bar is see-through only over these.
+const MARKETING_PATHS = [
+  '/home',
+  '/features',
+  '/pricingplan',
+  '/knowledge-base',
+  '/how-vaptfix-works',
+  '/our-team',
+  '/partner',
+  '/live',
+];
+
 export default {
   name: 'Header',
   components: {
@@ -301,6 +238,23 @@ export default {
     };
   },
   computed: {
+    isMarketingPage() {
+      return this.isPublicHomePage || MARKETING_PATHS.includes(this.$route.path);
+    },
+    isPartnerPage() {
+      return ['/partner', '/partner-lead-portal'].includes(this.$route.path);
+    },
+    navLinks() {
+      const page = (label, to) => ({ label, to, current: this.$route.path === to });
+      return [
+        { label: 'Home', to: this.appHomePath, current: this.isPublicHomePage },
+        page('Features', '/features'),
+        page('Pricing', '/pricingplan'),
+        page('Knowledge Base', '/knowledge-base'),
+        page('How VAPTFIX Works', '/how-vaptfix-works'),
+        page('Our Team', '/our-team'),
+      ];
+    },
     isTeamMember() {
       return !!(this.user && (Array.isArray(this.user.Member_role) || Array.isArray(this.user.Member_role)));
     },
@@ -596,21 +550,66 @@ export default {
 
 <style scoped>
 .navbar {
-  background-color: #241447 !important;
+  min-height: 72px;
+  padding: 0 !important;
+  background-color: rgba(7, 4, 15, 0.82) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+  font-family: Inter, system-ui, sans-serif;
 }
 
-.navbar img[alt="logo"] {
-  height: 34px;
-  width: auto;
-  max-width: 150px;
-  object-fit: contain;
-  object-position: left center;
+/* Over light pages the see-through bar would turn grey. */
+.navbar.is-solid {
+  background-color: #07040f !important;
+}
+
+.nav-inner {
+  max-width: 1308px;
+  margin: 0 auto;
+  padding: 0 24px !important;
+  gap: 22px;
+}
+
+.nav-brand img {
+  display: block;
+  width: 176px;
+  height: 40px;
+  margin-top: 6px;
+}
+
+.navbar-nav {
+  gap: 20px;
+}
+
+.navbar .navbar-nav .nav-link {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  color: #b9b3d1;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus-visible,
+.navbar .navbar-nav .nav-link.show {
+  color: #ffffff;
+}
+
+.navbar .navbar-nav .nav-link-current {
+  color: #ffffff;
+  border-bottom-color: #2dd4bf;
+}
+
+.navbar .navbar-nav .nav-live {
+  color: #fca5a5;
 }
 
 /* ── Partners dropdown to match website theme ── */
 .dropdown-menu {
-  background: rgba(18, 10, 38, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0e0920;
+  border: 1px solid rgba(45, 212, 191, 0.25);
   border-radius: 14px;
   padding: 8px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
@@ -624,76 +623,77 @@ export default {
 
 .dropdown-item:hover,
 .dropdown-item:focus {
-  background: rgba(15, 105, 110, 0.22);
+  background: rgba(45, 212, 191, 0.12);
   color: #ffffff;
 }
 
 .dropdown-item:active {
-  background: rgba(15, 105, 110, 0.35);
+  background: rgba(45, 212, 191, 0.22);
   color: #ffffff;
 }
 
-.hero-btn {
-  background-color: #0f696e;
-  border-radius: 999px;
-  /* padding: 0.8rem 1.5rem; */
-  padding: 4px 12px;
-  color: #ffffff;
-  font-size: 1rem;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.hero-btn:hover {
-  background-color: #0a4e52;
-  color: white;
-}
-
-/* ── User Sign In button ── */
-.signin-btn {
+.nav-signin {
+  padding: 12px 6px;
+  border: 0;
   background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 5px 16px;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
+  color: #e9e5f5;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-.signin-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #ffffff;
+.nav-signin:hover {
+  color: #5eead4;
 }
 
-/* ── Sign Up Modal Button ── */
-.signup-modal-btn {
-  background-color: #0f696e;
-  border: none;
-  border-radius: 999px;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 400;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
+.nav-start {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2dd4bf;
+  color: #07040f;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
+  animation: nav-glow 4s ease-in-out infinite;
 }
 
-.signup-modal-btn:hover {
-  background-color: #0a4e52;
-  color: #ffffff;
+.nav-start:hover {
+  background: #5eead4;
+}
+
+@keyframes nav-glow {
+  50% { box-shadow: 0 0 40px rgba(45, 212, 191, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-start { animation: none; }
+}
+
+/* The full link row only just fits here. */
+@media (min-width: 1200px) and (max-width: 1299.98px) {
+  .nav-inner { gap: 14px; }
+  .nav-brand img { width: 154px; height: 35px; }
+  .navbar-nav { gap: 16px; }
+}
+
+@media (max-width: 1199.98px) {
+  .nav-inner { min-height: 72px; }
+
+  .navbar-collapse {
+    max-height: calc(100vh - 72px);
+    padding: 8px 0 20px;
+    overflow-y: auto;
+  }
+
+  .navbar-nav {
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .navbar .navbar-nav .nav-link {
+    display: inline-block;
+    padding: 9px 0;
+  }
 }
 
 .header-cta .dropdown-box {
@@ -721,10 +721,5 @@ export default {
 
 .header-cta :deep(.nav-menu) {
   color: #ffffff;
-}
-
-.nav-link-current {
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 #ccfbf1;
 }
 </style>
