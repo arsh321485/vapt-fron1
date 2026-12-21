@@ -7,7 +7,7 @@
 
    <div class="browser-bar">
     <router-link :to="logoPath">
-        <img src="@/assets/images/vaptfix_white.png" alt="VAPTFIX">
+        <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX">
         </router-link>
       </div>
     <!-- Right Section -->
@@ -281,7 +281,7 @@ body {
 .browser-bar img {
   height: 36px;
   width: auto;
-  max-width: 148px;
+  max-width: 160px;
   object-fit: contain;
   object-position: left center;
 }

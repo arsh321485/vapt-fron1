@@ -586,21 +586,25 @@ const router = createRouter({
       redirect: "/home",
     },
   ],
-  scrollBehavior(to, from, savedPosition) {
-    // Scroll to top for these public confirmation / onboarding pages
-    if (
-      to.path === "/admindashboardonboarding" ||
-      to.path === "/webinarform-thankyou" ||
-      to.path === "/webinarform" ||
-      to.path === "/how-vaptfix-works" ||
-      to.path === "/our-team"
-    ) {
-      return new Promise((resolve) => {
-        setTimeout(() => resolve({ top: 0, left: 0 }), 0);
-      });
+  scrollBehavior(to, from) {
+    // "instant" because Bootstrap sets scroll-behavior: smooth on :root, which
+    // would open the new page midway and then slide up.
+    const top = { top: 0, left: 0, behavior: "instant" as const };
+
+    if (to.path === from.path) {
+      // Clicking the link of the current page goes back to its top. Query and
+      // hash changes (filters, tabs, in-page anchors) keep the position.
+      const sameQuery = JSON.stringify(to.query) === JSON.stringify(from.query);
+      return sameQuery && !to.hash ? top : false;
     }
-    // For other routes, preserve default behavior
-    return false;
+
+    // Links to a section of another page, e.g. /live#CVE-...
+    if (to.hash && document.getElementById(to.hash.slice(1))) {
+      return { el: to.hash, top: 90, behavior: "instant" as const };
+    }
+
+    // Every page opens at the top.
+    return top;
   },
 });
 

@@ -3,7 +3,7 @@
     <div class="container d-flex align-items-center justify-content-center min-vh-100">
     <div class="row overflow-hidden w-100">
       <div class="col-lg-6 col-md-12 px-5 pb-4 form-section">
-        <img src="@/assets/images/logo-capital.png" alt="" class="mb-4" style="height: 40px;">
+        <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="" class="mb-4" style="height: 40px;">
         <h3 class="mb-2">Forgot Password</h3>
         <p class="text-muted mb-4">
           Enter your registered email to reset your password.

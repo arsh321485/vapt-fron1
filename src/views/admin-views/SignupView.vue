@@ -3,9 +3,9 @@
     <div class="signup-card" :class="{ 'signup-card-otp': otpSent }">
 
       <!-- Logo Header -->
-      <div class="text-center mb-4" :class="{ 'signup-top-header': !otpSent }">
+      <div v-if="!otpSent" class="text-center mb-4 signup-top-header">
         <img
-          src="@/assets/images/vaptfix_white.png"
+          src="@/assets/images/vaptfix-ai-logo.svg"
           alt="VAPTFIX"
           class="signup-logo"
         />
@@ -15,7 +15,7 @@
       <div v-if="otpSent" class="otp-verify-wrap">
         <header class="otp-verify-header">
           <div class="otp-brand">
-            <img src="@/assets/images/vaptfix_white.png" alt="VAPTFIX" class="otp-brand-logo" />
+            <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="otp-brand-logo" />
           </div>
         </header>
 

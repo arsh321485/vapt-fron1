@@ -41,7 +41,7 @@
 
         <!-- User Sign In Form -->
         <div v-if="showForm && formType === 'user'" class="form-container">
-          <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signin-logo" width="96" height="31">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -237,7 +237,7 @@
 
         <!-- Admin Sign In Form -->
         <div v-if="showForm && formType === 'admin'" class="form-container">
-          <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signin-logo" width="96" height="31">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -2001,7 +2001,7 @@ export default {
 
 .signin-logo {
   display: block;
-  width: 96px;
+  width: 132px;
   height: auto;
   margin: 0 auto 8px;
   background: transparent;

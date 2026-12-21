@@ -14,11 +14,11 @@
               <a :href="demoUrl" target="_blank" rel="noopener" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Book a Demo →</a>
               <a href="#lifecycle" style="border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">Explore the Workflow</a>
             </div>
-            <div style="margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #8E88A8">AVAILABLE ON</div>
+            <div style="margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #5EEAD4">AVAILABLE ON</div>
             <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px">
-              <span style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 10px; padding: 9px 14px; font-size: 14px; color: #FFFFFF"><img :src="markIcon" alt="" style="width: 22px; height: 22px" />Web Platform</span>
-              <button type="button" @click="startSlackSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 10px; padding: 9px 14px; font-size: 14px; color: #FFFFFF"><img :src="slackIcon" alt="" style="width: 22px; height: 22px; border-radius: 4px" />Sign up with Slack</button>
-              <button type="button" @click="startTeamsSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 10px; padding: 9px 14px; font-size: 14px; color: #FFFFFF"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span class="avail"><img :src="markIcon" alt="" style="width: 22px; height: 22px" />Web Platform</span>
+              <button type="button" @click="startSlackSignup" class="vf-btn avail"><img :src="slackIcon" alt="" style="width: 22px; height: 22px; border-radius: 4px" />Sign up with Slack</button>
+              <button type="button" @click="startTeamsSignup" class="vf-btn avail"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
             </div>
             <p style="margin: 12px 0 0; font-size: 14px; color: #8E88A8">Assign vulnerabilities and track remediation without leaving your collaboration platform.</p>
           </div>
@@ -713,6 +713,28 @@ export default {
 
 .vfx .dash { border: 1px dashed rgba(45, 212, 191, .5); }
 
+/* "Available on" chips in the hero. */
+.vfx .avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 13px;
+  border: 1px solid rgba(45, 212, 191, .55);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(45, 212, 191, .2), rgba(124, 58, 237, .26)), #0e0920;
+  box-shadow: 0 0 22px rgba(45, 212, 191, .2), inset 0 1px 0 rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.vfx button.avail:hover,
+.vfx button.avail:focus-visible {
+  transform: translateY(-2px);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 34px rgba(45, 212, 191, .42), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
 /* The route lines only make sense beside the team cards. */
 @media (max-width: 991px) {
   .vfx .route-map { width: 100%; justify-content: center; }
@@ -722,5 +744,7 @@ export default {
 
 @media (prefers-reduced-motion: reduce) {
   .vfx .ln { animation: none; }
+  .vfx .avail { transition: none; }
+  .vfx button.avail:hover, .vfx button.avail:focus-visible { transform: none; }
 }
 </style>

@@ -11,7 +11,7 @@
         <!-- Sign Up Form -->
         <div v-if="!otpSent" class="form-container">
           <div class="signup-header">
-            <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signup-logo" width="124" height="40">
+            <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signup-logo" width="150" height="34">
             <h3 class="form-title">Get Started</h3>
             <p class="form-subtitle">Create your VAPTFIX account to begin your security engagement</p>
           </div>
@@ -1187,7 +1187,7 @@ export default {
 }
 .signup-logo {
   display: block;
-  width: 124px;
+  width: 150px;
   height: auto;
   margin: 0 auto 12px;
   background: transparent;
