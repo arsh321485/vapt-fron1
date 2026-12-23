@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
         <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
@@ -139,6 +140,7 @@ import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import TickIcon from '@/components/marketing/TickIcon.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import TOPICS from '@/data/marketing/knowledgeBaseTopics.json';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 // Same order as the topics file. These hashes are the page's public deep links.
@@ -166,7 +168,7 @@ const SEARCH_INDEX = TOPICS.map((topic) => {
 
 export default {
   name: 'KnowledgeBaseView',
-  components: { Header, Footer, MatrixRain, TickIcon },
+  components: { PageRain, Header, Footer, MatrixRain, TickIcon },
   data() {
     return {
       demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',

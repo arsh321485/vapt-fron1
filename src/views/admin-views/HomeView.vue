@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <!-- STATUS STRIP -->
       <div style="border-bottom: 1px solid rgba(45,212,191,.12); background: #0B0718; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8">
         <div class="mq" style="padding: 9px 0; white-space: nowrap; gap: 48px">
@@ -17,10 +18,10 @@
           <div class="up" style="flex: 1 1 500px; min-width: 0">
             <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; margin-bottom: 28px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>Vetted, tested security. Trusted by experts.</div>
             <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(46px, 6.2vw, 80px); line-height: 1.02; letter-spacing: -.03em; color: #FFFFFF">Turn <span class="gl" data-t="Vulnerabilities">Vulnerabilities</span> into <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">Verified Remediation.</span></h1>
-            <p style="margin: 28px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 580px">VAPTFIX transforms vulnerability findings into actionable, AI-powered remediation plans. Your team reviews, approves, and executes fixes directly through the VAPTFIX website, Slack, or Microsoft Teams—all while maintaining a clear, traceable audit trail.</p>
+            <p style="margin: 28px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 580px">VAPTFIX transforms vulnerability findings into actionable, AI-powered remediation plans. Your team reviews, approves, and executes fixes directly through the VAPTFIX website, Slack, Microsoft Teams, or Google Workspace—all while maintaining a clear, traceable audit trail.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
               <button type="button" @click="openGetStarted" class="vf-btn" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Get Started →</button>
-              <button type="button" @click="openGetStarted" style="cursor: pointer; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font: 500 16px Inter, sans-serif; padding: 16px 26px; border-radius: 12px">Try the demo account</button>
+              <button type="button" @click="openDemo" style="cursor: pointer; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font: 500 16px Inter, sans-serif; padding: 16px 26px; border-radius: 12px">Experience VAPTFIX</button>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8">
               <span style="border: 1px solid rgba(255,255,255,.1); padding: 6px 10px; border-radius: 6px">WEB</span>
@@ -144,8 +145,8 @@
               </div>
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">05 / COLLABORATION</div>
             </div>
-            <h3 style="margin: 16px 0 8px; font-size: 18px; color: #FFFFFF">Assign It in Slack or Teams. Track It to Done.</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack or Teams, and track every fix to closure, whether it's your engineer or a third-party vendor.</p>
+            <h3 style="margin: 16px 0 8px; font-size: 18px; color: #FFFFFF">Assign It in Slack, Teams or Google Workspace. Track It to Done.</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack, Microsoft Teams or Google Workspace, and track every fix to closure, whether it's your engineer or a third-party vendor.</p>
           </div>
           <div class="lift" style="position: relative; overflow: hidden; flex: none; width: 340px; box-sizing: border-box; border: 1px solid rgba(45,212,191,.18); background: #0E0920; border-radius: 16px; padding: 22px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
@@ -242,8 +243,8 @@
               </div>
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">05 / COLLABORATION</div>
             </div>
-            <h3 style="margin: 16px 0 8px; font-size: 18px; color: #FFFFFF">Assign It in Slack or Teams. Track It to Done.</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack or Teams, and track every fix to closure, whether it's your engineer or a third-party vendor.</p>
+            <h3 style="margin: 16px 0 8px; font-size: 18px; color: #FFFFFF">Assign It in Slack, Teams or Google Workspace. Track It to Done.</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack, Microsoft Teams or Google Workspace, and track every fix to closure, whether it's your engineer or a third-party vendor.</p>
           </div>
           <div class="lift" style="position: relative; overflow: hidden; flex: none; width: 340px; box-sizing: border-box; border: 1px solid rgba(45,212,191,.18); background: #0E0920; border-radius: 16px; padding: 22px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
@@ -528,7 +529,7 @@
                 </div>
                 <button type="button" @click="integs[0].pick" :aria-pressed="integs[0].on" class="lift" style="cursor: pointer; position: absolute; left: 154px; top: 0px; width: 132px; padding: 12px 10px; border-radius: 16px; background: #0E0920; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px Inter, sans-serif; color: #FFFFFF" :style="{ border: `1px solid ${integs[0].border}`, boxShadow: integs[0].glow }"><img :src="teamsIcon" alt="" style="width: 44px; height: 44px; border-radius: 11px; background: #FFFFFF; object-fit: contain; padding: 4px; box-sizing: border-box" />Microsoft Teams</button>
                 <button type="button" @click="integs[1].pick" :aria-pressed="integs[1].on" class="lift" style="cursor: pointer; position: absolute; left: 16px; top: 318px; width: 132px; padding: 12px 10px; border-radius: 16px; background: #0E0920; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px Inter, sans-serif; color: #FFFFFF" :style="{ border: `1px solid ${integs[1].border}`, boxShadow: integs[1].glow }"><img :src="slackIcon" alt="" style="width: 44px; height: 44px; border-radius: 11px; background: #FFFFFF; object-fit: contain; padding: 4px; box-sizing: border-box" />Slack</button>
-                <button type="button" @click="integs[2].pick" :aria-pressed="integs[2].on" class="lift" style="cursor: pointer; position: absolute; left: 292px; top: 318px; width: 132px; padding: 12px 10px; border-radius: 16px; background: #0E0920; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px Inter, sans-serif; color: #FFFFFF" :style="{ border: `1px solid ${integs[2].border}`, boxShadow: integs[2].glow }"><div data-picture-slot="contain" style="width: 44px; height: 44px; border-radius: 11px; background: #FFFFFF; color: #241447; font-size: 9px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1">Google Workspace logo</div>Google Workspace</button>
+                <button type="button" @click="integs[2].pick" :aria-pressed="integs[2].on" class="lift" style="cursor: pointer; position: absolute; left: 292px; top: 318px; width: 132px; padding: 12px 10px; border-radius: 16px; background: #0E0920; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 13px Inter, sans-serif; color: #FFFFFF" :style="{ border: `1px solid ${integs[2].border}`, boxShadow: integs[2].glow }"><img :src="googleIcon" alt="" style="width: 44px; height: 44px; border-radius: 11px; background: #FFFFFF; padding: 6px; box-sizing: border-box; object-fit: contain" />Google Workspace</button>
               </div>
             </div>
             <div class="rv" style="flex: 1 1 520px; min-width: 0">
@@ -540,14 +541,14 @@
                 <div style="padding: 22px; min-height: 300px">
                   <div v-if="activeIntegration === 'teams'" class="tb" style="display: flex; flex-direction: column; gap: 14px">
                     <div style="display: flex; gap: 12px">
-                      <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700">V</span>
+                      <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700"><img :src="markIcon" alt="" style="width: 20px; height: 20px" /></span>
                       <div style="flex: 1; min-width: 0">
                         <div style="font-size: 13px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8">Bot</span></div>
                         <div style="margin-top: 6px; border: 1px solid rgba(123,131,235,.4); border-top: 4px solid #7B83EB; border-radius: 8px; background: #141029; padding: 16px">
                           <div style="font-size: 12px; font-weight: 600; color: #FCA5A5">CRITICAL · DUE IN 2 DAYS</div>
                           <div style="margin-top: 6px; font-size: 16px; font-weight: 600; color: #FFFFFF">Default credentials on VPN appliance</div>
                           <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 13px; color: #B9B3D1">
-                            <span>Owner: Vendor (NetSec Ltd)</span>
+                            <span>Owner: External vendor</span>
                             <span>Assets: 2</span>
                             <span>Finding: #422</span>
                             <span>Status: Awaiting fix</span>
@@ -564,7 +565,7 @@
                   </div>
                   <div v-if="activeIntegration === 'slack'" class="tb" style="display: flex; flex-direction: column; gap: 14px">
                     <div style="display: flex; gap: 12px">
-                      <span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700">V</span>
+                      <span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700"><img :src="markIcon" alt="" style="width: 20px; height: 20px" /></span>
                       <div style="flex: 1; min-width: 0">
                         <div style="font-size: 13px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8">APP</span></div>
                         <div style="margin-top: 6px; padding: 14px 16px; border-left: 3px solid #E01E5A; background: #141029; border-radius: 6px; font-size: 14px; line-height: 1.55; color: #D6D1E8">New critical finding for <span style="color: #5EEAD4">@karan</span>: SMBv1 enabled on 12 file servers. Due in 2 days.<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; background: #2DD4BF; color: #07040F; font-weight: 600">Accept</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Reassign</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">View fix steps</span></div></div>
@@ -704,7 +705,7 @@
               </div>
               <div v-if="activeTab === 'slack'" class="tb" style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
                 <div style="display: flex; gap: 12px">
-                  <span style="flex: none; width: 38px; height: 38px; border-radius: 8px; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700">V</span>
+                  <span style="flex: none; width: 38px; height: 38px; border-radius: 8px; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700"><img :src="markIcon" alt="" style="width: 20px; height: 20px" /></span>
                   <div>
                     <div style="font-size: 14px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8; font-size: 12px">APP · #sec-remediation</span></div>
                     <div style="margin-top: 6px; padding: 14px 16px; border-left: 3px solid #EF4444; background: #120B26; border-radius: 6px; font-size: 14px; line-height: 1.55; color: #D6D1E8">New critical finding assigned to <span style="color: #5EEAD4">@karan</span>: SMBv1 enabled on 12 file servers. Due in 2 days.<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; background: #2DD4BF; color: #07040F; font-weight: 600">Accept</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Reassign</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">View fix steps</span></div></div>
@@ -729,7 +730,7 @@
             </div>
           </div>
           <div style="margin-top: 30px; text-align: center">
-            <button type="button" @click="openGetStarted" style="cursor: pointer; border: 0; background: #2DD4BF; color: #07040F; font: 600 17px Inter, sans-serif; padding: 17px 30px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Open the demo account →</button>
+            <button type="button" @click="openDemo" style="cursor: pointer; border: 0; background: #2DD4BF; color: #07040F; font: 600 17px Inter, sans-serif; padding: 17px 30px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Open the demo account →</button>
           </div>
         </div>
       </section>
@@ -822,8 +823,8 @@
                 <div class="scan"></div>
               </div>
               <div style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 14px; background: rgba(45,212,191,.15); font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: #2DD4BF; text-shadow: 0 0 18px rgba(45,212,191,.6)">03</div>
-              <h3 style="margin: 14px 0 10px; font-size: 20px; color: #FFFFFF">Native Slack &amp; Teams Integration</h3>
-              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D1E8">Keep everyone aligned with real-time notifications and task management directly within Slack and Microsoft Teams. Reduce friction between security and IT teams.</p>
+              <h3 style="margin: 14px 0 10px; font-size: 20px; color: #FFFFFF">Native Slack, Teams &amp; Google Workspace Integration</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D1E8">Keep everyone aligned with real-time notifications and task management directly within Slack, Microsoft Teams and Google Workspace. Reduce friction between security and IT teams.</p>
             </div>
             <div class="rv lift" style="border: 1px solid rgba(45,212,191,.3); border-top: 3px solid #2DD4BF; background: #1A1038; border-radius: 18px; padding: 26px; overflow: hidden">
               <div class="g" style="position: relative; margin: -26px -26px 20px; height: 140px; overflow: hidden; border-radius: 15px 15px 0 0; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0E0820; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.12)">
@@ -872,16 +873,28 @@
             </div>
             <div style="margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
               <button type="button" @click="openGetStarted" class="nb vf-btn" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 32px; border-radius: 12px">Start Remediating →</button>
-              <button type="button" @click="openGetStarted" style="cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font: 600 17px Inter, sans-serif; padding: 17px 32px; border-radius: 12px">Try the demo</button>
+              <button type="button" @click="openDemo" style="cursor: pointer; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font: 600 17px Inter, sans-serif; padding: 17px 32px; border-radius: 12px">Try the demo</button>
             </div>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Dialogs above the fixed header; vfx-float keeps the design styles. -->
+    <div class="vfx vfx-float">
+      <FixyGreeter :suppressed="!!xpRole || showAdminSignUpModal" />
+
+      <!-- EXPERIENCE AS: the walkthrough in a dialog -->
+      <div v-if="xpRole" class="xp-fade" style="position: fixed; inset: 0; z-index: 1045; background: rgba(3,1,8,.82); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px" @click.self="closeXp">
+        <div ref="xpDialog" class="xp-pop" role="dialog" aria-modal="true" aria-label="Experience VAPTFIX" tabindex="-1" style="position: relative; width: 1140px; max-width: 100%; max-height: calc(100vh - 40px); overflow-y: auto; background: #110A26; border: 1px solid rgba(45,212,191,.4); border-radius: 22px; box-shadow: 0 0 80px rgba(45,212,191,.2)">
+          <ExperienceWalkthrough v-model:role="xpRole" :restart-key="xpKey" closable @close="closeXp" />
+        </div>
+      </div>
+    </div>
+
     <Footer />
 
-    <ThreatRadar :paused="showAdminSignUpModal" @check="openGetStarted" />
+    <ThreatRadar :paused="showAdminSignUpModal || !!xpRole" @check="openDemo" />
 
     <AdminSignUpModal
       v-if="showAdminSignUpModal"
@@ -898,6 +911,10 @@ import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
 import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
+import PageRain from '@/components/marketing/PageRain.vue';
+import FixyGreeter from '@/components/marketing/FixyGreeter.vue';
+import ExperienceWalkthrough from '@/components/marketing/ExperienceWalkthrough.vue';
+import googleIcon from '@/assets/images/google-workspace.svg';
 import { extractClaimInviteToken, storeClaimInviteToken } from '@/utils/claimInvite';
 import {
   isAdminSetPasswordDeepLink,
@@ -926,7 +943,7 @@ const TERMINAL_LINES = [
   ['$ vaptfix triage --ai --expert-review', '#FFFFFF'],
   ['  ! 18 critical  11 high  18 medium  4 low', '#FCA5A5'],
   ['  ✓ fix plans drafted · 3 false positives removed', '#86EFAC'],
-  ['$ vaptfix assign --via slack,teams', '#FFFFFF'],
+  ['$ vaptfix assign --via slack,teams,gws', '#FFFFFF'],
   ['  → #417 SMBv1 → @karan  due 2d', '#5EEAD4'],
   ['  ✓ audit trail recording', '#86EFAC']
 ];
@@ -936,7 +953,7 @@ const VALUES = [
   { k: '02 / PARTNERSHIP', t: 'Not a Project. A Partnership.', b: 'Most tools scan and walk away. VAPTFIX stays — scanning, remediating, escalating, and even building compensatory controls until every vulnerability is closed.' },
   { k: '03 / COMPLIANCE', t: "The Regulator's Ready Report", b: 'From discovery to compliance report in one platform — VAPTFIX gives you audit-ready vulnerability documentation the moment your regulator asks for it.' },
   { k: '04 / SPEED', t: 'Fix It Faster. Prove It Faster.', b: 'Your IT team gets exact remediation steps and human support. Your CISO gets real-time fix timelines. Your auditors get the evidence. Everyone wins.' },
-  { k: '05 / COLLABORATION', t: 'Assign It in Slack or Teams. Track It to Done.', b: "VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack or Teams, and track every fix to closure, whether it's your engineer or a third-party vendor." },
+  { k: '05 / COLLABORATION', t: 'Assign It in Slack, Teams or Google Workspace. Track It to Done.', b: "VAPTFIX meets your teams where they already work — assign vulnerabilities via Slack, Microsoft Teams or Google Workspace, and track every fix to closure, whether it's your engineer or a third-party vendor." },
   { k: '06 / EVIDENCE', t: 'Evidence That Holds Up', b: 'Every remediation tracked with owners and timestamps — audit trails stay complete without extra spreadsheets.' }
 ];
 
@@ -974,7 +991,7 @@ const REVIEWS = [
 const SCHEDULING = [
   { n: 1, t: 'Security on your timeline', b: 'Provision for assessment of frequencies that match your risk appetite—from daily continuous scans for critical production assets to comprehensive annual deep-dives for compliance.' },
   { n: 2, t: 'Expert Mitigation Support', b: 'Gain access to expert mitigation support to help your team navigate complex remediations. Our specialists provide manual validation to remove false positives.' },
-  { n: 3, t: 'Native Slack & Teams Integration', b: 'Keep everyone aligned with real-time notifications and task management directly within Slack and Microsoft Teams. Reduce friction between security and IT teams.' },
+  { n: 3, t: 'Native Slack, Teams & Google Workspace Integration', b: 'Keep everyone aligned with real-time notifications and task management directly within Slack, Microsoft Teams and Google Workspace. Reduce friction between security and IT teams.' },
   { n: 4, t: 'Comprehensive Asset Command Center', b: 'Get a comprehensive view of your vulnerabilities across all assets. Track trends, monitor your global risk score, and stay audit-ready with evidence for every remediation action.' }
 ];
 
@@ -992,12 +1009,18 @@ export default {
     Footer,
     MatrixRain,
     ThreatRadar,
+    PageRain,
+    FixyGreeter,
+    ExperienceWalkthrough,
     AdminSignUpModal: defineAsyncComponent(() => import('@/components/admin-component/AdminSignUpModal.vue')),
   },
   data() {
     return {
       showAdminSignUpModal: false,
       markIcon,
+      googleIcon,
+      xpRole: null,
+      xpKey: 0,
       slackIcon,
       teamsIcon,
       nvidiaBadge,
@@ -1082,13 +1105,22 @@ export default {
     this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.motionQuery.addEventListener('change', this.startAutoplay);
     this.startAutoplay();
+
+    // /home#experience-admin or #experience-user opens the walkthrough.
+    this.openXpFromHash();
+    document.addEventListener('keydown', this.onXpKey);
   },
   watch: {
     '$route.query.invite'() {
       this.applyClaimInviteFromRoute();
     },
+    '$route.hash'() {
+      this.openXpFromHash();
+    },
   },
   beforeUnmount() {
+    document.removeEventListener('keydown', this.onXpKey);
+    document.body.style.overflow = '';
     this.motionQuery.removeEventListener('change', this.startAutoplay);
     this.stopAutoplay();
   },
@@ -1137,6 +1169,30 @@ export default {
     },
     prevRev() {
       this.activeReview = (this.activeReview + REVIEWS.length - 1) % REVIEWS.length;
+    },
+    /** "Experience VAPTFIX": the guided walkthrough, starting as an Admin. */
+    openDemo() {
+      this.openXp('admin');
+    },
+    openXp(role) {
+      this.xpRole = role === 'user' ? 'user' : 'admin';
+      this.xpKey += 1;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.xpDialog?.focus());
+    },
+    closeXp() {
+      this.xpRole = null;
+      document.body.style.overflow = '';
+      if (/^#experience-(admin|user)$/.test(this.$route.hash || '')) {
+        this.$router.replace({ path: this.$route.path, query: this.$route.query });
+      }
+    },
+    openXpFromHash() {
+      const m = /^#experience-(admin|user)$/.exec(this.$route.hash || '');
+      if (m) this.openXp(m[1]);
+    },
+    onXpKey(e) {
+      if (e.key === 'Escape' && this.xpRole) this.closeXp();
     },
     openGetStarted() {
       this.showAdminSignUpModal = true;
@@ -1195,5 +1251,28 @@ export default {
 
 @media (prefers-reduced-motion: reduce) {
   .vfx .mq, .vfx .pop, .vfx .ts, .vfx .grw, .vfx .bnc, .vfx .jit, .vfx .scx, .vfx .hand, .vfx .orb, .vfx .zap, .vfx .gauge { animation: none; }
+}
+
+.xp-fade {
+  animation: xp-fade 0.25s ease both;
+}
+
+.xp-pop {
+  animation: xp-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes xp-fade {
+  from { opacity: 0; }
+}
+
+@keyframes xp-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-fade,
+  .xp-pop {
+    animation: none;
+  }
 }
 </style>

@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
         <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
@@ -66,13 +67,8 @@
                 <span class="pl" style="margin-left: auto; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E"></span>
               </div>
               <div class="ng" style="position: absolute; left: 0; top: 316px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #FBBF2455; background: linear-gradient(135deg, #FBBF2414, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #FBBF24; animation-delay: 1.7999999999999998s">
-                <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="2" />
-                    <rect x="14" y="3" width="7" height="7" rx="2" />
-                    <rect x="3" y="14" width="7" height="7" rx="2" />
-                    <rect x="14" y="14" width="7" height="7" rx="2" />
-                  </svg>
+                <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                  <img :src="googleWorkspaceIcon" alt="" style="width: 24px; height: 24px" />
                 </span>
                 <span style="display: flex; flex-direction: column; min-width: 0">
                   <span style="color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Google Workspace</span>
@@ -285,14 +281,16 @@ import { openTeamsOAuthPopup } from '@/utils/teamsDeepLink';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
+import googleWorkspaceIcon from '@/assets/images/google-workspace.svg';
 import JOURNEYS from '@/data/marketing/onboardingJourneys.json';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 const CHANNELS = [
   { id: 'email', label: 'Company Email' },
   { id: 'slack', label: 'Slack', img: slackIcon },
   { id: 'teams', label: 'Microsoft Teams', img: teamsIcon },
-  { id: 'gws', label: 'Google Workspace' },
+  { id: 'gws', label: 'Google Workspace', img: googleWorkspaceIcon },
 ];
 const TAG_COLORS = {
   VAPTFIX: '#2DD4BF',
@@ -306,7 +304,7 @@ const RISK_COLORS = { Critical: '#EF4444', High: '#FB923C', Medium: '#FBBF24', L
 
 export default {
   name: 'HowVaptfixWorksView',
-  components: { Header, Footer, MatrixRain, SignUpModal, AdminSignUpModal },
+  components: { PageRain, Header, Footer, MatrixRain, SignUpModal, AdminSignUpModal },
 
   data() {
     return {
@@ -317,6 +315,7 @@ export default {
       markIcon,
       slackIcon,
       teamsIcon,
+      googleWorkspaceIcon,
       backendBase: 'https://vaptbackend.secureitlab.com',
       authStore: null,
     };
@@ -467,4 +466,10 @@ export default {
 @media (prefers-reduced-motion: reduce) {
   .vfx .ng, .vfx .ing1, .vfx .srt, .vfx .exb, .vfx .exd { animation: none; }
 }
+</style>
+
+<style>
+/* Light theme: the entry-point cards fade in from see-through, which turns pale on the
+   light page. A dark base keeps them like the dark design. */
+html.vf-light .vfx .ng { background-color: #0E0920 !important; }
 </style>

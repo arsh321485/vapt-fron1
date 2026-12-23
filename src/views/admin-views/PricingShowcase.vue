@@ -1,5 +1,6 @@
 <template>
-  <main class="vfx">
+  <main class="vfx" style="position: relative; isolation: isolate">
+    <PageRain />
     <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
       <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55" />
       <div class="scan"></div>
@@ -631,6 +632,7 @@ import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 const BLOCK_FEE = 300;
@@ -704,7 +706,7 @@ const percent = (used, limit) => `${Math.min(100, (used / limit) * 100)}%`;
 
 export default {
   name: 'PricingShowcase',
-  components: { MatrixRain, TickIcon },
+  components: { PageRain, MatrixRain, TickIcon },
   props: {
     freemiumLocked: { type: Boolean, default: false },
     managementLocked: { type: Boolean, default: false },

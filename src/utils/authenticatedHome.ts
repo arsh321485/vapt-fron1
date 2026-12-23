@@ -165,6 +165,7 @@ export function getAuthenticatedAppHome(currentPath = ""): string {
     path === "/pricingplan" ||
     path === "/how-vaptfix-works" ||
     path === "/our-team" ||
+    path === "/experience" ||
     path === "/nvidia-inception" ||
     path === "/integrations" ||
     path === "/security" ||

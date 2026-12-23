@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = new Set([
   "knowledge-base",
   "how-vaptfix-works",
   "our-team",
+  "experience",
   "live-threats",
   "nvidia-inception",
   "integrations",

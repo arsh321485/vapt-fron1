@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
@@ -37,7 +38,8 @@
               <div class="orbit" style="position: absolute; inset: 0">
                 <span style="position: absolute; left: 225px; top: 47px; width: 10px; height: 10px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 18px #2DD4BF"></span>
               </div>
-              <div style="position: absolute; left: 160px; top: 160px; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+              <!-- vf-dark-surface: the text sits on the dark disc, so it keeps its light colours in the light theme. -->
+              <div class="vf-dark-surface" style="position: absolute; left: 160px; top: 160px; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
                 <span class="ring" style="position: absolute; inset: 20px; border-radius: 50%; border: 2px solid #2DD4BF"></span>
                 <img :src="markIcon" alt="" style="width: 54px; height: 54px; position: relative" />
                 <span style="position: relative; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #FFFFFF; letter-spacing: .05em">VAPTFIX</span>
@@ -315,7 +317,7 @@
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
                   <path class="flow" d="M110 55L40 25M110 55L180 25M110 55L110 98" stroke="#2DD4BF" stroke-width="2" fill="none" />
                   <circle cx="110" cy="55" r="16" fill="#241447" stroke="#2DD4BF" stroke-width="2" />
-                  <text x="110" y="59" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">V</text>
+                  <svg x="100" y="45.5" width="20" height="19" viewBox="0 0 579 558"><polygon points="208.4,0.0 393.7,279.0 208.4,558.0 0.0,558.0 185.3,279.0 0.0,0.0 208.4,0.0" fill="#45B4A3" /><polygon points="370.6,0.0 579.0,0.0 414.1,248.3 309.9,91.3 370.6,0.0" fill="#FBBF24" /><polygon points="579.0,558.0 370.6,558.0 309.9,466.7 414.1,309.7 579.0,558.0" fill="#EF4444" /></svg>
                   <g font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">
                     <rect x="12" y="12" width="56" height="20" rx="5" fill="#0E0920" stroke="#E01E5A" />
                     <text x="40" y="25" fill="#F9A8C0">SLACK</text>
@@ -634,6 +636,7 @@ import TickIcon from '@/components/marketing/TickIcon.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 const PAGE_TITLE = 'Features | VAPTFIX';
@@ -641,7 +644,7 @@ const PAGE_DESCRIPTION = 'VAPTFIX capabilities: a centralized vulnerability regi
 
 export default {
   name: 'FeaturesView',
-  components: { Header, Footer, AdminSignUpModal, TickIcon },
+  components: { PageRain, Header, Footer, AdminSignUpModal, TickIcon },
   data() {
     return {
       demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',

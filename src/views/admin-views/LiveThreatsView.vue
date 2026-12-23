@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <section class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
         <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
@@ -72,11 +73,12 @@ import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
 import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import { FEED_TABS, FEED_TTL_MS, SEVERITY_COLORS, formatFeedDate, loadThreatFeed } from '@/services/threatFeed';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 export default {
   name: 'LiveThreatsView',
-  components: { Header, Footer, MatrixRain },
+  components: { PageRain, Header, Footer, MatrixRain },
   data() {
     return {
       feed: null,
@@ -192,4 +194,22 @@ export default {
   .live-search { width: 100%; }
   .live-row { gap: 10px; padding: 16px 14px; }
 }
+</style>
+
+<style>
+/* Light theme (src/utils/vfTheme.js): text that sits on the page background.
+   The disclosure list and search box keep their dark surface. */
+html.vf-light .live-eyebrow { color: #dc2626; }
+html.vf-light .live-hero h1 { color: #0f172a; }
+html.vf-light .live-hero h1 span { color: #0d9488; text-shadow: none; }
+html.vf-light .live-hero p,
+html.vf-light .live-stats { color: #475569; }
+html.vf-light .live-stats b { color: #0f172a; }
+html.vf-light .live-stats .hot { color: #dc2626; }
+html.vf-light .live-tab { border-color: rgba(15, 23, 42, .16); color: #334155; }
+html.vf-light .live-tab.is-on { border-color: #2dd4bf; color: #07040f; }
+html.vf-light .live-note { border-color: rgba(13, 148, 136, .3); color: #475569; }
+html.vf-light .live-retry { color: #0d9488; border-color: rgba(13, 148, 136, .5); }
+html.vf-light .live-source { color: #64748b; }
+html.vf-light .live-cta h2 { color: #0f172a; }
 </style>

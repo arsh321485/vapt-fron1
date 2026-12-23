@@ -1,9 +1,10 @@
 <template>
   <main>
     <nav class="navbar navbar-expand-xl fixed-top" :class="{ 'is-solid': !isMarketingPage }">
-      <div class="container-fluid nav-inner">
+      <div class="container-fluid nav-inner" :class="{ 'has-live': isHomePage }">
         <router-link :to="appHomePath" class="nav-brand">
-          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX home" width="176" height="40">
+          <img v-if="lightTheme && isMarketingPage" src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX home" width="176" height="40">
+          <img v-else src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX home" width="176" height="40">
         </router-link>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
           aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,19 +47,25 @@
                 </li>
               </ul>
             </li>
-            <li class="nav-item">
-              <router-link
-                to="/live"
-                class="nav-link nav-live"
-                :class="{ 'nav-link-current': $route.path === '/live' }"
-                :aria-current="$route.path === '/live' ? 'page' : undefined"
-              >
-                ● Live Threats
-              </router-link>
+            <!-- The design shows Live Threats in the header on the home page only. -->
+            <li v-if="isHomePage" class="nav-item">
+              <router-link to="/live" class="nav-link nav-live">● Live Threats</router-link>
             </li>
           </ul>
 
           <div class="header-cta d-flex align-items-center gap-3">
+            <ExperienceAsMenu v-if="isMarketingPage" />
+            <button
+              v-if="isMarketingPage"
+              type="button"
+              class="thbtn nav-theme"
+              :aria-label="lightTheme ? 'Switch to dark mode' : 'Switch to light mode'"
+              :title="lightTheme ? 'Dark mode' : 'Light mode'"
+              @click="toggleTheme"
+            >
+              <svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+              <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg>
+            </button>
             <template v-if="showProfileInHeader">
               <NotificationPanel :recipient-type="isTeamMember ? 'user' : 'admin'" />
               <div class="position-relative d-inline-block">
@@ -185,6 +192,8 @@ import {
 import { getAuthenticatedAppHome } from '@/utils/authenticatedHome';
 import { getMySubscription } from '@/services/billingApi';
 import { freemiumLocksUploadScope, isMagicLinkUnlimited } from '@/utils/planLimits';
+import ExperienceAsMenu from '@/components/marketing/ExperienceAsMenu.vue';
+import { MARKETING_PATHS, toggleTheme as flipTheme } from '@/utils/vfTheme';
 
 function readStoredUser() {
   try {
@@ -200,24 +209,13 @@ function hasAuthToken() {
   return !!(token && token !== 'null' && token !== 'undefined');
 }
 
-// Pages that use the dark marketing design; the bar is see-through only over these.
-const MARKETING_PATHS = [
-  '/home',
-  '/features',
-  '/pricingplan',
-  '/knowledge-base',
-  '/how-vaptfix-works',
-  '/our-team',
-  '/partner',
-  '/live',
-];
-
 export default {
   name: 'Header',
   components: {
     SignUpModal: defineAsyncComponent(() => import('./SignUpModal.vue')),
     AdminSignUpModal: defineAsyncComponent(() => import('./AdminSignUpModal.vue')),
     NotificationPanel,
+    ExperienceAsMenu,
   },
   data() {
     return {
@@ -235,9 +233,13 @@ export default {
       setPasswordEmail: '',
       showAdminSignUpModal: false,
       billingSubscription: null,
+      lightTheme: false,
     };
   },
   computed: {
+    isHomePage() {
+      return this.$route.path === '/' || this.$route.path === '/home';
+    },
     isMarketingPage() {
       return this.isPublicHomePage || MARKETING_PATHS.includes(this.$route.path);
     },
@@ -307,6 +309,12 @@ export default {
     }
   },
   methods: {
+    toggleTheme() {
+      flipTheme();
+    },
+    onThemeChange() {
+      this.lightTheme = document.documentElement.classList.contains('vf-light');
+    },
     /**
      * Set password deep-link → User Sign In modal → Set Password tab.
      * Canonical: /home?signin=user&tab=setPassword&uidb64=...&token=...
@@ -538,15 +546,17 @@ export default {
   },
   mounted() {
     document.addEventListener('click', this.handleClickOutside);
+    window.addEventListener('vf-theme-change', this.onThemeChange);
+    this.onThemeChange();
     this.loadUserData();
     this.applyUserSetPasswordDeepLink();
   },
   beforeUnmount() {
     document.removeEventListener('click', this.handleClickOutside);
+    window.removeEventListener('vf-theme-change', this.onThemeChange);
   },
 };
 </script>
-
 
 <style scoped>
 .navbar {
@@ -604,6 +614,23 @@ export default {
 
 .navbar .navbar-nav .nav-live {
   color: #fca5a5;
+}
+
+/* Room between the last link (Partners) and the Experience As button. */
+@media (min-width: 1200px) {
+  .header-cta { margin-left: 28px; }
+}
+
+/* The home page has one more link (Live Threats), so its header row is wider. */
+.nav-inner.has-live { max-width: 1440px; }
+
+@media (min-width: 1200px) and (max-width: 1499.98px) {
+  .nav-inner.has-live { gap: 12px; }
+  .nav-inner.has-live .nav-brand img { width: 140px; height: 32px; }
+  .nav-inner.has-live .navbar-nav { gap: 14px; }
+  .nav-inner.has-live .navbar .navbar-nav .nav-link,
+  .nav-inner.has-live .navbar-nav .nav-link { font-size: 13px; }
+  .nav-inner.has-live .header-cta { margin-left: 14px; gap: 10px !important; }
 }
 
 /* ── Partners dropdown to match website theme ── */
@@ -672,6 +699,7 @@ export default {
 /* The full link row only just fits here. */
 @media (min-width: 1200px) and (max-width: 1299.98px) {
   .nav-inner { gap: 14px; }
+  .header-cta { margin-left: 16px; }
   .nav-brand img { width: 154px; height: 35px; }
   .navbar-nav { gap: 16px; }
 }
@@ -721,5 +749,67 @@ export default {
 
 .header-cta :deep(.nav-menu) {
   color: #ffffff;
+}
+
+.nav-theme {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9e5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+</style>
+
+<style>
+/* Light theme of the marketing pages (src/utils/vfTheme.js). Not scoped: Vue would
+   compile ":global(html.vf-light) .x" to just "html.vf-light" and style the whole page. */
+html.vf-light .navbar {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html.vf-light .navbar .navbar-nav .nav-link {
+  color: #475569;
+}
+
+html.vf-light .navbar .navbar-nav .nav-link:hover,
+html.vf-light .navbar .navbar-nav .nav-link:focus-visible,
+html.vf-light .navbar .navbar-nav .nav-link.show,
+html.vf-light .navbar .navbar-nav .nav-link-current {
+  color: #0f172a;
+}
+
+html.vf-light .navbar .navbar-nav .nav-link-current {
+  border-bottom-color: #0d9488;
+}
+
+html.vf-light .nav-signin {
+  color: #1e293b;
+}
+
+html.vf-light .nav-signin:hover {
+  color: #0d9488;
+}
+
+html.vf-light .nav-theme {
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html.vf-light .navbar-toggler {
+  filter: invert(1);
+}
+
+html.vf-light .navbar .navbar-nav .nav-live {
+  color: #dc2626;
 }
 </style>

@@ -52,17 +52,27 @@ export default {
       };
       this.frame = requestAnimationFrame(loop);
     },
+    isLight() {
+      return document.documentElement.classList.contains('vf-light');
+    },
     drawChar(ctx, column, y) {
-      ctx.fillStyle = Math.random() > 0.975
-        ? '#EF4444'
-        : column % 7 === 0 ? 'rgba(94,234,212,.9)' : 'rgba(45,212,191,.45)';
+      const light = this.isLight();
+      if (Math.random() > 0.975) ctx.fillStyle = light ? '#DC2626' : '#EF4444';
+      else if (column % 7 === 0) ctx.fillStyle = light ? 'rgba(13,148,136,.75)' : 'rgba(94,234,212,.9)';
+      else ctx.fillStyle = light ? 'rgba(13,148,136,.32)' : 'rgba(45,212,191,.45)';
       ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], column * CELL, y);
     },
     drawFrame() {
       const canvas = this.$refs.canvas;
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = 'rgba(7,4,15,.14)';
+      // Follows the light / dark theme of the marketing pages.
+      const light = this.isLight();
+      if (light !== this.wasLight) {
+        this.wasLight = light;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.fillStyle = light ? 'rgba(244,246,250,.16)' : 'rgba(7,4,15,.14)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.font = '14px JetBrains Mono, monospace';
       this.drops.forEach((row, column) => {

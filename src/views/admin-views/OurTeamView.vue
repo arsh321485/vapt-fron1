@@ -2,7 +2,8 @@
   <div>
     <Header ref="pageHeader" />
 
-    <main class="vfx">
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
         <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
@@ -20,7 +21,7 @@
               <span class="spinr" style="position: absolute; inset: -2px; border-radius: 50%; border: 2px solid transparent" :style="{ borderTopColor: member.color, borderRightColor: member.color }"></span>
               <img :src="member.photo" :alt="`Portrait of ${member.name}`" style="position: absolute; inset: 6px; width: 138px; height: 138px; border-radius: 50%; object-fit: cover" />
               <span class="tscan" style="position: absolute; inset: 6px; border-radius: 50%; overflow: hidden"></span>
-              <span class="pl" style="position: absolute; right: 8px; bottom: 10px; width: 14px; height: 14px; border-radius: 50%; background: #22C55E; border: 3px solid #0E0920"></span>
+              <span style="position: absolute; right: 2px; bottom: 6px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #241447; border: 2px solid #0E0920; box-shadow: 0 0 12px rgba(45,212,191,.35); display: flex; align-items: center; justify-content: center"><img :src="markIcon" alt="" style="width: 16px; height: 15px" /></span>
             </div>
             <div style="margin-top: 16px; text-align: center">
               <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: #FFFFFF">{{ member.name }}</div>
@@ -50,6 +51,8 @@
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
 import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import markIcon from '@/assets/images/vaptfix-mark.svg';
+import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 import ashish from '@/assets/images/team/ashish.jpg';
 import subeer from '@/assets/images/team/subeer.jpg';
@@ -76,9 +79,10 @@ const COLORS = { lead: '#2DD4BF', product: '#FBBF24', eng: '#A5ABF5', sales: '#F
 
 export default {
   name: 'OurTeamView',
-  components: { Header, Footer, MatrixRain },
+  components: { PageRain, Header, Footer, MatrixRain },
   data() {
     return {
+      markIcon,
       demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',
       members: [
         { name: 'Ashish Sharma', role: 'Founder', color: COLORS.lead, photo: ashish },

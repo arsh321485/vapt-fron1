@@ -2,6 +2,7 @@ import "./assets/main.css";
 import "./assets/legal-flow.css";
 import "./assets/vendor/bootstrap-icons/bootstrap-icons.css";
 import "./assets/responsive.css";
+import "./assets/vfx-theme.css";
 import "./utils/suppressUploadReportModal";
 
 // Bootstrap dropdowns/collapse require the JS bundle (includes Popper).
@@ -18,6 +19,7 @@ import App from "./App.vue";
 import router from "./router";
 import TeamNameText from "./components/common/TeamNameText.vue";
 import { livePageSyncMixin } from "./utils/livePageSync";
+import { installTheme } from "./utils/vfTheme";
 
 if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then((regs) => {
@@ -60,6 +62,7 @@ app.component("TeamNameText", TeamNameText);
 
 app.use(createPinia());
 app.use(router);
+installTheme(router);
 
 try {
   app.mount("#app");
