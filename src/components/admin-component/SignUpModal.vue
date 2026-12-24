@@ -17,16 +17,6 @@
 
         <!-- Sign In Options -->
         <div class="signup-options" v-if="!showForm">
-          <button class="signup-option-card" @click="selectUserSignIn">
-            <div class="option-icon user-icon">
-              <i class="bi bi-person-circle"></i>
-            </div>
-            <div class="option-content">
-              <h4 class="option-title">User Sign In</h4>
-              <p class="option-desc">Sign in to access vulnerability reports, track remediation progress, and collaborate seamlessly with your team.</p>
-            </div>
-            <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
-          </button>
           <button class="signup-option-card" @click="selectAdminSignIn">
             <div class="option-icon admin-icon">
               <i class="bi bi-shield-lock-fill"></i>
@@ -34,6 +24,16 @@
             <div class="option-content">
               <h4 class="option-title">Admin Sign In</h4>
               <p class="option-desc">Sign in to manage vulnerability assessments, oversee security operations, and monitor remediation progress.</p>
+            </div>
+            <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
+          </button>
+          <button class="signup-option-card" @click="selectUserSignIn">
+            <div class="option-icon user-icon">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="option-content">
+              <h4 class="option-title">User Sign In</h4>
+              <p class="option-desc">Sign in to access vulnerability reports, track remediation progress, and collaborate seamlessly with your team.</p>
             </div>
             <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
           </button>
