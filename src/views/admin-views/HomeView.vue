@@ -45,20 +45,20 @@
               </div>
             </div>
             <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
-              <div style="border: 1px solid rgba(239,68,68,.35); background: rgba(239,68,68,.08); border-radius: 12px; padding: 12px 14px">
-                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #FCA5A5">18</div>
+              <div style="border: 1px solid rgba(180,35,24,.45); background: rgba(180,35,24,.1); border-radius: 12px; padding: 12px 14px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--vf-sev-critical)">18</div>
                 <div style="font-size: 12px; color: #C9C3DE">Critical</div>
               </div>
-              <div style="border: 1px solid rgba(251,146,60,.35); background: rgba(251,146,60,.08); border-radius: 12px; padding: 12px 14px">
-                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #FDBA74">11</div>
+              <div style="border: 1px solid rgba(220,38,38,.45); background: rgba(220,38,38,.1); border-radius: 12px; padding: 12px 14px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--vf-sev-high)">11</div>
                 <div style="font-size: 12px; color: #C9C3DE">High</div>
               </div>
-              <div style="border: 1px solid rgba(251,191,36,.35); background: rgba(251,191,36,.08); border-radius: 12px; padding: 12px 14px">
-                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #FDE68A">18</div>
+              <div style="border: 1px solid rgba(245,158,11,.45); background: rgba(245,158,11,.1); border-radius: 12px; padding: 12px 14px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--vf-sev-medium)">18</div>
                 <div style="font-size: 12px; color: #C9C3DE">Medium</div>
               </div>
-              <div style="border: 1px solid rgba(34,197,94,.35); background: rgba(34,197,94,.08); border-radius: 12px; padding: 12px 14px">
-                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: #86EFAC">4</div>
+              <div style="border: 1px solid rgba(16,185,129,.45); background: rgba(16,185,129,.1); border-radius: 12px; padding: 12px 14px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--vf-sev-low)">4</div>
                 <div style="font-size: 12px; color: #C9C3DE">Low</div>
               </div>
             </div>
@@ -545,7 +545,7 @@
                       <div style="flex: 1; min-width: 0">
                         <div style="font-size: 13px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8">Bot</span></div>
                         <div style="margin-top: 6px; border: 1px solid rgba(123,131,235,.4); border-top: 4px solid #7B83EB; border-radius: 8px; background: #141029; padding: 16px">
-                          <div style="font-size: 12px; font-weight: 600; color: #FCA5A5">CRITICAL · DUE IN 2 DAYS</div>
+                          <div style="font-size: 12px; font-weight: 600; color: var(--vf-sev-critical)">CRITICAL · DUE IN 2 DAYS</div>
                           <div style="margin-top: 6px; font-size: 16px; font-weight: 600; color: #FFFFFF">Default credentials on VPN appliance</div>
                           <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 13px; color: #B9B3D1">
                             <span>Owner: External vendor</span>
@@ -659,11 +659,11 @@
                   <div style="border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px">
                     <div style="font-size: 13px; color: #8E88A8">Distinct findings</div>
                     <div style="font-size: 34px; font-weight: 700; color: #FFFFFF; margin-top: 6px">48</div>
-                    <div style="font-size: 12px; color: #FCA5A5">18 critical</div>
+                    <div style="font-size: 12px; color: var(--vf-sev-critical)">18 critical</div>
                   </div>
                   <div style="border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px">
                     <div style="font-size: 13px; color: #8E88A8">Vulnerability level</div>
-                    <div style="font-size: 34px; font-weight: 700; color: #FDBA74; margin-top: 6px">High</div>
+                    <div style="font-size: 34px; font-weight: 700; color: var(--vf-sev-high); margin-top: 6px">High</div>
                     <div style="font-size: 12px; color: #8E88A8">Concerning</div>
                   </div>
                   <div style="border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px">
@@ -684,7 +684,7 @@
               </div>
               <div v-if="activeTab === 'fix'" class="tb" style="display: flex; flex-wrap: wrap; gap: 24px">
                 <div style="flex: 1 1 320px; min-width: 0">
-                  <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(239,68,68,.16); color: #FCA5A5">Critical</span>
+                  <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(180,35,24,.25); color: var(--vf-sev-critical)">Critical</span>
                   <h3 style="margin: 14px 0 6px; font-size: 22px; color: #FFFFFF">SMBv1 enabled on file servers</h3>
                   <div style="font-size: 14px; color: #8E88A8">12 hosts affected · fix due in 2 days</div>
                   <ol style="margin: 22px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; color: #D6D1E8">
@@ -708,7 +708,7 @@
                   <span style="flex: none; width: 38px; height: 38px; border-radius: 8px; background: #241447; color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-weight: 700"><img :src="markIcon" alt="" style="width: 20px; height: 20px" /></span>
                   <div>
                     <div style="font-size: 14px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8; font-size: 12px">APP · #sec-remediation</span></div>
-                    <div style="margin-top: 6px; padding: 14px 16px; border-left: 3px solid #EF4444; background: #120B26; border-radius: 6px; font-size: 14px; line-height: 1.55; color: #D6D1E8">New critical finding assigned to <span style="color: #5EEAD4">@karan</span>: SMBv1 enabled on 12 file servers. Due in 2 days.<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; background: #2DD4BF; color: #07040F; font-weight: 600">Accept</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Reassign</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">View fix steps</span></div></div>
+                    <div style="margin-top: 6px; padding: 14px 16px; border-left: 3px solid #b42318; background: #120B26; border-radius: 6px; font-size: 14px; line-height: 1.55; color: #D6D1E8">New critical finding assigned to <span style="color: #5EEAD4">@karan</span>: SMBv1 enabled on 12 file servers. Due in 2 days.<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; background: #2DD4BF; color: #07040F; font-weight: 600">Accept</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Reassign</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">View fix steps</span></div></div>
                   </div>
                 </div>
                 <div style="display: flex; gap: 12px">
@@ -921,6 +921,7 @@ import {
   isUserSetPasswordDeepLink,
   readStoredSetPasswordDeepLink,
 } from '@/utils/userSetPasswordDeepLink';
+import { SEV } from '@/utils/severityColors';
 import { writeLockedRoute } from '@/utils/routeLock';
 import { hasAuthSession } from '@/utils/authenticatedHome';
 import { useAuthStore } from '@/stores/authStore';
@@ -970,8 +971,8 @@ const INTEGRATIONS = [
 ];
 
 const SEVERITY_BARS = [
-  { label: 'Critical', n: 18, pct: '100%', color: '#EF4444' }, { label: 'High', n: 11, pct: '61%', color: '#FB923C' },
-  { label: 'Medium', n: 18, pct: '100%', color: '#FBBF24' }, { label: 'Low', n: 4, pct: '22%', color: '#22C55E' }
+  { label: 'Critical', n: 18, pct: '100%', color: SEV.critical }, { label: 'High', n: 11, pct: '61%', color: SEV.high },
+  { label: 'Medium', n: 18, pct: '100%', color: SEV.medium }, { label: 'Low', n: 4, pct: '22%', color: SEV.low }
 ];
 
 const AUDIT_LOG = [
@@ -1083,7 +1084,7 @@ export default {
     dots() {
       return REVIEWS.map((_, index) => ({
         w: index === this.activeReview ? '28px' : '8px',
-        c: index === this.activeReview ? '#2DD4BF' : 'rgba(255,255,255,.2)',
+        c: index === this.activeReview ? '#2DD4BF' : 'var(--vf-dot-off)',
       }));
     },
   },

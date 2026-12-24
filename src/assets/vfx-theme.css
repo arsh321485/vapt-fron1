@@ -130,3 +130,14 @@ html.vf-light .ic-sun { display: none; }
 html.vf-light .vf-dk [style*="background: #07040F" i], html.vf-light .vf-dk [style*="background:#07040F" i],
 html.vf-light .vf-dk [style*="background: rgb(7, 4, 15)" i], html.vf-light .vf-dk [style*="background:rgb(7, 4, 15)" i],
 html.vf-light .vf-dark-surface [style*="background: #07040F" i], html.vf-light .vf-dark-surface [style*="background:#07040F" i] { background: #07040F !important; }
+
+/* Severity text. Bars, dots and borders use the admin dashboard palette as is
+   (src/utils/severityColors.js); text alone is lightened on dark and darkened on light so it stays readable. */
+:root, html.vf-light .vf-dk { --vf-sev-critical: #F2695C; --vf-sev-high: #F87171; --vf-sev-medium: #f59e0b; --vf-sev-low: #10b981; --vf-dot-off: rgba(255,255,255,.2); }
+html.vf-light { --vf-sev-critical: #b42318; --vf-sev-high: #dc2626; --vf-sev-medium: #b45309; --vf-sev-low: #047857; --vf-dot-off: rgba(15,23,42,.2); }
+
+/* Number badges take their text colour from an animation, which reduced motion turns off. */
+html.vf-light .lit.lit { color: #C9C3DE; }
+
+/* Links without a colour of their own: the bright teal is too faint on the light page. */
+html.vf-light .vfx a:not([style*="color"]):is(:not([class]), [class=""]) { color: var(--vf2dd4bf); }

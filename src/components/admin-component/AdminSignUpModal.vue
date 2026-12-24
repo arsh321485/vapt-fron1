@@ -11,7 +11,8 @@
         <!-- Sign Up Form -->
         <div v-if="!otpSent" class="form-container">
           <div class="signup-header">
-            <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signup-logo" width="150" height="34">
+            <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signup-logo auth-logo-light" width="150" height="34">
+            <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signup-logo auth-logo-dark" width="150" height="34">
             <h3 class="form-title">Get Started</h3>
             <p class="form-subtitle">Create your VAPTFIX account to begin your security engagement</p>
           </div>
@@ -244,6 +245,7 @@
 
 <script>
 import { useAuthStore } from '@/stores/authStore';
+import { isDark } from '@/utils/vfTheme';
 import { markAdminSetPasswordEmailIfNew } from '@/utils/postLoginSuccess';
 import Swal from 'sweetalert2';
 import teamsIcon from '@/assets/images/teams.png';
@@ -536,6 +538,7 @@ export default {
       try {
         this.recaptchaWidgetId = window.grecaptcha.render(container, {
           sitekey: this.recaptchaSiteKey,
+          theme: isDark() ? 'dark' : 'light',
           callback: (token) => { this.recaptchaToken = token; },
           'expired-callback': () => { this.recaptchaToken = ''; }
         });

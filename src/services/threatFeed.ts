@@ -52,11 +52,12 @@ export const FEED_TABS: { key: FeedCategory; label: string }[] = [
   { key: "supply_chain", label: "Malicious packages" },
 ];
 
+// Same palette as the admin dashboard (src/utils/severityColors.js).
 export const SEVERITY_COLORS: Record<Severity, string> = {
-  CRITICAL: "#EF4444",
-  HIGH: "#FB923C",
-  MEDIUM: "#FBBF24",
-  LOW: "#22C55E",
+  CRITICAL: "#b42318",
+  HIGH: "#dc2626",
+  MEDIUM: "#f59e0b",
+  LOW: "#10b981",
   UNKNOWN: "#8E88A8",
 };
 

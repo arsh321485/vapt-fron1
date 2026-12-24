@@ -3,6 +3,7 @@ import "./assets/legal-flow.css";
 import "./assets/vendor/bootstrap-icons/bootstrap-icons.css";
 import "./assets/responsive.css";
 import "./assets/vfx-theme.css";
+import "./assets/auth-dark.css";
 import "./utils/suppressUploadReportModal";
 
 // Bootstrap dropdowns/collapse require the JS bundle (includes Popper).

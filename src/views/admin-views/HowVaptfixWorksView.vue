@@ -137,16 +137,16 @@
               <svg width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
                 <g font-family="JetBrains Mono" font-size="9">
                   <g class="srt" style="--y:-48px">
-                    <rect x="10" y="72" width="220" height="18" rx="5" fill="rgba(239,68,68,.15)" stroke="#EF4444" />
-                    <text x="18" y="84" fill="#FCA5A5">CRITICAL · RCE on edge host</text>
+                    <rect x="10" y="72" width="220" height="18" rx="5" fill="rgba(180,35,24,.25)" stroke="#b42318" />
+                    <text x="18" y="84" style="fill: var(--vf-sev-critical)">CRITICAL · RCE on edge host</text>
                   </g>
                   <g class="srt" style="--y:24px;animation-delay:.1s">
-                    <rect x="10" y="24" width="220" height="18" rx="5" fill="rgba(251,191,36,.12)" stroke="#FBBF24" />
-                    <text x="18" y="36" fill="#FDE68A">MEDIUM · TLS 1.0 enabled</text>
+                    <rect x="10" y="24" width="220" height="18" rx="5" fill="rgba(245,158,11,.12)" stroke="#f59e0b" />
+                    <text x="18" y="36" style="fill: var(--vf-sev-medium)">MEDIUM · TLS 1.0 enabled</text>
                   </g>
                   <g class="srt" style="--y:24px;animation-delay:.2s">
-                    <rect x="10" y="48" width="220" height="18" rx="5" fill="rgba(251,146,60,.12)" stroke="#FB923C" />
-                    <text x="18" y="60" fill="#FDBA74">HIGH · default admin creds</text>
+                    <rect x="10" y="48" width="220" height="18" rx="5" fill="rgba(220,38,38,.15)" stroke="#dc2626" />
+                    <text x="18" y="60" style="fill: var(--vf-sev-high)">HIGH · default admin creds</text>
                   </g>
                 </g>
                 <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#8E88A8">RANK BY SEVERITY → OWNER</text>
@@ -274,6 +274,7 @@ import Footer from '@/components/admin-component/Footer.vue';
 import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import SignUpModal from '@/components/admin-component/SignUpModal.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
+import { SEV } from '@/utils/severityColors';
 import { useAuthStore } from '@/stores/authStore';
 import Swal from 'sweetalert2';
 import { consumeAdminPlatformOAuthError } from '@/utils/platformOAuthMessage';
@@ -300,7 +301,7 @@ const TAG_COLORS = {
   EMAIL: '#FDE68A',
   GOOGLE: '#FBBF24',
 };
-const RISK_COLORS = { Critical: '#EF4444', High: '#FB923C', Medium: '#FBBF24', Low: '#22C55E' };
+const RISK_COLORS = { Critical: SEV.critical, High: SEV.high, Medium: SEV.medium, Low: SEV.low };
 
 export default {
   name: 'HowVaptfixWorksView',
@@ -351,7 +352,7 @@ export default {
             tagColor: TAG_COLORS[step.tag] || '#2DD4BF',
             chips: step.chips.map((x) => ({
               x,
-              color: RISK_COLORS[x] || '#E9E5F5',
+              color: RISK_COLORS[x] ? `var(--vf-sev-${x.toLowerCase()})` : '#E9E5F5',
               border: RISK_COLORS[x] || 'rgba(45,212,191,.35)',
               bg: RISK_COLORS[x] ? `${RISK_COLORS[x]}1f` : 'rgba(45,212,191,.06)',
             })),

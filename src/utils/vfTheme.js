@@ -8,6 +8,7 @@
 
 const STORAGE_KEY = 'vf-theme';
 const LIGHT_CLASS = 'vf-light';
+const DARK_CLASS = 'vf-dark'; // marketing page in the dark theme; see src/assets/auth-dark.css
 const DARK_SURFACE_CLASS = 'vf-dk';
 
 // Pages that use the marketing design.
@@ -39,6 +40,11 @@ export function readTheme() {
 
 export function isLight() {
   return document.documentElement.classList.contains(LIGHT_CLASS);
+}
+
+/** True while a marketing page is shown in the dark theme. */
+export function isDark() {
+  return document.documentElement.classList.contains(DARK_CLASS);
 }
 
 let currentPath = '/';
@@ -92,8 +98,10 @@ function watchDom(on) {
 /** Shows the stored theme on marketing pages, and the dark (default) styles everywhere else. */
 export function applyTheme(path = currentPath) {
   currentPath = path;
-  const light = isMarketingPath(path) && readTheme() === 'light';
+  const marketing = isMarketingPath(path);
+  const light = marketing && readTheme() === 'light';
   document.documentElement.classList.toggle(LIGHT_CLASS, light);
+  document.documentElement.classList.toggle(DARK_CLASS, marketing && !light);
   watchDom(light);
   if (light) scheduleTag();
   window.dispatchEvent(new CustomEvent('vf-theme-change', { detail: { light } }));
@@ -106,6 +114,7 @@ export function toggleTheme() {
   } catch {
     /* private mode: the toggle still works for this page */
     document.documentElement.classList.toggle(LIGHT_CLASS, next === 'light');
+    document.documentElement.classList.toggle(DARK_CLASS, next === 'dark');
     return;
   }
   applyTheme();

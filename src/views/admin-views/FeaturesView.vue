@@ -113,13 +113,13 @@
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
               <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
-                  <rect class="grw" x="30" y="18" width="130" height="12" rx="3" fill="#EF4444" style="animation-delay:0.0s" />
+                  <rect class="grw" x="30" y="18" width="130" height="12" rx="3" fill="#b42318" style="animation-delay:0.0s" />
                   <text x="170" y="28" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">CRITICAL</text>
-                  <rect class="grw" x="30" y="40" width="100" height="12" rx="3" fill="#FB923C" style="animation-delay:0.3s" />
+                  <rect class="grw" x="30" y="40" width="100" height="12" rx="3" fill="#dc2626" style="animation-delay:0.3s" />
                   <text x="140" y="50" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">HIGH</text>
-                  <rect class="grw" x="30" y="62" width="120" height="12" rx="3" fill="#FBBF24" style="animation-delay:0.6s" />
+                  <rect class="grw" x="30" y="62" width="120" height="12" rx="3" fill="#f59e0b" style="animation-delay:0.6s" />
                   <text x="160" y="72" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">MEDIUM</text>
-                  <rect class="grw" x="30" y="84" width="50" height="12" rx="3" fill="#22C55E" style="animation-delay:0.8999999999999999s" />
+                  <rect class="grw" x="30" y="84" width="50" height="12" rx="3" fill="#10b981" style="animation-delay:0.8999999999999999s" />
                   <text x="90" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">LOW</text>
                 </svg>
                 <div class="scan"></div>

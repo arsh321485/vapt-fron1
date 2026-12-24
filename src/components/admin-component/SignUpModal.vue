@@ -41,7 +41,8 @@
 
         <!-- User Sign In Form -->
         <div v-if="showForm && formType === 'user'" class="form-container">
-          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo auth-logo-light" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signin-logo auth-logo-dark" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -237,7 +238,8 @@
 
         <!-- Admin Sign In Form -->
         <div v-if="showForm && formType === 'admin'" class="form-container">
-          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo auth-logo-light" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signin-logo auth-logo-dark" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -445,6 +447,7 @@
 
 <script>
 import { useAuthStore } from '@/stores/authStore';
+import { isDark } from '@/utils/vfTheme';
 import { extractClaimInviteToken, isClaimInviteFlow, readClaimInviteToken, setClaimInviteValid, storeClaimInviteToken, currentClaimInviteToken, ensureClaimInviteCaptured } from '@/utils/claimInvite';
 import { markAdminSetPasswordEmailIfNew, markPostLoginSuccess } from '@/utils/postLoginSuccess';
 import router from '@/router';
@@ -1435,7 +1438,8 @@ export default {
         container.innerHTML = '';
         try {
           this.userRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('User reCAPTCHA render error:', e);
@@ -1456,7 +1460,8 @@ export default {
         container.innerHTML = '';
         try {
           this.userSetPasswordRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('User Set Password reCAPTCHA render error:', e);
@@ -1474,7 +1479,8 @@ export default {
         container.innerHTML = '';
         try {
           this.adminRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('Admin reCAPTCHA render error:', e);

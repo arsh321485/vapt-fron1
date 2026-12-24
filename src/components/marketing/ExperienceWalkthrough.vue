@@ -1,14 +1,21 @@
 <template>
   <div>
     <!-- HEAD: title, platform and role pickers -->
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border-bottom: 1px solid rgba(45,212,191,.18)">
-      <div>
+    <div class="xw-head" :class="{ 'xw-head--closable': closable }" style="border-bottom: 1px solid rgba(45,212,191,.18)">
+      <div class="xw-titles">
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #2DD4BF">EXPERIENCE AS_</div>
-        <h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #FFFFFF">{{ title }}</h3>
-        <p style="margin: 6px 0 0; font-size: 14px; color: #B9B3D1">{{ roleData.sub }}</p>
+        <h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #FFFFFF" class="xw-stack">
+          <span>{{ title }}</span>
+          <!-- Invisible copies of every title keep the height the same, so the pickers never move. -->
+          <span v-for="t in allTitles" :key="t" class="xw-ghost" aria-hidden="true">{{ t }}</span>
+        </h3>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #B9B3D1" class="xw-stack">
+          <span>{{ roleData.sub }}</span>
+          <span v-for="t in allSubs" :key="t" class="xw-ghost" aria-hidden="true">{{ t }}</span>
+        </p>
       </div>
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-        <div role="tablist" aria-label="Choose where you work" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
+      <div class="xw-pickers">
+        <div class="xw-tabs" role="tablist" aria-label="Choose where you work" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
           <button
             v-for="p in platforms"
             :key="p.id"
@@ -22,7 +29,7 @@
             <img :src="p.img" alt="" style="width: 20px; height: 20px; border-radius: 5px; background: #FFFFFF; padding: 2px; box-sizing: border-box" />{{ p.label }}
           </button>
         </div>
-        <div role="tablist" aria-label="Choose a role" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
+        <div class="xw-tabs" role="tablist" aria-label="Choose a role" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
           <button
             v-for="r in roles"
             :key="r.id"
@@ -36,7 +43,7 @@
             {{ r.label }}
           </button>
         </div>
-        <button v-if="closable" type="button" aria-label="Close" style="cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: rgba(255,255,255,.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center" @click="$emit('close')">
+        <button v-if="closable" type="button" class="xw-close" aria-label="Close" style="cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: rgba(255,255,255,.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center" @click="$emit('close')">
           <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
         </button>
       </div>
@@ -144,6 +151,7 @@ import teamsIcon from '@/assets/images/teams.png';
 import slackIcon from '@/assets/images/slack.png';
 
 const CHANNEL_COLOURS = { WEB: '#2DD4BF', SLACK: '#F472B6', TEAMS: '#A5ABF5', GOOGLE: '#8AB4F8', EMAIL: '#FDE68A' };
+const PLATFORM_SUFFIX = { teams: ' in Microsoft Teams', slack: ' in Slack' };
 const CONFETTI = [
   ['12%', '#2DD4BF', '0s'], ['24%', '#FBBF24', '0.4s'], ['38%', '#EF4444', '0.9s'], ['52%', '#5EEAD4', '0.2s'],
   ['66%', '#F472B6', '1.1s'], ['78%', '#22C55E', '0.6s'], ['88%', '#FBBF24', '1.4s'], ['6%', '#A5ABF5', '1.8s'],
@@ -193,7 +201,13 @@ export default {
       return this.currentRole === 'admin' ? 'user' : 'admin';
     },
     title() {
-      return this.roleData.title + (this.platform === 'teams' ? ' in Microsoft Teams' : ' in Slack');
+      return this.roleData.title + PLATFORM_SUFFIX[this.platform];
+    },
+    allTitles() {
+      return Object.values(EXPERIENCE).flatMap((r) => Object.values(PLATFORM_SUFFIX).map((suffix) => r.title + suffix));
+    },
+    allSubs() {
+      return Object.values(EXPERIENCE).map((r) => r.sub);
     },
     platforms() {
       return [
@@ -296,3 +310,33 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+/* The pickers have their own column, so the title length can never push them to a new line. */
+.xw-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 22px 26px;
+}
+.xw-titles { min-width: 0; }
+.xw-stack { display: grid; }
+.xw-stack > span { grid-area: 1 / 1; min-width: 0; }
+.xw-ghost { visibility: hidden; pointer-events: none; user-select: none; }
+.xw-pickers { display: flex; align-items: center; gap: 12px; }
+.xw-tabs { flex: none; }
+.xw-tabs > button { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+
+/* Tablets and phones: the pickers always sit under the title, whichever one is chosen. */
+@media (max-width: 960px) {
+  .xw-head { grid-template-columns: minmax(0, 1fr); }
+  .xw-head--closable .xw-titles { padding-right: 56px; }
+  .xw-close { position: absolute; top: 18px; right: 18px; }
+}
+@media (max-width: 560px) {
+  .xw-head { padding: 20px 16px; }
+  .xw-pickers { flex-direction: column; align-items: stretch; }
+}
+</style>
