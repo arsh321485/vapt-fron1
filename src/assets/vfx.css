@@ -1,0 +1,95 @@
+/*
+ * Marketing design system (Home, Features, Pricing, Knowledge Base,
+ * How VAPTFIX Works, Our Team, Partners).
+ * Everything is scoped under .vfx so the dashboard is not affected.
+ */
+
+.vfx {
+  position: relative;
+  /* Clears the fixed navbar. */
+  padding-top: var(--vfx-nav-height, 72px);
+  overflow-x: hidden;
+  overflow-x: clip;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: normal;
+  color: #e9e5f5;
+  background: #07040f;
+  text-align: left;
+}
+
+/* The design is drawn on browser defaults; undo the Bootstrap / base.css resets here. */
+.vfx :where(*, *::before, *::after) { box-sizing: content-box; font-weight: inherit; }
+.vfx :where(button, select, table, input[type='checkbox'], input[type='search']) { box-sizing: border-box; }
+.vfx :where(h1, h2, h3, h4, b, strong, th) { font-weight: 700; }
+.vfx :where(h1, h2, h3, h4) { line-height: inherit; color: inherit; }
+.vfx :where(img, svg) { vertical-align: baseline; }
+.vfx :where(a) { color: #2dd4bf; text-decoration: none; }
+.vfx :where(a:hover) { color: #5eead4; }
+.vfx :where(button) { font-family: inherit; }
+.vfx :where(a, button, input, select, textarea):focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+.vfx [id] { scroll-margin-top: var(--vfx-nav-height, 72px); }
+
+/* Buttons that look like the design's links. */
+.vfx .vf-btn { border: 0; background: none; font: inherit; line-height: normal; cursor: pointer; }
+.vfx .vf-btn:disabled { opacity: .55; cursor: not-allowed; }
+.vfx .vf-block { width: 100%; }
+
+/* Fixed-size illustrations scale down as one piece on phones. */
+@media (max-width: 575px) {
+  .vfx .vf-art { margin: 0 auto; zoom: var(--vf-art-zoom, .7); flex: none; }
+}
+
+.vfx .g { background-image:linear-gradient(rgba(45,212,191,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.05) 1px,transparent 1px);background-size:44px 44px }
+.vfx .pl { animation:vfx-pl 1.6s ease-in-out infinite }
+@keyframes vfx-pl{50%{opacity:.3}}
+.vfx .up { animation:vfx-up .9s cubic-bezier(.2,.7,.2,1) both }
+@keyframes vfx-up{from{opacity:0;transform:translateY(30px)}}
+.vfx .scan { position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(45,212,191,.09),transparent);animation:vfx-scan 6s linear infinite;pointer-events:none }
+@keyframes vfx-scan{from{top:-120px}to{top:100%}}
+.vfx .spin { transform-box:fill-box;transform-origin:center;animation:vfx-sw 14s linear infinite }
+.vfx .spinr { transform-box:fill-box;transform-origin:center;animation:vfx-sw 9s linear infinite reverse }
+.vfx .sw { transform-box:fill-box;transform-origin:0% 100%;animation:vfx-sw 3s linear infinite }
+@keyframes vfx-sw{to{transform:rotate(360deg)}}
+.vfx .orbit { animation:vfx-sw 12s linear infinite }
+.vfx .lift { transition:transform .25s,border-color .25s,box-shadow .25s }
+.vfx .lift:hover { transform:translateY(-6px);border-color:rgba(45,212,191,.55)!important;box-shadow:0 0 0 1px rgba(45,212,191,.25),0 24px 60px rgba(45,212,191,.14) }
+.vfx .flow { stroke-dasharray:6 10;animation:vfx-fl 1.2s linear infinite }
+@keyframes vfx-fl{to{stroke-dashoffset:-32}}
+.vfx .pk { offset-rotate:0deg;animation:vfx-pk 2.4s linear infinite }
+@keyframes vfx-pk{from{offset-distance:0%}to{offset-distance:100%}}
+.vfx .lit { animation:vfx-lit 3.5s ease-in-out infinite }
+@keyframes vfx-lit{0%,30%,100%{border-color:rgba(45,212,191,.25);box-shadow:none;color:#8E88A8}10%,20%{border-color:#2DD4BF;box-shadow:0 0 26px rgba(45,212,191,.6);color:#FFFFFF}}
+.vfx .trav { animation:vfx-trav 3.5s linear infinite }
+@keyframes vfx-trav{from{left:0}to{left:100%}}
+.vfx .grw { transform-origin:left;animation:vfx-grw 2.4s cubic-bezier(.2,.7,.2,1) infinite alternate }
+@keyframes vfx-grw{from{transform:scaleX(.15)}}
+.vfx .draw { stroke-dasharray:60;animation:vfx-draw 2.4s ease-in-out infinite }
+@keyframes vfx-draw{from{stroke-dashoffset:60}60%,to{stroke-dashoffset:0}}
+.vfx .gauge { stroke-dasharray:126;animation:vfx-gauge 3s ease-in-out infinite alternate }
+@keyframes vfx-gauge{from{stroke-dashoffset:110}to{stroke-dashoffset:30}}
+.vfx .dot3 { animation:vfx-dot3 1.2s ease-in-out infinite }
+@keyframes vfx-dot3{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.vfx .ln { animation:vfx-ln 6s steps(1) infinite }
+@keyframes vfx-ln{0%{opacity:0}}
+.vfx .cur { animation:vfx-pl 1s steps(1) infinite }
+.vfx .ring { animation:vfx-ring 2.4s ease-out infinite }
+@keyframes vfx-ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.7);opacity:0}}
+.vfx .nb { animation:vfx-nb 4s ease-in-out infinite }
+@keyframes vfx-nb{50%{box-shadow:0 0 40px rgba(45,212,191,.35)}}
+.vfx .shim { background:linear-gradient(90deg,transparent,#2DD4BF,transparent);background-size:200% 100%;animation:vfx-shim 2.8s linear infinite }
+@keyframes vfx-shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.vfx .gl { position:relative;display:inline-block }
+.vfx .gl::before, .vfx .gl::after { content:attr(data-t);position:absolute;inset:0 }
+.vfx .gl::before { color:#EF4444;animation:vfx-g1 3.2s steps(2) infinite;clip-path:inset(0 0 60% 0) }
+.vfx .gl::after { color:#2DD4BF;animation:vfx-g2 2.7s steps(2) infinite;clip-path:inset(55% 0 0 0) }
+@keyframes vfx-g1{0%,88%,100%{transform:none;opacity:0}90%{transform:translate(-4px,-2px);opacity:.8}94%{transform:translate(3px,1px);opacity:.8}}
+@keyframes vfx-g2{0%,84%,100%{transform:none;opacity:0}86%{transform:translate(4px,2px);opacity:.8}92%{transform:translate(-3px,0);opacity:.8}}
+.vfx .dash { border:1px dashed rgba(45,212,191,.5);animation:vfx-dsh 2s ease-in-out infinite }
+@keyframes vfx-dsh{50%{border-color:#2DD4BF;box-shadow:0 0 20px rgba(45,212,191,.3)}}
+@media (prefers-reduced-motion: reduce) {
+  .vfx .pl, .vfx .up, .vfx .scan, .vfx .spin, .vfx .spinr, .vfx .sw, .vfx .orbit, .vfx .flow, .vfx .pk, .vfx .lit, .vfx .trav, .vfx .grw, .vfx .draw, .vfx .gauge, .vfx .dot3, .vfx .ln, .vfx .cur, .vfx .ring, .vfx .nb, .vfx .shim, .vfx .gl::before, .vfx .gl::after, .vfx .dash { animation:none }
+  .vfx .scan, .vfx .pk, .vfx .trav { display:none }
+  .vfx .lift:hover { transform:none }
+}
+.vfx .tb { animation:vfx-up .45s cubic-bezier(.2,.7,.2,1) both }

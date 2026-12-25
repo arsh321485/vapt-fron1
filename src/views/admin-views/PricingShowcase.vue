@@ -1,373 +1,711 @@
 <template>
-  <div class="vp-new">
-    <header class="hero">
-      <div class="wrap">
-        <div v-if="notice" class="return-note">{{ notice }}</div>
-        <div v-if="error" class="return-note is-error">{{ error }}</div>
-        <div v-if="overCeiling" class="return-note">
-          This report has more than 250 assets. Custom checkout is still required for this account.
-          <button type="button" class="note-link" @click="$emit('custom')">Continue with Custom</button>
+  <main class="vfx" style="position: relative; isolation: isolate">
+    <PageRain />
+    <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
+      <div class="scan"></div>
+      <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 88px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+        <div v-if="notice || error || overCeiling" class="notices">
+          <p v-if="notice" class="notice">{{ notice }}</p>
+          <p v-if="error" class="notice is-error" role="alert">{{ error }}</p>
+          <p v-if="overCeiling" class="notice">
+            This report has more than 250 assets. Custom checkout is still required for this account.
+            <button type="button" class="vf-btn notice-link" @click="$emit('custom')">Continue with Custom</button>
+          </p>
         </div>
-        <div class="pill"><b></b> Simple, transparent pricing</div>
-        <h1>Every vulnerability fixed.<br><span>Every risk closed.</span></h1>
-        <p class="lead">Start free for 30 days. Already have reports? Management Only is $300 per block for 3 months. One block covers 100 assets and 1,000 vulnerabilities. Need VAPTFIX to test for you? Choose Management + Testing.</p>
-        <div class="hero-cta">
-          <a href="#calculator" class="btn btn-grad">Calculate my price <span class="arrow">→</span></a>
-          <a href="#plans" class="btn btn-ghost">See plans</a>
-        </div>
-        <div class="trust"><span>No credit card for Freemium</span><span>Slack &amp; Teams native</span><span>Multiple report uploads</span></div>
-      </div>
-    </header>
-
-    <section id="plans">
-      <div class="wrap">
-        <div class="plans">
-          <div class="card plan">
-            <h3>Freemium</h3>
-            <p class="tag">Try VAPTFIX with your team</p>
-            <div class="price"><b>$0</b><small>free for 30 days</small></div>
-            <div class="mini">
-              <div><b>5 IPs</b><span>only</span></div>
-              <div><b>&lt; 1 MB</b><span>per report upload</span></div>
-            </div>
-            <button type="button" class="btn btn-dark" :disabled="freemiumLocked || checkoutLoading" @click="$emit('freemium')">
-              {{ freemiumLocked ? 'Premium required' : 'Get started free' }} <span class="arrow">→</span>
-            </button>
-            <p class="divider">What's included</p>
-            <ul class="feat">
-              <li><span class="ck">✓</span>5 IPs only</li>
-              <li><span class="ck">✓</span>Report upload, each file less than 1 MB</li>
-              <li><span class="ck">✓</span>Straight to Slack or Teams, no web client needed</li>
-              <li><span class="ck">✓</span>Up to 3 team members</li>
-              <li><span class="ck">✓</span>All 4 teams enabled</li>
-              <li><span class="ck">✓</span>Upgrade any time, no re-upload needed</li>
-              <li><span class="xx">✕</span>No testing / rescanning</li>
-              <li><span class="xx">✕</span>No automation scripts</li>
-            </ul>
+        <div class="up" style="flex: 1 1 560px; min-width: 0">
+          <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>SIMPLE, TRANSPARENT PRICING</div>
+          <h1 style="margin: 26px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 5.6vw, 74px); line-height: 1.03; letter-spacing: -.03em; color: #FFFFFF">Every <span class="gl" data-t="vulnerability">vulnerability</span> fixed.<br><span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">Every risk closed.</span></h1>
+          <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 620px">Start free for 30 days. Already have reports? Management Only is $300 per block for 3 months. One block covers 100 assets and 1,000 vulnerabilities. Need VAPTFIX to test for you? Choose Management + Testing.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
+            <a href="#calc" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Calculate my price →</a>
+            <a href="#plans" style="border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">See plans</a>
           </div>
-
-          <div class="card plan premium" :data-mode="premiumTab">
-            <span class="badge">MOST POPULAR</span>
-            <h3>Premium</h3>
-            <p class="tag">Choose how you want to use VAPTFIX</p>
-            <div class="ptoggle" role="tablist" aria-label="Premium mode">
-              <span class="ptoggle-pill" aria-hidden="true"></span>
-              <button type="button" data-mode="mgmt" :disabled="managementLocked" @click="setPremiumTab('mgmt')">📋 Management Only</button>
-              <button type="button" data-mode="test" :disabled="testingLocked" @click="setPremiumTab('test')">🛡️ Management + Testing</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9B3D1">
+            <span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.12); padding: 7px 12px; border-radius: 8px"><img :src="slackIcon" alt="" style="width: 14px; height: 14px; border-radius: 3px" /><img :src="teamsIcon" alt="" style="width: 14px; height: 14px" /><img :src="googleWorkspaceIcon" alt="" style="width: 14px; height: 14px; object-fit: contain; flex: none" />Slack &amp; Teams native · Google Workspace coming soon</span>
+            <span style="border: 1px solid rgba(255,255,255,.12); padding: 7px 12px; border-radius: 8px">✓ Multiple report uploads</span>
+          </div>
+        </div>
+        <div class="up" style="flex: 1 1 380px; min-width: 0; position: relative; height: 380px">
+          <div class="lc float" style="position: absolute; left: 0; top: 140px; width: 220px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">FREEMIUM</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$0</div>
+            <div style="font-size: 13px; color: #B9B3D1">free for 30 days · 5 IPs</div>
+          </div>
+          <div class="lc float nb" style="position: absolute; right: 0; top: 0; width: 240px; border: 1px solid #2DD4BF; background: rgba(36,20,71,.95); border-radius: 16px; padding: 18px; animation-delay: 1.2s">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">MANAGEMENT ONLY</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$300</div>
+            <div style="font-size: 13px; color: #D6D1E8">per block · 3 months</div>
+            <div style="margin-top: 10px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1)">
+              <div class="grw" style="height: 6px; width: 60%; border-radius: 3px; background: #2DD4BF"></div>
             </div>
-
-            <div class="pm" data-panel="mgmt">
-              <p class="pm-eyebrow">Management Only</p>
-              <h4>I Already Have an Assessment Report</h4>
-              <p class="pm-desc">Upload multiple existing assessment reports. VAPTFIX manages the rest, providing centralized dashboard visibility, vulnerability tracking, remediation management, and reporting.</p>
-              <div class="price"><b>$300</b><small>per block<br>for 3 months</small></div>
-              <div class="tiles">
-                <div class="tile"><div class="ico">🗓️</div><div class="v">3 months</div><div class="nm">one billing period</div></div>
-                <div class="tile"><div class="ico">🖥️</div><div class="v">100</div><div class="nm">assets per block</div></div>
-                <div class="tile"><div class="ico">🐞</div><div class="v">1,000</div><div class="nm">vulnerabilities per block</div></div>
+            <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">100 assets · 1,000 vulns</div>
+          </div>
+          <div class="lc float" style="position: absolute; right: 20px; bottom: 0; width: 260px; border: 1px solid rgba(123,131,235,.5); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px; animation-delay: 2.4s">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C3C7F5">MANAGEMENT + TESTING</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #FFFFFF">$300 <span style="font-size: 15px; color: #B9B3D1">+ per asset</span></div>
+            <div style="font-size: 13px; color: #B9B3D1">platform fee · 6 months</div>
+            <div style="margin-top: 8px; display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px">
+              <span style="padding: 3px 6px; border-radius: 4px; background: rgba(45,212,191,.12); color: #5EEAD4">$25/IP</span>
+              <span style="padding: 3px 6px; border-radius: 4px; background: rgba(123,131,235,.15); color: #C3C7F5">$1,250/app</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="plans" style="max-width: 1260px; margin: 0 auto; padding: 96px 24px">
+      <div style="text-align: center">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PLANS</div>
+        <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Start free. Scale when you're ready.</h2>
+      </div>
+      <div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <div class="lc lift" style="position: relative; overflow: hidden; flex: 1 1 340px; min-width: 0; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 22px; padding: 30px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em">FREEMIUM</div>
+          <div style="margin-top: 6px; font-size: 16px; color: #D6D1E8">Try VAPTFIX with your team</div>
+          <div style="margin-top: 18px; display: flex; align-items: baseline; gap: 8px">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; color: #FFFFFF; line-height: 1">$0</span>
+            <span style="font-size: 15px; color: #B9B3D1">free for 30 days</span>
+          </div>
+          <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <div style="border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">5 IPs</div>
+              <div style="font-size: 12px; color: #8E88A8">only</div>
+            </div>
+            <div style="border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">&lt; 1 MB</div>
+              <div style="font-size: 12px; color: #8E88A8">per report upload</div>
+            </div>
+          </div>
+          <button type="button" :disabled="freemiumLocked || checkoutLoading" @click="$emit('freemium')" class="vf-btn vf-block" style="display: block; text-align: center; margin-top: 20px; border: 1px solid rgba(255,255,255,.3); color: #FFFFFF; font-weight: 600; padding: 15px; border-radius: 12px">{{ freemiumLocked ? 'Premium required' : 'Get started free' }} →</button>
+          <div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #8E88A8">WHAT'S INCLUDED</div>
+          <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.45; color: #D6D1E8">
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>5 IPs only</span>
+            </li>
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>Report upload, each file less than 1 MB</span>
+            </li>
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>Straight to Slack or Teams, no web client needed (Google Workspace coming soon)</span>
+            </li>
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>Up to 3 team members</span>
+            </li>
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>All 4 teams enabled</span>
+            </li>
+            <li style="display: flex; gap: 10px">
+              <TickIcon />
+              <span>Upgrade any time, no re-upload needed</span>
+            </li>
+            <li style="display: flex; gap: 10px; color: #8E88A8">
+              <TickIcon cross />
+              <span>No testing / rescanning</span>
+            </li>
+            <li style="display: flex; gap: 10px; color: #8E88A8">
+              <TickIcon cross />
+              <span>No automation scripts</span>
+            </li>
+          </ul>
+        </div>
+        <div class="dz lift nb" style="position: relative; overflow: hidden; flex: 1.4 1 480px; min-width: 0; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 70%); border-radius: 22px; padding: 30px">
+          <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 3px"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5EEAD4; letter-spacing: .1em">PREMIUM</div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #2DD4BF; color: #07040F">MOST POPULAR</span>
+          </div>
+          <div style="margin-top: 6px; font-size: 16px; color: #D6D1E8">Choose how you want to use VAPTFIX</div>
+          <div role="tablist" aria-label="Premium mode" style="margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 12px; background: rgba(7,4,15,.6); border: 1px solid rgba(255,255,255,.1)">
+            <button type="button" role="tab" :aria-selected="premiumTab === 'mgmt'" :disabled="managementLocked" @click="premiumTab = 'mgmt'" style="cursor: pointer; border: 0; border-radius: 9px; padding: 11px; font: 600 14px Inter, sans-serif" :style="premiumTab === 'mgmt' ? { background: '#2DD4BF', color: '#07040F' } : { background: 'transparent', color: '#D6D1E8' }">Management Only</button>
+            <button type="button" role="tab" :aria-selected="premiumTab === 'test'" :disabled="testingLocked" @click="premiumTab = 'test'" style="cursor: pointer; border: 0; border-radius: 9px; padding: 11px; font: 600 14px Inter, sans-serif" :style="premiumTab === 'test' ? { background: '#7B83EB', color: '#07040F' } : { background: 'transparent', color: '#D6D1E8' }">Management + Testing</button>
+          </div>
+          <div v-if="premiumTab === 'mgmt'" class="tb">
+            <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">MANAGEMENT ONLY</div>
+            <div style="margin-top: 4px; font-size: 20px; font-weight: 700; color: #FFFFFF">I Already Have an Assessment Report</div>
+            <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Upload multiple existing assessment reports. VAPTFIX manages the rest, providing centralized dashboard visibility, vulnerability tracking, remediation management, and reporting.</p>
+            <div style="margin-top: 16px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; color: #FFFFFF; line-height: 1; text-shadow: 0 0 30px rgba(45,212,191,.35)">$300</span>
+              <span style="font-size: 15px; color: #D6D1E8">per block · for 3 months</span>
+            </div>
+            <div class="plan-stats" style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+              <div style="border: 1px solid rgba(45,212,191,.25); border-radius: 12px; padding: 12px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">3 months</div>
+                <div style="font-size: 12px; color: #8E88A8">one billing period</div>
               </div>
-              <div class="flow">
-                <div class="ok-box"><b>Within one block?</b>Keep uploading reports until you reach 100 assets or 1,000 vulnerabilities.</div>
-                <div class="warn-box"><b>Need more than one block?</b>Every extra block is another $300, charged in the same 3-month period. 101 assets is 2 blocks: $600 for 3 months.</div>
+              <div style="border: 1px solid rgba(45,212,191,.25); border-radius: 12px; padding: 12px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">100</div>
+                <div style="font-size: 12px; color: #8E88A8">assets per block</div>
               </div>
-              <p v-if="managementLocked" class="lock-note">Not available — you uploaded a scope file for testing.</p>
-              <button type="button" class="btn" :disabled="managementLocked" @click="setMode('mgmt')">Choose Management Only <span class="arrow">→</span></button>
-              <p class="divider">What's included</p>
-              <ul class="feat feat-2">
-                <li><span class="ck">✓</span>Multiple report uploads within limits</li>
-                <li><span class="ck">✓</span>Centralized dashboard visibility</li>
-                <li><span class="ck">✓</span>Vulnerability tracking</li>
-                <li><span class="ck">✓</span>Remediation management</li>
-                <li><span class="ck">✓</span>Severity &amp; risk prioritization</li>
-                <li><span class="ck">✓</span>Team / user assignment</li>
-                <li><span class="ck">✓</span>Timeline extensions &amp; support requests</li>
-                <li><span class="ck">✓</span>Reporting &amp; admin visibility</li>
-                <li><span class="xx">✕</span>No testing by VAPTFIX</li>
+              <div style="border: 1px solid rgba(45,212,191,.25); border-radius: 12px; padding: 12px">
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">1,000</div>
+                <div style="font-size: 12px; color: #8E88A8">vulnerabilities per block</div>
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px; line-height: 1.5; color: #C9C3DE">
+              <div style="border-left: 2px solid #2DD4BF; padding-left: 10px"><b style="color: #FFFFFF">Within one block?</b> Keep uploading reports until you reach 100 assets or 1,000 vulnerabilities.</div>
+              <div style="border-left: 2px solid #FBBF24; padding-left: 10px"><b style="color: #FFFFFF">Need more than one block?</b> Every extra block is another $300, charged in the same 3-month period. 101 assets is 2 blocks: $600 for 3 months.</div>
+            </div>
+            <p v-if="managementLocked" style="margin: 14px 0 0; font-size: 13px; color: #FDE68A">Not available — you uploaded a scope file for testing.</p>
+            <button type="button" class="vf-btn vf-block" :disabled="managementLocked" @click="choosePlan('mgmt')" style="display: block; text-align: center; margin-top: 18px; background: #2DD4BF; color: #07040F; font-weight: 700; padding: 15px; border-radius: 12px">Choose Management Only →</button>
+            <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #8E88A8">WHAT'S INCLUDED</div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px">
+              <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.45; color: #D6D1E8">
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Multiple report uploads within limits</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Centralized dashboard visibility</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Vulnerability tracking</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Remediation management</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Severity &amp; risk prioritization</span>
+                </li>
+              </ul>
+              <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.45; color: #D6D1E8">
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Team / user assignment</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Timeline extensions &amp; support requests</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Reporting &amp; admin visibility</span>
+                </li>
+                <li style="display: flex; gap: 10px; color: #8E88A8">
+                  <TickIcon cross />
+                  <span>No testing by VAPTFIX</span>
+                </li>
               </ul>
             </div>
-
-            <div class="pm" data-panel="test">
-              <p class="pm-eyebrow">Management + Testing</p>
-              <h4>VAPTFIX Testing &amp; Retesting</h4>
-              <p class="pm-desc">Provide the required scope for VAPTFIX to conduct the security assessment. The plan includes two testing cycles per year, with each cycle consisting of a test and one rescan of the mitigated vulnerabilities.</p>
-              <div class="price"><b>$300</b><small>platform fee / 6 months<br>+ per-asset pricing below</small></div>
-              <div class="tiles">
-                <div class="tile"><div class="ico">🖧</div><div class="nm">IP</div><div class="v">$25<small> /IP</small></div></div>
-                <div class="tile"><div class="ico">🌐</div><div class="nm">Web app</div><div class="v">$1,250<small> /app</small></div></div>
-                <div class="tile"><div class="ico">📱</div><div class="nm">Mobile app</div><div class="v">$1,250<small> /app</small></div></div>
+          </div>
+          <div v-else class="tb">
+            <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C3C7F5">MANAGEMENT + TESTING</div>
+            <div style="margin-top: 4px; font-size: 20px; font-weight: 700; color: #FFFFFF">VAPTFIX Testing &amp; Retesting</div>
+            <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Provide the required scope for VAPTFIX to conduct the security assessment. The plan includes two testing cycles per year, with each cycle consisting of a test and one rescan of the mitigated vulnerabilities.</p>
+            <div style="margin-top: 16px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; color: #FFFFFF; line-height: 1; text-shadow: 0 0 30px rgba(123,131,235,.45)">$300</span>
+              <span style="font-size: 15px; color: #D6D1E8">platform fee / 6 months + per-asset pricing</span>
+            </div>
+            <div class="plan-stats" style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+              <div style="border: 1px solid rgba(123,131,235,.35); border-radius: 12px; padding: 12px">
+                <div style="font-size: 12px; color: #8E88A8">IP</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">$25 <span style="font-size: 13px; color: #8E88A8">/IP</span></div>
               </div>
-              <div class="note ok-box">🛡️ Each cycle = 1 test + 1 rescan of the mitigated vulnerabilities. 2 cycles per year.</div>
-              <p v-if="testingLocked" class="lock-note">Not available — you already uploaded a report.</p>
-              <button type="button" class="btn" :disabled="testingLocked" @click="setMode('test')">Choose Management + Testing <span class="arrow">→</span></button>
-              <p class="divider">What's included</p>
-              <ul class="feat feat-2">
-                <li><span class="ck">✓</span>Everything in Management Only</li>
-                <li><span class="ck">✓</span>VAPTFIX conducts the assessment</li>
-                <li><span class="ck">✓</span>You just provide the scope</li>
-                <li><span class="ck">✓</span>2 testing cycles per year</li>
-                <li><span class="ck">✓</span>Test + 1 rescan in each cycle</li>
-                <li><span class="ck">✓</span>Findings flow straight into the dashboard</li>
+              <div style="border: 1px solid rgba(123,131,235,.35); border-radius: 12px; padding: 12px">
+                <div style="font-size: 12px; color: #8E88A8">Web app</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">$1,250 <span style="font-size: 13px; color: #8E88A8">/app</span></div>
+              </div>
+              <div style="border: 1px solid rgba(123,131,235,.35); border-radius: 12px; padding: 12px">
+                <div style="font-size: 12px; color: #8E88A8">Mobile app</div>
+                <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">$1,250 <span style="font-size: 13px; color: #8E88A8">/app</span></div>
+              </div>
+            </div>
+            <div style="margin-top: 14px; font-size: 13px; color: #C3C7F5; border-left: 2px solid #7B83EB; padding-left: 10px">Each cycle = 1 test + 1 rescan of the mitigated vulnerabilities. 2 cycles per year.</div>
+            <p v-if="testingLocked" style="margin: 14px 0 0; font-size: 13px; color: #FDE68A">Not available — you already uploaded a report.</p>
+            <button type="button" class="vf-btn vf-block" :disabled="testingLocked" @click="choosePlan('test')" style="display: block; text-align: center; margin-top: 18px; background: #7B83EB; color: #07040F; font-weight: 700; padding: 15px; border-radius: 12px">Choose Management + Testing →</button>
+            <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #8E88A8">WHAT'S INCLUDED</div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px">
+              <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.45; color: #D6D1E8">
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Everything in Management Only</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>VAPTFIX conducts the assessment</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>You just provide the scope</span>
+                </li>
+              </ul>
+              <ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.45; color: #D6D1E8">
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>2 testing cycles per year</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Test + 1 rescan in each cycle</span>
+                </li>
+                <li style="display: flex; gap: 10px">
+                  <TickIcon />
+                  <span>Findings flow straight into the dashboard</span>
+                </li>
               </ul>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="compare">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Compare plans</p>
-          <h2>Everything side by side</h2>
-          <p class="sub">All prices in USD.</p>
-        </div>
-        <div class="card table-card">
-          <table>
+    <section class="g" style="border-top: 1px solid rgba(45,212,191,.12); border-bottom: 1px solid rgba(45,212,191,.12)">
+      <div style="max-width: 1260px; margin: 0 auto; padding: 96px 24px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// COMPARE PLANS</div>
+        <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Everything side by side</h2>
+        <p style="margin: 10px 0 0; font-size: 15px; color: #8E88A8">All prices in USD.</p>
+        <div style="margin-top: 32px; overflow-x: auto">
+          <table class="t" style="min-width: 760px">
             <thead>
               <tr>
-                <th></th>
-                <th>Freemium <span class="chip chip-g">free</span></th>
-                <th>Management Only <span class="chip chip-a">flat fee</span></th>
-                <th>Management + Testing <span class="chip chip-b">per asset</span></th>
+                <th scope="col" style="width: 22%">
+                  <br>
+                </th>
+                <th scope="col" style="width: 22%; color: #FFFFFF"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8">FREE</div>Freemium</th>
+                <th scope="col" style="width: 28%; background: rgba(45,212,191,.1); color: #FFFFFF; border-top: 3px solid #2DD4BF"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5EEAD4">FLAT FEE</div>Management Only</th>
+                <th scope="col" style="width: 28%; color: #FFFFFF"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C3C7F5">PER ASSET</div>Management + Testing</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Price</td><td><span class="hl">$0</span></td><td><span class="hl">$300</span> per block</td><td><span class="hl">$300</span> platform fee + per asset</td></tr>
-              <tr><td>Period</td><td>30 days</td><td>3 months</td><td>6 months</td></tr>
-              <tr><td>🖧 IP</td><td>5 IPs only</td><td>Included</td><td><span class="hl">$25</span> per IP</td></tr>
-              <tr><td>🌐 Web application</td><td>Not included</td><td>Included</td><td><span class="hl">$1,250</span> per app</td></tr>
-              <tr><td>📱 Mobile application</td><td>Not included</td><td>Included</td><td><span class="hl">$1,250</span> per app</td></tr>
-              <tr><td>Limits</td><td>5 IPs</td><td>100 assets and 1,000 vulnerabilities per block</td><td>Based on the scope you buy</td></tr>
-              <tr><td>Report uploads</td><td>Less than 1 MB</td><td>Multiple, until a limit is reached</td><td>VAPTFIX produces the findings</td></tr>
-              <tr><td>Over the limit</td><td>Upgrade to Premium</td><td>More blocks in the same 3-month bill</td><td>Add more assets</td></tr>
-              <tr><td>Testing</td><td>No</td><td>No</td><td>Test + 1 rescan of mitigated vulnerabilities, 2 cycles per year</td></tr>
-              <tr><td>Access</td><td>Slack / Teams only</td><td>Web dashboard + Slack / Teams</td><td>Web dashboard + Slack / Teams</td></tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Price</th>
+                <td style="color: #E9E5F5">$0</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">$300 per block</td>
+                <td style="color: #FFFFFF">$300 platform fee + per asset</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Period</th>
+                <td style="color: #E9E5F5">30 days</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">3 months</td>
+                <td style="color: #FFFFFF">6 months</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">IP</th>
+                <td style="color: #E9E5F5">5 IPs only</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Included</td>
+                <td style="color: #FFFFFF">$25 per IP</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Web application</th>
+                <td style="color: #8E88A8">Not included</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Included</td>
+                <td style="color: #FFFFFF">$1,250 per app</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Mobile application</th>
+                <td style="color: #8E88A8">Not included</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Included</td>
+                <td style="color: #FFFFFF">$1,250 per app</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Limits</th>
+                <td style="color: #E9E5F5">5 IPs</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">100 assets and 1,000 vulnerabilities per block</td>
+                <td style="color: #FFFFFF">Based on the scope you buy</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Report uploads</th>
+                <td style="color: #E9E5F5">Less than 1 MB</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Multiple, until a limit is reached</td>
+                <td style="color: #FFFFFF">VAPTFIX produces the findings</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Over the limit</th>
+                <td style="color: #E9E5F5">Upgrade to Premium</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">More blocks in the same 3-month bill</td>
+                <td style="color: #FFFFFF">Add more assets</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Testing</th>
+                <td style="color: #8E88A8">No</td>
+                <td style="background: rgba(45,212,191,.05); color: #8E88A8">No</td>
+                <td style="color: #FFFFFF">Test + 1 rescan of mitigated vulnerabilities, 2 cycles per year</td>
+              </tr>
+              <tr>
+                <th scope="row" style="color: #B9B3D1; font-weight: 600">Access</th>
+                <td style="color: #E9E5F5">Slack / Teams only (Google Workspace coming soon)</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Web dashboard + Slack / Teams (Google Workspace coming soon)</td>
+                <td style="color: #FFFFFF">Web dashboard + Slack / Teams (Google Workspace coming soon)</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
-
-    <section id="calculator">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Pricing calculator</p>
-          <h2>Know your price. <span class="grad">Instantly.</span></h2>
-          <p class="sub">Choose a plan, add your assets and see exactly what you'll pay. No hidden fees, no surprises.</p>
-        </div>
-        <div class="calc">
-          <div class="card">
-            <p class="step"><i>1</i>Choose your plan</p>
-            <div class="mode" role="tablist" aria-label="Plan">
-              <button type="button" :class="{ on: state.mode === 'free' }" :disabled="freemiumLocked" @click="setMode('free')"><b>Freemium</b><span>Free for 30 days</span></button>
-              <button type="button" :class="{ on: state.mode === 'mgmt' }" :disabled="managementLocked" @click="setMode('mgmt')"><b>Management Only</b><span>I already have reports</span></button>
-              <button type="button" :class="{ on: state.mode === 'test' }" :disabled="testingLocked" @click="setMode('test')"><b>Mgmt + Testing</b><span>VAPTFIX tests for me</span></button>
-            </div>
-            <div class="presets">
-              <span>Try an example:</span>
-              <button v-for="(preset, index) in presets" :key="preset[0]" type="button" @click="applyPreset(index)">{{ preset[0] }}</button>
-            </div>
-            <p class="step"><i>2</i>Tick your assets and set quantities</p>
-            <div
-              v-for="asset in assets"
-              :key="asset.id"
-              class="cov"
-              :class="{ on: state[asset.id].on, blocked: state.mode === 'free' && asset.id !== 'ip' }"
-              :style="{ '--c1': asset.c1, '--c2': asset.c2 }"
-            >
-              <div
-                class="cov-top"
-                role="checkbox"
-                :aria-checked="state[asset.id].on ? 'true' : 'false'"
-                tabindex="0"
-                @click="toggleAsset(asset.id)"
-                @keydown.enter.prevent="toggleAsset(asset.id)"
-                @keydown.space.prevent="toggleAsset(asset.id)"
-              >
-                <span class="box">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
-                </span>
-                <span class="cov-ico" :style="{ background: asset.bg }">{{ asset.ico }}</span>
-                <span class="cov-name"><b>{{ asset.name }}</b><span>{{ asset.desc }}</span></span>
-                <span class="cov-rate">{{ rateLabel(asset) }}</span>
-              </div>
-              <div class="cov-body"><div>
-                <div class="slide-row">
-                  <div class="qty">
-                    <button type="button" :aria-label="'Decrease ' + asset.name" @click="setQty(asset.id, state[asset.id].qty - 1)">−</button>
-                    <input type="number" :min="asset.min" :max="asset.max" :aria-label="asset.name + ' quantity'" :value="state[asset.id].qty" @change="setQty(asset.id, $event.target.value)">
-                    <button type="button" :aria-label="'Increase ' + asset.name" @click="setQty(asset.id, state[asset.id].qty + 1)">+</button>
-                  </div>
-                  <input
-                    type="range"
-                    :min="asset.min"
-                    :max="asset.max"
-                    :value="state[asset.id].qty"
-                    :aria-label="asset.name + ' slider'"
-                    :style="sliderStyle(asset)"
-                    @input="setQty(asset.id, $event.target.value)"
-                  >
-                </div>
-              </div></div>
-            </div>
-
-            <div v-if="state.mode !== 'test'">
-              <p class="step extra-step"><i>3</i>{{ state.mode === 'mgmt' ? 'How many vulnerabilities are in your reports?' : 'How big is your largest report?' }}</p>
-              <div class="cov on static extra-card">
-                <div class="cov-top">
-                  <span class="cov-ico extra-ico">{{ state.mode === 'mgmt' ? '🐞' : '📄' }}</span>
-                  <span class="cov-name">
-                    <b>{{ state.mode === 'mgmt' ? 'Vulnerabilities' : 'Report file size (MB)' }}</b>
-                    <span>{{ state.mode === 'mgmt' ? 'Total across all reports, all severities' : 'Freemium accepts reports under 1 MB' }}</span>
-                  </span>
-                  <span class="cov-rate">{{ state.mode === 'mgmt' ? vulnLimitLabel : 'Limit 1 MB' }}</span>
-                </div>
-                <div class="cov-body"><div>
-                  <div class="slide-row">
-                    <div class="qty">
-                      <button type="button" aria-label="Decrease" @click="bumpExtra(-1)">−</button>
-                      <input type="number" :aria-label="state.mode === 'mgmt' ? 'Vulnerabilities' : 'Report size in MB'" :value="extraValue" @change="setExtra($event.target.value)">
-                      <button type="button" aria-label="Increase" @click="bumpExtra(1)">+</button>
-                    </div>
-                    <input type="range" :min="extraMin" :max="extraMax" :step="extraStep" :value="extraValue" :style="extraSliderStyle" @input="setExtra($event.target.value)">
-                  </div>
-                  <div v-if="state.mode === 'mgmt'" class="scale"><span>0</span><span>1,000 limit</span><span>2,500</span><span>5,000</span></div>
-                  <div v-else class="scale"><span>0.1 MB</span><span>1 MB limit</span><span>5 MB</span><span>10 MB</span></div>
-                </div></div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="card summary" aria-live="polite">
-            <p class="s-label">{{ summaryTitle }}</p>
-            <div class="total"><span class="num">{{ money(result.total) }}</span><small>{{ periodLabel }}</small></div>
-            <p class="per-mo">{{ perMonthLabel }}</p>
-            <div class="usage" v-html="usageHtml"></div>
-            <div v-html="noteHtml"></div>
-            <ul class="lines">
-              <li v-for="(item, index) in result.items" :key="index">
-                <span class="dot" :style="{ background: item.color }"></span>
-                <span class="nm">{{ item.nm }}<small>{{ item.sub }}</small></span>
-                <span class="amt num">{{ money(item.amt) }}</span>
-              </li>
-              <li v-if="!result.items.length && state.mode !== 'free'" class="empty-line">No assets selected yet</li>
-            </ul>
-            <div v-if="compareText" class="compare">
-              <span v-html="compareText"></span>
-              <button type="button" @click="setMode(compareMode)">Switch</button>
-            </div>
-            <button type="button" class="btn btn-w" :disabled="checkoutLoading || !canPay" @click="$emit('pay', state.mode)">
-              {{ checkoutLoading ? 'Redirecting to payment…' : payLabel }} <span class="arrow">→</span>
+    <section id="calc" style="max-width: 1260px; margin: 0 auto; padding: 96px 24px">
+      <div style="text-align: center; max-width: 720px; margin: 0 auto">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PRICING CALCULATOR</div>
+        <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Know your price. Instantly.</h2>
+        <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #B9B3D1">Choose a plan, add your assets and see exactly what you'll pay. No hidden fees, no surprises.</p>
+      </div>
+      <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+        <div class="lc" style="flex: 1.3 1 520px; min-width: 0; border: 1px solid rgba(45,212,191,.22); background: #0E0920; border-radius: 22px; padding: 28px">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">1</span>Choose your plan</div>
+          <div role="radiogroup" aria-label="Plan" class="plan-options" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <button v-for="(p, pIndex) in plansList" :key="pIndex" type="button" role="radio" :aria-checked="p.on" :disabled="p.locked" @click="p.pick" class="plan-option" style="text-align: left; border-radius: 14px; padding: 14px" :style="{ border: `1px solid ${p.border}`, background: p.bg, boxShadow: p.glow }">
+              <div style="font: 700 15px Inter, sans-serif; color: #FFFFFF">{{ p.name }}</div>
+              <div style="margin-top: 3px; font: 12px Inter, sans-serif; color: #B9B3D1">{{ p.sub }}</div>
             </button>
-            <button type="button" class="btn btn-o" @click="copyQuote">Copy this quote</button>
-            <p class="fine">{{ state.mode === 'free' ? 'No credit card needed.' : 'Prices in USD. Taxes may apply.' }}</p>
-          </aside>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+            <span style="font-size: 12px; color: #8E88A8">Try an example:</span>
+            <button v-for="(e, eIndex) in examples" :key="eIndex" type="button" class="chip" @click="e.pick">{{ e.label }}</button>
+          </div>
+          <div style="margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">2</span>Tick your assets and set quantities</div>
+          <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
+            <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="6" rx="1.5" />
+                <rect x="3" y="14" width="18" height="6" rx="1.5" />
+                <circle cx="7" cy="7" r=".8" fill="#2DD4BF" />
+                <circle cx="7" cy="17" r=".8" fill="#2DD4BF" />
+              </svg>
+            </span>
+            <div class="qty-label" style="flex: 1; min-width: 0">
+              <div style="font-size: 15px; font-weight: 600; color: #FFFFFF">IP addresses</div>
+              <div style="font-size: 12px; color: #8E88A8">Internal &amp; external IPs · <span style="color: #5EEAD4">{{ ipPrice }}</span></div>
+            </div>
+            <button type="button" class="qbtn" @click="step('ips', -1)" aria-label="Fewer IP addresses">−</button>
+            <input class="qty" type="text" inputmode="numeric" aria-label="IP addresses" :value="formatNumber(qty.ips)" @change="setQty('ips', $event)" style="width: 56px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #FFFFFF" />
+            <button type="button" class="qbtn" @click="step('ips', 1)" aria-label="More IP addresses">+</button>
+          </div>
+          <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
+            <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+              </svg>
+            </span>
+            <div class="qty-label" style="flex: 1; min-width: 0">
+              <div style="font-size: 15px; font-weight: 600; color: #FFFFFF">Web applications</div>
+              <div style="font-size: 12px; color: #8E88A8">Sites, portals &amp; APIs · <span style="color: #5EEAD4">{{ appPrice }}</span></div>
+            </div>
+            <button type="button" class="qbtn" @click="step('web', -1)" aria-label="Fewer Web applications">−</button>
+            <input class="qty" type="text" inputmode="numeric" aria-label="Web applications" :value="formatNumber(qty.web)" @change="setQty('web', $event)" style="width: 56px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #FFFFFF" />
+            <button type="button" class="qbtn" @click="step('web', 1)" aria-label="More Web applications">+</button>
+          </div>
+          <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
+            <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2" />
+                <path d="M11 18h2" />
+              </svg>
+            </span>
+            <div class="qty-label" style="flex: 1; min-width: 0">
+              <div style="font-size: 15px; font-weight: 600; color: #FFFFFF">Mobile apps</div>
+              <div style="font-size: 12px; color: #8E88A8">iOS &amp; Android apps · <span style="color: #5EEAD4">{{ appPrice }}</span></div>
+            </div>
+            <button type="button" class="qbtn" @click="step('mob', -1)" aria-label="Fewer Mobile apps">−</button>
+            <input class="qty" type="text" inputmode="numeric" aria-label="Mobile apps" :value="formatNumber(qty.mob)" @change="setQty('mob', $event)" style="width: 56px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #FFFFFF" />
+            <button type="button" class="qbtn" @click="step('mob', 1)" aria-label="More Mobile apps">+</button>
+          </div>
+          <template v-if="plan !== 'test'">
+            <div style="margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">3</span>How many vulnerabilities are in your reports?</div>
+            <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
+              <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
+                <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true">
+                  <rect x="8" y="7" width="8" height="12" rx="4" />
+                  <path d="M12 7V5M8 11H4M16 11h4M8 15H4M16 15h4M9 4l1.5 2M15 4l-1.5 2" />
+                </svg>
+              </span>
+              <div class="qty-label" style="flex: 1; min-width: 0">
+                <div style="font-size: 15px; font-weight: 600; color: #FFFFFF">Vulnerabilities</div>
+                <div style="font-size: 12px; color: #8E88A8">Total across all reports, all severities · <span style="color: #5EEAD4">Limit {{ formatNumber(vulnLimit) }} per block</span></div>
+              </div>
+              <button type="button" class="qbtn" @click="step('vulns', -1)" aria-label="Fewer Vulnerabilities">−</button>
+              <input class="qty" type="text" inputmode="numeric" aria-label="Vulnerabilities" :value="formatNumber(qty.vulns)" @change="setQty('vulns', $event)" style="width: 56px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #FFFFFF" />
+              <button type="button" class="qbtn" @click="step('vulns', 1)" aria-label="More Vulnerabilities">+</button>
+            </div>
+          </template>
+        </div>
+        <div class="dz nb" style="flex: 1 1 380px; min-width: 0; position: relative; overflow: hidden; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 80%); border-radius: 22px; padding: 28px">
+          <div class="scan"></div>
+          <div style="position: relative">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #5EEAD4">{{ q.title }}</div>
+            <div class="cnt" style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-size: 68px; font-weight: 700; color: #FFFFFF; line-height: 1; text-shadow: 0 0 30px rgba(45,212,191,.4)">{{ q.total }}</span>
+              <span style="font-size: 16px; color: #D6D1E8">{{ q.period }}</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 14px; color: #B9B3D1">{{ q.monthly }}</div>
+            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div v-for="(m, mIndex) in q.meters" :key="mIndex">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; color: #D6D1E8">
+                  <span>{{ m.label }}</span>
+                  <span style="font-family: 'JetBrains Mono', monospace">{{ m.text }}</span>
+                </div>
+                <div style="margin-top: 6px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden">
+                  <div style="height: 8px; border-radius: 4px; transition: width .4s" :style="{ width: m.pct, background: m.color, boxShadow: `0 0 12px ${m.color}` }"></div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; color: #E9E5F5" :style="{ border: `1px solid ${q.noteBorder}`, background: q.noteBg }">{{ q.note }}</div>
+            <div style="margin-top: 16px; border-top: 1px dashed rgba(255,255,255,.15); padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div v-for="(l, lIndex) in q.lines" :key="lIndex" style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #C9C3DE">
+                <span>{{ l.k }}</span>
+                <span style="font-family: 'JetBrains Mono', monospace; color: #FFFFFF">{{ l.v }}</span>
+              </div>
+            </div>
+            <div v-if="q.upsell" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(123,131,235,.12); border: 1px solid rgba(123,131,235,.4); font-size: 13px; color: #E9E5F5">
+              <span>{{ q.upsell }}</span>
+              <button type="button" @click="setPlan(q.upsellPlan)" style="cursor: pointer; border: 1px solid #7B83EB; background: transparent; color: #C3C7F5; font: 600 13px Inter, sans-serif; padding: 8px 12px; border-radius: 8px">Switch</button>
+            </div>
+            <button type="button" :disabled="checkoutLoading || !q.canPay" @click="q.pay" class="vf-btn vf-block" style="display: block; text-align: center; margin-top: 18px; background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px; border-radius: 12px">{{ checkoutLoading ? 'Redirecting to payment…' : `${q.cta} →` }}</button>
+            <button type="button" @click="copyQuote" style="cursor: pointer; display: block; width: 100%; margin-top: 10px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #FFFFFF; font: 500 14px Inter, sans-serif; padding: 13px; border-radius: 12px">{{ copied ? '✓ Quote copied' : 'Copy this quote' }}</button>
+            <div style="margin-top: 10px; text-align: center; font-size: 12px; color: #8E88A8">Prices in USD. Taxes may apply.</div>
+          </div>
         </div>
       </div>
     </section>
-
-    <section id="testing">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Management + Testing</p>
-          <h2>How testing works</h2>
-          <p class="sub">Two cycles per year. Each cycle is one test plus one rescan of the vulnerabilities you've mitigated.</p>
+    <section class="dz" style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
+      <div style="max-width: 1260px; margin: 0 auto; padding: 96px 24px">
+        <div style="max-width: 760px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// MANAGEMENT + TESTING</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">How testing works</h2>
+          <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #D6D1E8">Two cycles per year. Each cycle is one test plus one rescan of the vulnerabilities you've mitigated.</p>
         </div>
-        <div class="timeline">
-          <div class="card cycle">
-            <h3>Cycle 1 <span>First half of the year</span></h3>
-            <div class="steps3">
-              <div class="st"><div class="e">🔍</div><b>Test</b><small>VAPTFIX tests your scope</small></div><div class="chev">→</div>
-              <div class="st"><div class="e">🛠️</div><b>Fix</b><small>Your team mitigates</small></div><div class="chev">→</div>
-              <div class="st"><div class="e">✅</div><b>1 rescan</b><small>Mitigated vulns verified</small></div>
+        <div style="margin-top: 36px; display: grid; grid-template-columns: 1fr; gap: 18px">
+          <div style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); border-radius: 20px; padding: 22px; background: rgba(14,9,32,.6)">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF">Every testing cycle</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5EEAD4">RUNS TWICE A YEAR</div>
+            </div>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <div class="lit" style="flex: 1 1 220px; min-width: 0; position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 16px; padding: 0 0 16px; color: #8E88A8; animation-delay: 0.0s">
+                <div class="g" style="position: relative; height: 112px; display: flex; align-items: center; justify-content: center; background-color: #0A0618; border-bottom: 1px solid rgba(45,212,191,.18)">
+                  <svg width="190" height="100" viewBox="0 0 190 100" aria-hidden="true">
+                    <rect x="20" y="10" width="150" height="16" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(45,212,191,.35)" />
+                    <circle cx="30" cy="18" r="2" fill="#22C55E" />
+                    <rect x="20" y="32" width="150" height="16" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(45,212,191,.35)" />
+                    <circle cx="30" cy="40" r="2" fill="#22C55E" />
+                    <rect x="20" y="54" width="150" height="16" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(45,212,191,.35)" />
+                    <circle cx="30" cy="62" r="2" fill="#22C55E" />
+                    <rect x="20" y="76" width="150" height="16" rx="3" fill="rgba(255,255,255,.04)" stroke="rgba(45,212,191,.35)" />
+                    <circle cx="30" cy="84" r="2" fill="#22C55E" />
+                    <circle class="pop" cx="70" cy="18" r="4" fill="#EF4444" style="transform-box:fill-box;transform-origin:center;animation-delay:0s" />
+                    <circle class="pop" cx="118" cy="40" r="4" fill="#EF4444" style="transform-box:fill-box;transform-origin:center;animation-delay:0.3s" />
+                    <circle class="pop" cx="92" cy="62" r="4" fill="#EF4444" style="transform-box:fill-box;transform-origin:center;animation-delay:0.6s" />
+                    <circle class="pop" cx="140" cy="84" r="4" fill="#EF4444" style="transform-box:fill-box;transform-origin:center;animation-delay:0.9s" />
+                    <g class="sx">
+                      <rect x="20" y="4" width="3" height="92" fill="#2DD4BF" opacity=".9" />
+                      <rect x="10" y="4" width="13" height="92" fill="rgba(45,212,191,.15)" />
+                    </g>
+                  </svg>
+                  <div class="scan"></div>
+                </div>
+                <div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 10px">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2DD4BF">01</span>
+                  <span style="font-size: 18px; font-weight: 700; color: #FFFFFF">Test</span>
+                </div>
+                <div style="padding: 2px 18px 0; font-size: 13px; color: #B9B3D1">VAPTFIX tests your scope</div>
+              </div>
+              <svg width="44" height="14" viewBox="0 0 44 14" style="flex: none" aria-hidden="true">
+                <path class="flow" d="M0 7h44" stroke="#2DD4BF" stroke-width="2" />
+                <circle class="mv" cx="0" cy="7" r="4" fill="#2DD4BF" style="filter: drop-shadow(0 0 4px #2DD4BF)" />
+              </svg>
+              <div class="lit" style="flex: 1 1 220px; min-width: 0; position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 16px; padding: 0 0 16px; color: #8E88A8; animation-delay: 0.6s">
+                <div class="g" style="position: relative; height: 112px; display: flex; align-items: center; justify-content: center; background-color: #0A0618; border-bottom: 1px solid rgba(45,212,191,.18)">
+                  <svg width="190" height="100" viewBox="0 0 190 100" aria-hidden="true">
+                    <g class="wr">
+                      <path d="M70 20a16 16 0 0 0-20 20L24 66l10 10 26-26a16 16 0 0 0 20-20l-10 10-10-10z" fill="rgba(251,191,36,.15)" stroke="#FBBF24" stroke-width="2.5" stroke-linejoin="round" />
+                    </g>
+                    <g font-family="JetBrains Mono, monospace" font-size="9">
+                      <text x="104" y="34" fill="#B9B3D1">PATCHING</text>
+                    </g>
+                    <rect x="104" y="42" width="72" height="8" rx="4" fill="rgba(255,255,255,.08)" />
+                    <rect class="fillg" x="104" y="42" width="72" height="8" rx="4" fill="#FBBF24" />
+                    <g font-family="JetBrains Mono, monospace" font-size="9" fill="#8E88A8">
+                      <text x="104" y="68">SMBv1 · TLS · KB</text>
+                      <text class="pl" x="104" y="84" fill="#FDE68A">applying fixes…</text>
+                    </g>
+                  </svg>
+                  <div class="scan"></div>
+                </div>
+                <div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 10px">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #FBBF24">02</span>
+                  <span style="font-size: 18px; font-weight: 700; color: #FFFFFF">Fix</span>
+                </div>
+                <div style="padding: 2px 18px 0; font-size: 13px; color: #B9B3D1">Your team mitigates</div>
+              </div>
+              <svg width="44" height="14" viewBox="0 0 44 14" style="flex: none" aria-hidden="true">
+                <path class="flow" d="M0 7h44" stroke="#2DD4BF" stroke-width="2" />
+                <circle class="mv" cx="0" cy="7" r="4" fill="#2DD4BF" style="filter: drop-shadow(0 0 4px #2DD4BF)" />
+              </svg>
+              <div class="lit" style="flex: 1 1 220px; min-width: 0; position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 16px; padding: 0 0 16px; color: #8E88A8; animation-delay: 1.2s">
+                <div class="g" style="position: relative; height: 112px; display: flex; align-items: center; justify-content: center; background-color: #0A0618; border-bottom: 1px solid rgba(45,212,191,.18)">
+                  <svg width="190" height="100" viewBox="0 0 190 100" aria-hidden="true">
+                    <circle class="ring" cx="50" cy="50" r="28" fill="none" stroke="#22C55E" style="transform-box:fill-box;transform-origin:center" />
+                    <circle cx="50" cy="50" r="28" fill="rgba(34,197,94,.08)" stroke="#22C55E" stroke-width="2" />
+                    <path class="draw" d="M38 50l8 8 16-17" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle class="flip" cx="104" cy="40" r="6" style="animation-delay:0.0s" />
+                    <circle class="flip" cx="122" cy="40" r="6" style="animation-delay:0.25s" />
+                    <circle class="flip" cx="140" cy="40" r="6" style="animation-delay:0.5s" />
+                    <circle class="flip" cx="158" cy="40" r="6" style="animation-delay:0.75s" />
+                    <g font-family="JetBrains Mono, monospace" font-size="9">
+                      <text x="102" y="68" fill="#86EFAC">4/4 VERIFIED</text>
+                      <text x="102" y="84" fill="#8E88A8">with evidence</text>
+                    </g>
+                  </svg>
+                  <div class="scan"></div>
+                </div>
+                <div style="padding: 14px 18px 0; display: flex; align-items: center; gap: 10px">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #22C55E">03</span>
+                  <span style="font-size: 18px; font-weight: 700; color: #FFFFFF">1 rescan</span>
+                </div>
+                <div style="padding: 2px 18px 0; font-size: 13px; color: #B9B3D1">Mitigated vulns verified</div>
+              </div>
+            </div>
+            <div style="margin-top: 18px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden">
+              <div class="cyc" style="height: 4px; background: linear-gradient(90deg,#2DD4BF,#FBBF24,#22C55E); animation-delay: 0s"></div>
             </div>
           </div>
-          <div class="card cycle">
-            <h3>Cycle 2 <span>Second half of the year</span></h3>
-            <div class="steps3">
-              <div class="st"><div class="e">🔍</div><b>Test</b><small>VAPTFIX tests your scope</small></div><div class="chev">→</div>
-              <div class="st"><div class="e">🛠️</div><b>Fix</b><small>Your team mitigates</small></div><div class="chev">→</div>
-              <div class="st"><div class="e">✅</div><b>1 rescan</b><small>Mitigated vulns verified</small></div>
+          <div style="border: 1px solid rgba(45,212,191,.25); border-radius: 20px; padding: 22px; background: rgba(14,9,32,.6)">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #FFFFFF">Your year with VAPTFIX</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5EEAD4">2 CYCLES · 2 TESTS · 2 RESCANS</div>
+            </div>
+            <div style="position: relative; margin-top: 18px; height: 56px; display: flex; gap: 8px">
+              <div style="flex: 1; border-radius: 12px; border: 1px solid #2DD4BF; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; color: #FFFFFF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">CYCLE 1</span>Test → Fix → Rescan</div>
+              <div style="flex: 1; border-radius: 12px; border: 1px solid #7B83EB; background: rgba(123,131,235,.12); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; color: #FFFFFF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C3C7F5">CYCLE 2</span>Test → Fix → Rescan</div>
+              <span class="trav" style="position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #FFFFFF; box-shadow: 0 0 14px #2DD4BF; animation-duration: 8s"></span>
+            </div>
+            <div style="margin-top: 8px; display: flex">
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">JAN</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">FEB</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">MAR</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">APR</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">MAY</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">JUN</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">JUL</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">AUG</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">SEP</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">OCT</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">NOV</span>
+              <span style="flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">DEC</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="faq">
-      <div class="wrap">
-        <div class="sec-head"><p class="eyebrow">FAQ</p><h2>Questions, answered</h2></div>
-        <div class="faq">
-          <details open><summary>What do I get for $300 on Management Only?</summary><p>One block: 3 months of platform access for up to 100 assets and 1,000 vulnerabilities. IPs, web apps and mobile apps all count towards the 100-asset limit. A bigger report is priced for every block it needs, still as one 3-month bill.</p></details>
-          <details><summary>Can I upload more than one report?</summary><p>Yes. On Management Only, keep uploading reports during your 3 months. Everything in those reports counts toward the blocks on that same bill.</p></details>
-          <details><summary>What if I have more than 100 assets or 1,000 vulnerabilities?</summary><p>You are billed for every block the report needs, in one 3-month payment. 101 assets is 2 blocks, $600 for 3 months. 2,500 vulnerabilities is 3 blocks, $900 for 3 months.</p></details>
-          <details><summary>How is Management + Testing priced?</summary><p>A $300 platform fee every 6 months, plus $25 per IP, $1,250 per web application and $1,250 per mobile application. For example, 80 IPs and 2 web apps is $300 + $2,000 + $2,500 = $4,800 for 6 months.</p></details>
-          <details><summary>What does a testing cycle include?</summary><p>One test of your scope by VAPTFIX, then one rescan of the vulnerabilities you've mitigated to confirm they're closed. You get two cycles per year.</p></details>
-          <details><summary>What are the Freemium limits?</summary><p>Freemium is free for 30 days and covers 5 IPs only. Each uploaded report must be less than 1 MB. It works straight in Slack or Teams, with no web client.</p></details>
-          <details><summary>Can I mix Management Only and Management + Testing?</summary><p>Not on the same subscription. The mode depends on whether you upload your own reports or give VAPTFIX the scope to test.</p></details>
+    <section style="max-width: 920px; margin: 0 auto; padding: 96px 24px">
+      <div style="text-align: center">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// FAQ</div>
+        <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Questions, answered</h2>
+      </div>
+      <div style="margin-top: 36px; display: flex; flex-direction: column; gap: 12px">
+        <div class="lc" v-for="(item, index) in faqs" :key="item.q" style="background: #0E0920; border-radius: 16px; overflow: hidden" :style="{ border: openFaq === index ? '1px solid rgba(45,212,191,.5)' : '1px solid rgba(255,255,255,.1)' }">
+          <button type="button" :aria-expanded="openFaq === index" @click="openFaq = openFaq === index ? -1 : index" style="cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; border: 0; background: transparent; padding: 20px 22px; font: 600 16px Inter, sans-serif; color: #FFFFFF">
+            <span>{{ item.q }}</span>
+            <span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 18px">{{ openFaq === index ? '−' : '+' }}</span>
+          </button>
+          <div v-if="openFaq === index" class="tb" style="padding: 0 22px 20px; font-size: 15px; line-height: 1.65; color: #C9C3DE">{{ item.a }}</div>
         </div>
       </div>
     </section>
-
-    <section class="closing">
-      <div class="wrap">
-        <div class="cta">
-          <h2>Ready to close every risk?</h2>
-          <p>Start free today, or build your Premium plan in under a minute.</p>
-          <div class="hero-cta">
-            <button type="button" class="btn btn-w" :disabled="freemiumLocked || checkoutLoading" @click="$emit('freemium')">Start free for 30 days</button>
-            <a href="mailto:support@vaptfix.ai" class="btn btn-o">Talk to sales</a>
+    <section style="max-width: 1260px; margin: 0 auto; padding: 0 24px 104px">
+      <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+        <div class="g" style="position: absolute; inset: 0; opacity: .7"></div>
+        <div class="scan"></div>
+        <div style="position: relative">
+          <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); background: rgba(7,4,15,.5); padding: 8px 14px; border-radius: 8px">$ vaptfix start --free<span class="cur" style="display: inline-block; width: 8px; height: 15px; background: #2DD4BF"></span></div>
+          <h2 style="margin: 22px auto 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -.02em; color: #FFFFFF">Ready to close <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.5)">every risk?</span></h2>
+          <p style="margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DDF2">Start free today, or build your Premium plan in under a minute.</p>
+          <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+            <button type="button" :disabled="freemiumLocked || checkoutLoading" @click="$emit('freemium')" class="nb vf-btn" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 32px; border-radius: 12px">Start free for 30 days →</button>
+            <a href="mailto:support@vaptfix.ai" style="border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font-weight: 600; font-size: 17px; padding: 17px 32px; border-radius: 12px">Talk to sales</a>
           </div>
         </div>
       </div>
     </section>
-    <p v-if="copied" class="toast show">Quote copied to clipboard</p>
-  </div>
+  </main>
 </template>
 
 <script>
-const RULES = {
-  free: { ipLimit: 5, maxMB: 1 },
-  mgmt: { fee: 300, months: 3, assets: 100, vulns: 1000 },
-  test: { fee: 300, months: 6, ip: 25, web: 1250, mob: 1250 },
+import TickIcon from '@/components/marketing/TickIcon.vue';
+import markIcon from '@/assets/images/vaptfix-mark.svg';
+import slackIcon from '@/assets/images/slack.png';
+import teamsIcon from '@/assets/images/teams.png';
+import googleWorkspaceIcon from '@/assets/images/google-workspace.svg';
+import PageRain from '@/components/marketing/PageRain.vue';
+import '@/assets/vfx.css';
+
+const BLOCK_FEE = 300;
+const BLOCK_ASSETS = 100;
+const BLOCK_VULNS = 1000;
+const FREE_IPS = 5;
+const PLATFORM_FEE = 300;
+const IP_RATE = 25;
+const APP_RATE = 1250;
+
+const QTY_LIMITS = {
+  ips: { step: 5, max: 300 },
+  web: { step: 1, max: 30 },
+  mob: { step: 1, max: 30 },
+  vulns: { step: 100, max: 5000 },
 };
 
-const ASSETS = [
-  { id: 'ip', name: 'IP addresses', unit: 'IP', units: 'IPs', ico: '🖧', bg: '#ede7ff', c1: '#8b6cff', c2: '#5b3fd1', min: 1, max: 300, desc: 'Internal & external IPs' },
-  { id: 'web', name: 'Web applications', unit: 'app', units: 'apps', ico: '🌐', bg: '#e0f2fe', c1: '#60a5fa', c2: '#2563eb', min: 1, max: 30, desc: 'Sites, portals & APIs' },
-  { id: 'mob', name: 'Mobile apps', unit: 'app', units: 'apps', ico: '📱', bg: '#fce7f3', c1: '#f472b6', c2: '#db2777', min: 1, max: 30, desc: 'iOS & Android apps' },
+const PLANS = [
+  { id: 'free', name: 'Freemium', sub: 'Free for 30 days' },
+  { id: 'mgmt', name: 'Management Only', sub: 'I already have reports' },
+  { id: 'test', name: 'Mgmt + Testing', sub: 'VAPTFIX tests for me' },
 ];
 
-const PRESETS = {
-  free: [
-    ['Startup, 4 IPs', { ip: [1, 4], web: [0, 1], mob: [0, 1], mb: 0.4 }],
-    ['12 IPs', { ip: [1, 12], web: [0, 1], mob: [0, 1], mb: 0.6 }],
-    ['2.5 MB report', { ip: [1, 5], web: [0, 1], mob: [0, 1], mb: 2.5 }],
-  ],
-  mgmt: [
-    ['40 IPs, 600 vulns', { ip: [1, 40], web: [0, 2], mob: [0, 1], v: 600 }],
-    ['80 IPs + 2 web apps', { ip: [1, 80], web: [1, 2], mob: [0, 1], v: 950 }],
-    ['130 IPs (over limit)', { ip: [1, 130], web: [0, 2], mob: [0, 1], v: 800 }],
-    ['2,500 vulns (over limit)', { ip: [1, 60], web: [0, 2], mob: [0, 1], v: 2500 }],
-  ],
-  test: [
-    ['50 IPs', { ip: [1, 50], web: [0, 2], mob: [0, 1] }],
-    ['80 IPs + 2 web apps', { ip: [1, 80], web: [1, 2], mob: [0, 1] }],
-    ['20 IPs + 1 mobile', { ip: [1, 20], web: [0, 2], mob: [1, 1] }],
-    ['100 IPs + 3 web + 2 mobile', { ip: [1, 100], web: [1, 3], mob: [1, 2] }],
-  ],
-};
+const REPORT_EXAMPLES = [
+  { label: '40 IPs, 600 vulns', ips: 40, web: 0, mob: 0, vulns: 600 },
+  { label: '80 IPs + 2 web apps', ips: 80, web: 2, mob: 0, vulns: 500 },
+  { label: '130 IPs (over limit)', ips: 130, web: 0, mob: 0, vulns: 800 },
+  { label: '2,500 vulns (over limit)', ips: 60, web: 0, mob: 0, vulns: 2500 },
+];
+const TESTING_EXAMPLES = [
+  { label: '50 IPs', ips: 50, web: 0, mob: 0 },
+  { label: '80 IPs + 2 web apps', ips: 80, web: 2, mob: 0 },
+  { label: '20 IPs + 1 mobile', ips: 20, web: 0, mob: 1 },
+  { label: '100 IPs + 3 web + 2 mobile', ips: 100, web: 3, mob: 2 },
+];
 
-function money(n) {
-  return '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
-}
-function countLabel(n, one, many) {
-  const value = Math.round(Number(n) || 0).toLocaleString('en-US');
-  return `${value} ${Number(n) === 1 ? one : many}`;
-}
+const FAQS = [
+  {
+    q: 'What do I get for $300 on Management Only?',
+    a: 'One block: 3 months of platform access for up to 100 assets and 1,000 vulnerabilities. IPs, web apps and mobile apps all count towards the 100-asset limit. A bigger report is priced for every block it needs, still as one 3-month bill.',
+  },
+  {
+    q: 'Can I upload more than one report?',
+    a: 'Yes. On Management Only, keep uploading reports during your 3 months. Everything in those reports counts toward the blocks on that same bill.',
+  },
+  {
+    q: 'What if I have more than 100 assets or 1,000 vulnerabilities?',
+    a: 'You are billed for every block the report needs, in one 3-month payment. 101 assets is 2 blocks, $600 for 3 months. 2,500 vulnerabilities is 3 blocks, $900 for 3 months.',
+  },
+  {
+    q: 'How is Management + Testing priced?',
+    a: 'A $300 platform fee every 6 months, plus $25 per IP, $1,250 per web application and $1,250 per mobile application. For example, 80 IPs and 2 web apps is $300 + $2,000 + $2,500 = $4,800 for 6 months.',
+  },
+  {
+    q: 'What does a testing cycle include?',
+    a: "One test of your scope by VAPTFIX, then one rescan of the vulnerabilities you've mitigated to confirm they're closed. You get two cycles per year.",
+  },
+  {
+    q: 'What are the Freemium limits?',
+    a: 'Freemium is free for 30 days and covers 5 IPs only. Each uploaded report must be less than 1 MB. It works straight in Slack or Microsoft Teams, with no web client. Google Workspace is coming soon.',
+  },
+  {
+    q: 'Can I mix Management Only and Management + Testing?',
+    a: 'Not on the same subscription. The mode depends on whether you upload your own reports or give VAPTFIX the scope to test.',
+  },
+];
+
+const formatNumber = (n) => Math.round(Number(n) || 0).toLocaleString('en-US');
+const money = (n) => `$${formatNumber(n)}`;
+const percent = (used, limit) => `${Math.min(100, (used / limit) * 100)}%`;
 
 export default {
   name: 'PricingShowcase',
+  components: { PageRain, TickIcon },
   props: {
     freemiumLocked: { type: Boolean, default: false },
     managementLocked: { type: Boolean, default: false },
@@ -384,137 +722,82 @@ export default {
   emits: ['freemium', 'pay', 'custom'],
   data() {
     return {
-      assets: ASSETS,
+      markIcon,
+      slackIcon,
+      teamsIcon,
+      googleWorkspaceIcon,
+      faqs: FAQS,
+      openFaq: 0,
+      plan: 'mgmt',
       premiumTab: 'mgmt',
-      touched: false,
+      qty: { ips: 40, web: 0, mob: 0, vulns: 600 },
+      assetsTouched: false,
       vulnsTouched: false,
       copied: false,
-      state: {
-        mode: 'mgmt',
-        vulns: 600,
-        mb: 0.6,
-        ip: { on: true, qty: 40 },
-        web: { on: false, qty: 2 },
-        mob: { on: false, qty: 1 },
-      },
     };
   },
   computed: {
-    presets() {
-      return PRESETS[this.state.mode] || [];
+    assets() {
+      return this.qty.ips + this.qty.web + this.qty.mob;
     },
-    result() {
-      return this.calc(this.state.mode);
-    },
-    summaryTitle() {
-      if (this.state.mode === 'free') return 'Freemium';
-      if (this.state.mode === 'test') return 'Management + Testing';
-      return 'Management Only';
-    },
-    periodLabel() {
-      if (this.state.mode === 'free') return 'for 30 days';
-      const months = this.result.months || (this.state.mode === 'test' ? 6 : 3);
-      return `/ ${months} months`;
-    },
-    perMonthLabel() {
-      if (this.state.mode === 'free' || !this.result.any) {
-        return this.state.mode === 'free' ? '' : 'Tick at least one asset to see your price';
-      }
-      const months = this.result.months || 1;
-      return `≈ ${money(this.result.total / months)} per month`;
-    },
-    payLabel() {
-      return this.state.mode === 'free' ? 'Get started free' : 'Continue to payment';
-    },
-    canPay() {
-      if (this.state.mode === 'free') return !this.freemiumLocked;
-      if (this.state.mode === 'mgmt' && this.managementLocked) return false;
-      if (this.state.mode === 'test' && this.testingLocked) return false;
-      return this.result.any;
-    },
-    extraValue() {
-      return this.state.mode === 'mgmt' ? this.state.vulns : this.state.mb;
-    },
-    extraMin() {
-      return this.state.mode === 'mgmt' ? 0 : 0.1;
-    },
-    extraMax() {
-      return this.state.mode === 'mgmt' ? 5000 : 10;
-    },
-    extraStep() {
-      return this.state.mode === 'mgmt' ? 10 : 0.1;
-    },
-    mgmtVulnLimit() {
+    vulnLimit() {
       const cap = Number(this.vulnerabilityCap);
-      if (Number.isFinite(cap) && cap > 0) return cap;
-      return RULES.mgmt.vulns;
+      return Number.isFinite(cap) && cap > 0 ? cap : BLOCK_VULNS;
     },
-    vulnLimitLabel() {
-      return `Limit ${Math.round(this.mgmtVulnLimit).toLocaleString('en-US')}`;
+    blocks() {
+      return Math.max(1, Math.ceil(this.assets / BLOCK_ASSETS), Math.ceil(this.qty.vulns / this.vulnLimit));
     },
-    extraSliderStyle() {
-      const span = this.extraMax - this.extraMin || 1;
-      const pct = ((this.extraValue - this.extraMin) / span) * 100;
-      return { '--p': `${pct}%`, '--c1': '#fbbf24', '--c2': '#d97706' };
+    managementTotal() {
+      return BLOCK_FEE * this.blocks;
     },
-    usageHtml() {
-      const result = this.result;
-      if (this.state.mode === 'free') {
-        return this.bar('IPs', result.ips, RULES.free.ipLimit, '#8b6cff')
-          + this.bar('Largest report', this.state.mb, RULES.free.maxMB, '#14b88a', true);
-      }
-      if (this.state.mode === 'mgmt') {
-        return this.bar('Assets', result.assets, RULES.mgmt.assets, '#8b6cff')
-          + this.bar('Vulnerabilities', this.state.vulns, this.mgmtVulnLimit, '#14b88a');
-      }
-      if (!result.any) return '';
-      const parts = result.items.map((item) => `<div style="width:${(item.amt / result.total) * 100}%;background:${item.color}"></div>`).join('');
-      return `<div><div class="u-row"><span>Where your money goes</span><b class="num">${money(result.total)}</b></div><div class="u-track">${parts}</div></div>`;
+    testingTotal() {
+      return PLATFORM_FEE + IP_RATE * this.qty.ips + APP_RATE * (this.qty.web + this.qty.mob);
     },
-    noteHtml() {
-      const result = this.result;
-      if (this.state.mode === 'free') {
-        const messages = [];
-        if (result.lockedIps) messages.push(`${countLabel(result.lockedIps, 'IP', 'IPs')} will stay locked.`);
-        if (result.apps) messages.push('Web and mobile apps need Premium.');
-        if (!result.mbOk) messages.push('Your report is too large for Freemium.');
-        if (messages.length) {
-          return `<div class="s-note warn-box">⚠ ${messages.join(' ')} <b>Upgrade to Management Only for ${money(RULES.mgmt.fee)}</b> to unlock everything.</div>`;
-        }
-        return '<div class="s-note ok-box">✓ You fit Freemium. Upgrade any time without re-uploading.</div>';
-      }
-      if (this.state.mode === 'mgmt') {
-        if (!result.any) return '';
-        if ((result.blocks || 1) <= 1) {
-          return `<div class="s-note ok-box">✓ Within one block. You can still add <b>${countLabel(RULES.mgmt.assets - result.assets, 'asset', 'assets')}</b> and <b>${countLabel(this.mgmtVulnLimit - this.state.vulns, 'vulnerability', 'vulnerabilities')}</b> by uploading more reports.</div>`;
-        }
-        return `<div class="s-note warn-box">This report needs <b>${result.blocks} blocks</b> (${money(result.total)} for 3 months). One block covers 100 assets and ${Math.round(this.mgmtVulnLimit).toLocaleString('en-US')} vulnerabilities.</div>`;
-      }
-      return result.any ? '<div class="s-note ok-box">🛡️ Includes 2 testing cycles a year, each a test + 1 rescan.</div>' : '';
+    ipPrice() {
+      return { free: '5 IPs only', mgmt: 'Included', test: '$25 / IP' }[this.plan];
     },
-    compareMode() {
-      if (this.state.mode === 'test') return 'mgmt';
-      return this.state.mode === 'free' ? 'mgmt' : 'test';
+    appPrice() {
+      return { free: 'Not included', mgmt: 'Included', test: '$1,250 / app' }[this.plan];
     },
-    compareText() {
-      const management = this.calc('mgmt');
-      const testing = this.calc('test');
-      if (this.state.mode === 'free') {
-        return this.noteHtml.includes('warn-box') ? '' : `Need more? Try Management Only at <b>${money(RULES.mgmt.fee)}</b>`;
-      }
-      if (!this.result.any) return '';
-      if (this.state.mode === 'mgmt') return `Want VAPTFIX to test too? <b>${money(testing.total)}</b> / 6 months`;
-      return `Already have reports? Management Only is <b>${money(management.total)}</b> / ${management.months} months`;
+    plansList() {
+      return PLANS.map(({ id, name, sub }) => {
+        const on = this.plan === id;
+        return {
+          name,
+          sub,
+          on,
+          locked: this.isLocked(id),
+          pick: () => this.setPlan(id),
+          border: on ? '#2DD4BF' : 'rgba(255,255,255,.14)',
+          bg: on ? 'rgba(45,212,191,.12)' : 'transparent',
+          glow: on ? '0 0 24px rgba(45,212,191,.25)' : 'none',
+        };
+      });
+    },
+    examples() {
+      return (this.plan === 'test' ? TESTING_EXAMPLES : REPORT_EXAMPLES).map(({ label, ...qty }) => ({
+        label,
+        pick: () => {
+          this.assetsTouched = true;
+          if (qty.vulns) this.vulnsTouched = true;
+          Object.assign(this.qty, qty);
+        },
+      }));
+    },
+    /** Everything the quote card shows for the selected plan. */
+    q() {
+      if (this.plan === 'free') return this.freeQuote();
+      return this.plan === 'mgmt' ? this.managementQuote() : this.testingQuote();
     },
   },
   watch: {
+    // Counts read from the uploaded report, until the visitor edits them.
     assetCount: {
       immediate: true,
       handler(count) {
         const n = Number(count) || 0;
-        if (this.touched || n <= 0) return;
-        this.state.ip.on = true;
-        this.state.ip.qty = Math.max(1, Math.min(300, n));
+        if (this.assetsTouched || n <= 0) return;
+        this.qty.ips = Math.min(QTY_LIMITS.ips.max, n);
       },
     },
     vulnerabilityCount: {
@@ -523,377 +806,196 @@ export default {
         if (this.vulnsTouched || count === null || count === undefined || count === '') return;
         const n = Number(count);
         if (!Number.isFinite(n) || n < 0) return;
-        this.state.vulns = Math.max(0, Math.min(5000, Math.round(n)));
+        this.qty.vulns = Math.min(QTY_LIMITS.vulns.max, Math.round(n));
       },
     },
     initialMode: {
       immediate: true,
       handler(mode) {
-        if (mode === 'test' || mode === 'mgmt' || mode === 'free') this.setMode(mode, true);
+        if (PLANS.some((plan) => plan.id === mode)) this.setPlan(mode);
       },
+    },
+    q() {
+      this.copied = false;
     },
   },
   methods: {
-    money,
-    calc(mode) {
-      const active = ASSETS.filter((asset) => this.state[asset.id].on);
-      const assetCount = active.reduce((sum, asset) => sum + this.state[asset.id].qty, 0);
-      if (mode === 'free') {
-        const ips = this.state.ip.on ? this.state.ip.qty : 0;
-        return {
-          items: [],
-          total: 0,
-          months: 0,
-          ips,
-          lockedIps: Math.max(0, ips - RULES.free.ipLimit),
-          apps: (this.state.web.on ? this.state.web.qty : 0) + (this.state.mob.on ? this.state.mob.qty : 0),
-          mbOk: this.state.mb < RULES.free.maxMB,
-          any: true,
-        };
-      }
-      if (mode === 'mgmt') {
-        const vulnCap = this.mgmtVulnLimit;
-        const blocks = assetCount
-          ? Math.max(1, Math.ceil(assetCount / RULES.mgmt.assets), Math.ceil((Number(this.state.vulns) || 0) / vulnCap))
-          : 0;
-        const items = [];
-        if (blocks) {
-          items.push({
-            nm: blocks === 1 ? 'Management Only' : `${blocks} blocks of Management Only`,
-            sub: blocks === 1
-              ? `One block · 100 assets and ${Math.round(vulnCap).toLocaleString('en-US')} vulnerabilities · 3 months`
-              : `${blocks} × ${money(RULES.mgmt.fee)} · one 3-month period`,
-            amt: blocks * RULES.mgmt.fee,
-            color: '#f5a524',
-          });
-        }
-        return { items, total: blocks * RULES.mgmt.fee, months: RULES.mgmt.months, blocks, assets: assetCount, any: assetCount > 0 };
-      }
-      const items = [];
-      if (active.length) items.push({ nm: 'Platform fee', sub: 'Charged once, covers all assets', amt: RULES.test.fee, color: '#f5a524' });
-      active.forEach((asset) => {
-        const qty = this.state[asset.id].qty;
-        const rate = RULES.test[asset.id];
-        items.push({
-          nm: asset.name,
-          sub: `${countLabel(qty, asset.unit, asset.units)} × ${money(rate)}`,
-          amt: qty * rate,
-          color: asset.c2,
-        });
-      });
-      return { items, total: items.reduce((sum, item) => sum + item.amt, 0), months: RULES.test.months, any: active.length > 0 };
+    formatNumber,
+    isLocked(plan) {
+      return { free: this.freemiumLocked, mgmt: this.managementLocked, test: this.testingLocked }[plan];
     },
-    bar(label, used, limit, color, isMb) {
-      const over = used > limit;
-      const pct = Math.min(100, (used / limit) * 100);
-      const format = (value) => (isMb ? `${Number(value).toFixed(1)} MB` : Math.round(value).toLocaleString('en-US'));
-      return `<div><div class="u-row"><span>${label}</span><b class="num">${format(used)} / ${isMb ? `${limit} MB` : Math.round(limit).toLocaleString('en-US')}${over ? ` · over by ${format(used - limit)}` : ''}</b></div><div class="u-track"><div style="width:${pct}%;background:${over ? '#f5a524' : color}"></div></div></div>`;
+    setPlan(plan) {
+      if (this.isLocked(plan)) return;
+      this.plan = plan;
+      if (plan !== 'free') this.premiumTab = plan;
     },
-    sliderStyle(asset) {
-      const span = asset.max - asset.min || 1;
-      const pct = ((this.state[asset.id].qty - asset.min) / span) * 100;
-      return { '--p': `${pct}%` };
+    choosePlan(plan) {
+      this.setPlan(plan);
+      document.getElementById('calc')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
-    rateLabel(asset) {
-      if (this.state.mode === 'test') return `${money(RULES.test[asset.id])} / ${asset.unit}`;
-      if (this.state.mode === 'mgmt') return 'Included';
-      return asset.id === 'ip' ? 'Up to 5' : 'Premium only';
+    updateQty(key, value) {
+      if (key === 'vulns') this.vulnsTouched = true;
+      else this.assetsTouched = true;
+      this.qty[key] = Math.max(0, Math.min(QTY_LIMITS[key].max, value));
     },
-    setPremiumTab(mode) {
-      if (mode === 'mgmt' && this.managementLocked) return;
-      if (mode === 'test' && this.testingLocked) return;
-      this.premiumTab = mode;
-      if (this.state.mode !== 'free') this.setMode(mode);
+    step(key, direction) {
+      this.updateQty(key, this.qty[key] + direction * QTY_LIMITS[key].step);
     },
-    setMode(mode, silent) {
-      if (mode === 'free' && this.freemiumLocked) return;
-      if (mode === 'mgmt' && this.managementLocked) return;
-      if (mode === 'test' && this.testingLocked) return;
-      this.state.mode = mode;
-      if (mode !== 'free') this.premiumTab = mode;
-      if (!silent) {
-        const section = document.getElementById('calculator');
-        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    setQty(key, event) {
+      this.updateQty(key, parseInt(event.target.value.replace(/\D/g, ''), 10) || 0);
+      // Shows the clamped number even when the stored value did not change.
+      event.target.value = formatNumber(this.qty[key]);
     },
-    toggleAsset(id) {
-      this.touched = true;
-      this.state[id].on = !this.state[id].on;
+    freeQuote() {
+      const { ips, web, mob } = this.qty;
+      const over = ips > FREE_IPS || web > 0 || mob > 0;
+      const canUpgrade = over && !this.managementLocked;
+      return {
+        title: 'FREEMIUM',
+        total: '$0',
+        period: 'free for 30 days',
+        monthly: '5 IPs · reports under 1 MB · Slack / Teams only',
+        meters: [{
+          label: 'IP addresses',
+          text: `${ips} / ${FREE_IPS}`,
+          pct: percent(ips, FREE_IPS),
+          color: ips > FREE_IPS ? '#EF4444' : '#2DD4BF',
+        }],
+        note: over
+          ? '✕ Freemium covers 5 IPs only, with no web or mobile apps. Upgrade to Premium for this scope.'
+          : '✓ Fits Freemium. No credit card needed.',
+        noteBorder: over ? 'rgba(239,68,68,.5)' : 'rgba(34,197,94,.45)',
+        noteBg: over ? 'rgba(239,68,68,.1)' : 'rgba(34,197,94,.08)',
+        lines: [{ k: 'Freemium · 30 days', v: '$0' }],
+        cta: canUpgrade ? 'Upgrade to Premium' : 'Get started free',
+        canPay: canUpgrade || !this.freemiumLocked,
+        pay: () => (canUpgrade ? this.setPlan('mgmt') : this.$emit('pay', 'free')),
+        upsell: canUpgrade ? `Management Only covers this for ${money(this.managementTotal)} / 3 months` : '',
+        upsellPlan: 'mgmt',
+      };
     },
-    setQty(id, value) {
-      const asset = ASSETS.find((item) => item.id === id);
-      this.touched = true;
-      const next = Math.max(asset.min, Math.min(asset.max, parseInt(value, 10) || asset.min));
-      this.state[id].qty = next;
-      this.state[id].on = true;
+    managementQuote() {
+      const { blocks, assets, vulnLimit } = this;
+      const { vulns } = this.qty;
+      const total = this.managementTotal;
+      const single = blocks === 1;
+      let note = `⚠ Over one block: ${blocks} blocks of 100 assets and ${formatNumber(vulnLimit)} vulnerabilities, billed together as one 3-month payment.`;
+      if (!assets) note = 'Add at least one asset to continue.';
+      else if (single) note = `✓ Within one block. You can still add ${formatNumber(BLOCK_ASSETS - assets)} assets and ${formatNumber(vulnLimit - vulns)} vulnerabilities by uploading more reports.`;
+      const ok = single && assets > 0;
+      return {
+        title: 'MANAGEMENT ONLY',
+        total: money(total),
+        period: '/ 3 months',
+        monthly: `≈ ${money(total / 3)} per month`,
+        meters: [
+          { label: 'Assets', text: `${formatNumber(assets)} / ${formatNumber(blocks * BLOCK_ASSETS)}`, pct: percent(assets, blocks * BLOCK_ASSETS), color: '#2DD4BF' },
+          { label: 'Vulnerabilities', text: `${formatNumber(vulns)} / ${formatNumber(blocks * vulnLimit)}`, pct: percent(vulns, blocks * vulnLimit), color: '#FBBF24' },
+        ],
+        note,
+        noteBorder: ok ? 'rgba(34,197,94,.45)' : 'rgba(251,191,36,.5)',
+        noteBg: ok ? 'rgba(34,197,94,.08)' : 'rgba(251,191,36,.08)',
+        lines: [
+          { k: `Management Only · ${blocks} ${single ? 'block' : 'blocks'} × ${money(BLOCK_FEE)}`, v: money(total) },
+          { k: 'Billing period', v: '3 months' },
+        ],
+        cta: 'Continue to payment',
+        canPay: assets > 0 && !this.managementLocked,
+        pay: () => this.$emit('pay', 'mgmt'),
+        upsell: this.testingLocked || !assets ? '' : `Want VAPTFIX to test too? ${money(this.testingTotal)} / 6 months`,
+        upsellPlan: 'test',
+      };
     },
-    setExtra(value) {
-      this.touched = true;
-      if (this.state.mode === 'mgmt') {
-        this.vulnsTouched = true;
-        this.state.vulns = Math.max(0, Math.min(5000, Math.round(Number(value) || 0)));
-        return;
-      }
-      const next = Math.max(0.1, Math.min(10, Math.round((Number(value) || 0.1) * 10) / 10));
-      this.state.mb = next;
-    },
-    bumpExtra(direction) {
-      if (this.state.mode === 'mgmt') this.setExtra(this.state.vulns + direction * 50);
-      else this.setExtra(this.state.mb + direction * 0.1);
-    },
-    applyPreset(index) {
-      const config = PRESETS[this.state.mode][index][1];
-      this.touched = true;
-      this.vulnsTouched = true;
-      ['ip', 'web', 'mob'].forEach((id) => {
-        this.state[id].on = !!config[id][0];
-        this.state[id].qty = config[id][1];
-      });
-      if (config.v !== undefined) this.state.vulns = config.v;
-      if (config.mb !== undefined) this.state.mb = config.mb;
+    testingQuote() {
+      const { ips, web, mob } = this.qty;
+      const total = this.testingTotal;
+      const hasAssets = this.assets > 0;
+      return {
+        title: 'MANAGEMENT + TESTING',
+        total: money(total),
+        period: '/ 6 months',
+        monthly: `≈ ${money(total / 6)} per month · 2 testing cycles per year`,
+        meters: [{ label: 'Scope', text: `${formatNumber(ips)} IPs · ${web} web · ${mob} mobile`, pct: hasAssets ? '100%' : '0%', color: '#7B83EB' }],
+        note: hasAssets
+          ? '🛡 Each cycle = 1 test + 1 rescan of the mitigated vulnerabilities. Findings flow straight into the dashboard.'
+          : 'Add at least one asset to continue.',
+        noteBorder: 'rgba(123,131,235,.5)',
+        noteBg: 'rgba(123,131,235,.1)',
+        lines: [
+          { k: 'Platform fee', v: money(PLATFORM_FEE) },
+          { k: `${ips} IPs × ${money(IP_RATE)}`, v: money(IP_RATE * ips) },
+          { k: `${web} web apps × ${money(APP_RATE)}`, v: money(APP_RATE * web) },
+          { k: `${mob} mobile apps × ${money(APP_RATE)}`, v: money(APP_RATE * mob) },
+        ],
+        cta: 'Continue to payment',
+        canPay: hasAssets && !this.testingLocked,
+        pay: () => this.$emit('pay', 'test'),
+        upsell: '',
+        upsellPlan: 'mgmt',
+      };
     },
     async copyQuote() {
-      const result = this.result;
-      const lines = result.items.map((item) => `• ${item.nm}: ${item.sub} = ${money(item.amt)}`);
-      const title = this.summaryTitle;
-      const text = this.state.mode === 'free'
-        ? `VAPTFIX quote – Freemium\n$0 for 30 days · 5 IPs only · reports under 1 MB\nSelected: ${result.ips} IPs, largest report ${Number(this.state.mb).toFixed(1)} MB`
-        : `VAPTFIX quote – ${title}\n${lines.join('\n')}\nTotal: ${money(result.total)}${result.months ? ` / ${result.months} months` : ''}`;
+      const { ips, web, mob, vulns } = this.qty;
+      const vulnText = this.plan === 'test' ? '' : `, ${vulns} vulnerabilities`;
+      const text = `${this.q.title}: ${this.q.total} ${this.q.period} (${ips} IPs, ${web} web apps, ${mob} mobile apps${vulnText})`;
       try {
         await navigator.clipboard.writeText(text);
+        this.copied = true;
       } catch {
-        /* clipboard can be blocked; the toast still confirms the click */
+        this.copied = false;
       }
-      this.copied = true;
-      setTimeout(() => { this.copied = false; }, 1800);
     },
   },
 };
 </script>
 
 <style scoped>
-.vp-new {
-  --ink: #1a0d30;
-  --ink-2: #4a4060;
-  --muted: #7a7290;
-  --brand: #24123f;
-  --brand-2: #5b3fd1;
-  --brand-3: #8b6cff;
-  --mint: #14b88a;
-  --pink: #ec4899;
-  --bg: #f7f6fb;
-  --card: #ffffff;
-  --line: #e7e3f1;
-  --soft: #f1edfb;
-  --shadow: 0 1px 2px rgba(36, 18, 63, 0.06), 0 12px 32px -12px rgba(36, 18, 63, 0.18);
-  --r: 20px;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.5;
-  font-family: Inter, system-ui, sans-serif;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: 0;
-  padding-bottom: 8px;
+.vfx .sx {animation:sx 2.6s ease-in-out infinite alternate}
+@keyframes sx{from{transform:translateX(0)}to{transform:translateX(150px)}}
+.vfx .pop {animation:pop2 2.6s ease-in-out infinite}
+@keyframes pop2{0%,30%{opacity:0;transform:scale(.3)}45%,100%{opacity:1;transform:scale(1)}}
+.vfx .wr {transform-box:fill-box;transform-origin:20% 80%;animation:wr 1.2s ease-in-out infinite alternate}
+@keyframes wr{from{transform:rotate(-25deg)}to{transform:rotate(20deg)}}
+.vfx .fillg {transform-box:fill-box;transform-origin:left;animation:fillg 3s ease-in-out infinite}
+@keyframes fillg{from{transform:scaleX(0)}80%,to{transform:scaleX(1)}}
+.vfx .flip {animation:flip 3s steps(1) infinite}
+@keyframes flip{0%,45%{fill:#EF4444}46%,100%{fill:#22C55E}}
+.vfx .mv {animation:mv 1.4s linear infinite}
+@keyframes mv{from{transform:translateX(-4px)}to{transform:translateX(44px)}}
+.vfx .cyc {transform-origin:left;animation:cycf 5.4s linear infinite}
+@keyframes cycf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vfx .t {width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid rgba(45,212,191,.25);border-radius:18px;background:#0E0920}
+.vfx .t th, .vfx .t td {padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:14px;line-height:1.5}
+.vfx .t tbody tr:last-child th, .vfx .t tbody tr:last-child td {border-bottom:0}
+.vfx .t tbody tr:hover td, .vfx .t tbody tr:hover th {background:rgba(45,212,191,.04)}
+.vfx .qbtn {cursor:pointer;width:40px;height:40px;border-radius:10px;border:1px solid rgba(45,212,191,.35);background:#0A0618;color:#2DD4BF;font:700 18px Inter,sans-serif}
+.vfx .qbtn:hover {background:rgba(45,212,191,.12)}
+.vfx .chip {cursor:pointer;font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:999px;border:1px dashed rgba(45,212,191,.45);background:transparent;color:var(--vfc9c3de,#C9C3DE)}
+.vfx .chip:hover {border-style:solid;color:var(--vfffffff,#FFFFFF)}
+.vfx .cnt {animation:cnt .4s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes cnt{from{transform:translateY(8px);opacity:.3}}
+.vfx .float {animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.vfx .qty { padding: 0; border: 0; background: transparent; }
+.vfx .plan-option { cursor: pointer; }
+.vfx .plan-option:disabled,
+.vfx .qbtn:disabled,
+.vfx [role='tab']:disabled { opacity: .45; cursor: not-allowed !important; }
+
+.vfx .notices { flex: 1 0 100%; display: flex; flex-direction: column; gap: 10px; }
+.vfx .notice { margin: 0; padding: 12px 16px; border: 1px solid rgba(45, 212, 191, .4); border-radius: 12px; background: rgba(14, 9, 32, .92); font-size: 14px; line-height: 1.5; }
+.vfx .notice.is-error { border-color: rgba(239, 68, 68, .6); color: #FCA5A5; }
+.vfx .notice-link { color: #5EEAD4; font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 575px) {
+  .vfx .plan-options,
+  .vfx .plan-stats { grid-template-columns: 1fr !important; }
+  .vfx .qty-row { flex-wrap: wrap; }
+  .vfx .qty-label { flex: 1 1 calc(100% - 56px) !important; }
 }
-.vp-new * { box-sizing: border-box; }
-.vp-new button { font: inherit; cursor: pointer; }
-.vp-new button:disabled { cursor: not-allowed; opacity: 0.55; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.num { font-variant-numeric: tabular-nums; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; border-radius: 999px; padding: 12px 22px; text-decoration: none; }
-.btn-dark { background: var(--brand); color: #fff; border: 0; width: 100%; margin: 22px 0 24px; }
-.btn-grad { background: linear-gradient(135deg, var(--brand-2), var(--brand)); color: #fff; }
-.btn-ghost { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
-.arrow { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); display: grid; place-items: center; font-size: 11px; }
-.btn-ghost .arrow, .premium .btn .arrow { background: rgba(36, 18, 63, 0.1); color: var(--brand); }
-.hero { position: relative; text-align: center; padding: 48px 0 28px; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -200px -100px auto; height: 520px; background: radial-gradient(ellipse at 30% 40%, rgba(139, 108, 255, 0.28), transparent 60%), radial-gradient(ellipse at 75% 30%, rgba(236, 72, 153, 0.16), transparent 55%); pointer-events: none; }
-.pill, .hero h1, .lead, .hero-cta, .trust, .return-note { position: relative; }
-.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--brand-2); box-shadow: var(--shadow); }
-.pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(20, 184, 138, 0.2); }
-.hero h1 { font-size: clamp(36px, 6vw, 62px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin: 22px auto 16px; max-width: 820px; }
-.hero h1 span, .grad { background: linear-gradient(120deg, var(--brand-2), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { font-size: 18px; color: var(--ink-2); max-width: 640px; margin: 0 auto; }
-.hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
-.trust { display: flex; gap: 26px; justify-content: center; margin-top: 28px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-.trust span::before { content: "✓ "; color: var(--mint); font-weight: 700; }
-.return-note { max-width: 760px; margin: 0 auto 16px; background: #eef8f8; color: #0f696e; border: 1px solid rgba(15, 105, 110, 0.18); border-radius: 12px; padding: 12px 14px; font-weight: 600; }
-.return-note.is-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-.note-link { margin-left: 8px; color: var(--brand-2); font-weight: 800; text-decoration: underline; }
-section { padding: 56px 0; }
-.sec-head { text-align: center; margin-bottom: 38px; }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-2); }
-h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-top: 10px; }
-.sub { color: var(--ink-2); margin-top: 12px; font-size: 16px; }
-.plans { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: stretch; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 30px; }
-.plan h3 { font-size: 22px; font-weight: 700; }
-.tag { color: var(--muted); font-size: 14px; margin-top: 4px; }
-.price { display: flex; align-items: baseline; gap: 10px; margin: 22px 0 4px; }
-.price b { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.price small { color: var(--muted); font-size: 14px; line-height: 1.35; }
-.feat { list-style: none; display: grid; gap: 12px; font-size: 14.5px; color: var(--ink-2); padding: 0; margin: 0; }
-.feat li { display: flex; gap: 10px; align-items: flex-start; }
-.ck, .xx { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; margin-top: 1px; }
-.ck { background: rgba(20, 184, 138, 0.14); color: var(--mint); }
-.xx { background: rgba(239, 68, 68, 0.1); color: #e5484d; }
-.divider { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 14px; }
-.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.mini div { background: var(--soft); border-radius: 12px; padding: 12px; }
-.mini b { display: block; font-size: 20px; font-weight: 800; }
-.mini span { font-size: 12.5px; color: var(--muted); }
-.premium { position: relative; background: linear-gradient(160deg, #2d1752 0%, var(--brand) 55%, #160a29 100%); color: #fff; border: 0; overflow: hidden; }
-.premium::after { content: ""; position: absolute; width: 380px; height: 380px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(139, 108, 255, 0.55), transparent 65%); pointer-events: none; }
-.premium > * { position: relative; z-index: 1; }
-.premium > .badge { position: absolute; z-index: 2; }
-.premium .tag, .premium .price small { color: #c9bdf0; }
-.premium .feat { color: #e7e0ff; }
-.premium .divider { color: #a99ad6; }
-.badge { position: absolute; top: 24px; right: 24px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--pink), var(--brand-3)); color: #fff; }
-.premium .btn { background: #fff; color: var(--brand); width: 100%; margin: 22px 0 24px; }
-.ptoggle { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 5px; margin: 22px 0 4px; }
-.ptoggle button { position: relative; z-index: 1; padding: 12px 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: #c9bdf0; border: 0; background: none; }
-.ptoggle-pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 10px; background: #fff; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.4); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.premium[data-mode="test"] .ptoggle-pill { transform: translateX(100%); }
-.premium[data-mode="mgmt"] .ptoggle [data-mode="mgmt"],
-.premium[data-mode="test"] .ptoggle [data-mode="test"] { color: var(--brand); }
-.pm { display: none; }
-.premium[data-mode="mgmt"] .pm[data-panel="mgmt"],
-.premium[data-mode="test"] .pm[data-panel="test"] { display: block; }
-.pm-eyebrow { margin-top: 20px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #f0abfc; }
-.pm h4 { font-size: 21px; font-weight: 800; margin-top: 6px; }
-.pm-desc { color: #d8cff7; font-size: 14.5px; margin-top: 8px; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 6px; }
-.tile { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 14px; }
-.tile .ico { font-size: 18px; }
-.tile .nm { font-size: 12.5px; color: #c9bdf0; margin-top: 4px; }
-.tile .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
-.tile .v small { font-size: 12px; font-weight: 500; color: #c9bdf0; }
-.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.flow div, .note, .s-note { border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
-.flow b { display: block; margin-bottom: 2px; }
-.ok-box { background: rgba(20, 184, 138, 0.14); border: 1px solid rgba(20, 184, 138, 0.4); color: #067a5a; }
-.premium .ok-box { color: #a7f3d0; }
-.warn-box { background: rgba(245, 165, 36, 0.14); border: 1px solid rgba(245, 165, 36, 0.38); color: #9a6700; }
-.premium .warn-box { color: #ffd9a0; }
-.note { display: flex; margin-top: 10px; }
-.lock-note { color: #ffd9a0; font-size: 13px; margin-top: 8px; }
-.feat-2 { grid-template-columns: 1fr 1fr; column-gap: 20px; }
-.table-card { padding: 0; overflow: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
-th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--soft); }
-td:first-child { font-weight: 600; color: var(--ink); width: 20%; }
-td { color: var(--ink-2); }
-tr:last-child td { border-bottom: 0; }
-.hl { color: var(--brand-2); font-weight: 700; }
-.chip { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-left: 6px; }
-.chip-g { background: rgba(122, 114, 144, 0.14); color: var(--ink-2); }
-.chip-a { background: rgba(245, 165, 36, 0.15); color: #b97300; }
-.chip-b { background: rgba(20, 184, 138, 0.14); color: #0b8a66; }
-.calc { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: start; }
-.step { font-size: 13px; font-weight: 700; color: var(--brand-2); display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
-.extra-step { margin-top: 24px; }
-.step i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12px; }
-.mode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--soft); padding: 6px; border-radius: 16px; margin-bottom: 22px; }
-.mode button { border: 0; background: none; color: inherit; border-radius: 12px; padding: 12px; text-align: left; }
-.mode button b { display: block; font-size: 14.5px; }
-.mode button span { font-size: 12px; color: var(--muted); }
-.mode button.on { background: var(--card); box-shadow: var(--shadow); }
-.mode button.on b { color: var(--brand-2); }
-.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 24px; }
-.presets span { font-size: 12.5px; color: var(--muted); align-self: center; }
-.presets button { font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: inherit; }
-.cov { border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; }
-.cov.on { border-color: var(--brand-3); background: linear-gradient(180deg, #fbfaff, #f6f2ff); }
-.cov.blocked { opacity: 0.55; }
-.cov-top { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.box { width: 24px; height: 24px; border-radius: 8px; border: 2px solid #cfc7e4; display: grid; place-items: center; flex: none; }
-.cov.on .box { background: var(--brand-2); border-color: var(--brand-2); }
-.box svg { opacity: 0; }
-.cov.on .box svg { opacity: 1; }
-.cov-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; flex: none; }
-.extra-ico { background: #fef3c7; }
-.cov-name { flex: 1; min-width: 0; }
-.cov-name b { font-size: 15.5px; display: block; }
-.cov-name span { font-size: 13px; color: var(--muted); }
-.cov-rate { font-weight: 700; font-size: 14px; white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--brand-2); }
-.cov-body { display: grid; grid-template-rows: 0fr; }
-.cov.on .cov-body, .cov.static .cov-body { grid-template-rows: 1fr; }
-.cov-body > div { overflow: hidden; }
-.slide-row { display: flex; align-items: center; gap: 16px; padding-top: 16px; }
-.qty { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
-.qty button { width: 34px; height: 38px; font-size: 18px; color: var(--brand-2); font-weight: 600; border: 0; background: none; }
-.scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin: 6px 0 0 132px; }
-.qty input { width: 64px; border: 0; text-align: center; font: inherit; font-weight: 700; font-size: 16px; background: transparent; }
-input[type="range"] { -webkit-appearance: none; appearance: none; flex: 1; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--c1), var(--c2)) 0 / var(--p, 0%) 100% no-repeat, #e8e3f4; outline: none; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--c2); }
-.extra-card { border-color: #f1dcae; background: linear-gradient(180deg, #fffdf7, #fff8e9); }
-.summary { position: sticky; top: 84px; background: linear-gradient(170deg, #2d1752, var(--brand) 60%, #140926); color: #fff; border: 0; overflow: hidden; }
-.summary::before { content: ""; position: absolute; width: 300px; height: 300px; left: -100px; bottom: -140px; background: radial-gradient(circle, rgba(236, 72, 153, 0.35), transparent 65%); pointer-events: none; }
-.summary > * { position: relative; }
-.s-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #a99ad6; font-weight: 700; }
-.total { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-top: 10px; }
-.total small { font-size: 16px; font-weight: 500; color: #c9bdf0; letter-spacing: 0; }
-.per-mo { color: #c9bdf0; font-size: 14px; margin-top: 6px; min-height: 21px; }
-.usage { display: grid; gap: 14px; margin-top: 22px; }
-.usage :deep(.u-row), .u-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #d8cff7; margin-bottom: 6px; }
-.usage :deep(.u-row b) { color: #fff; }
-.usage :deep(.u-track), .u-track { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; display: flex; }
-.usage :deep(.u-track div) { height: 100%; }
-.summary :deep(.s-note) { margin-top: 16px; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.45; }
-.summary :deep(.ok-box) { background: rgba(20, 184, 138, 0.14); border: 1px solid rgba(20, 184, 138, 0.4); color: #a7f3d0; }
-.summary :deep(.warn-box) { background: rgba(245, 165, 36, 0.14); border: 1px solid rgba(245, 165, 36, 0.38); color: #ffd9a0; }
-.lines { list-style: none; margin: 20px 0 4px; display: grid; gap: 10px; font-size: 14px; padding: 0; }
-.lines li { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
-.empty-line { border: 0; justify-content: center; color: #a99ad6; }
-.dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-.lines .nm { flex: 1; color: #e7e0ff; }
-.lines .nm small { display: block; color: #a99ad6; font-size: 12px; }
-.lines .amt { font-weight: 700; }
-.compare { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #d8cff7; margin-top: 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-.compare button { background: none; border: 0; padding: 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; white-space: nowrap; }
-.summary .btn { width: 100%; margin-top: 18px; }
-.summary .btn-w,
-.premium .btn,
-.btn-w { background: #fff; color: var(--brand); border: 0; }
-.btn-o { border: 1.5px solid rgba(255, 255, 255, 0.25); margin-top: 10px; color: #fff; width: 100%; }
-.fine { font-size: 12px; color: #a99ad6; margin-top: 14px; text-align: center; }
-.timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.cycle h3 { font-size: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cycle h3 span { font-size: 12px; font-weight: 700; color: var(--brand-2); background: var(--soft); padding: 4px 10px; border-radius: 999px; }
-.steps3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 20px; }
-.st { background: var(--soft); border-radius: 14px; padding: 14px 10px; text-align: center; }
-.st .e { font-size: 22px; }
-.st b { display: block; font-size: 14px; margin-top: 4px; }
-.st small { font-size: 12px; color: var(--muted); }
-.chev { color: var(--brand-3); font-weight: 800; text-align: center; }
-.faq { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
-summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--brand-2); }
-details[open] summary::after { content: "–"; }
-details p { color: var(--ink-2); font-size: 14.5px; margin-top: 10px; }
-.closing { padding-top: 10px; }
-.cta { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--brand-2), var(--brand) 60%); color: #fff; border-radius: 28px; padding: 56px 32px; text-align: center; }
-.cta::after { content: ""; position: absolute; right: -80px; bottom: -160px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(236, 72, 153, 0.45), transparent 65%); pointer-events: none; }
-.cta h2, .cta p, .cta .hero-cta { position: relative; z-index: 1; }
-.cta p { color: #d8cff7; margin: 12px auto 26px; max-width: 520px; }
-.cta .hero-cta { margin-top: 0; }
-.cta .hero-cta .btn-w { background: #fff; color: #24123f; border: 0; width: auto; margin: 0; }
-.cta .hero-cta .btn-o { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.45); width: auto; margin: 0; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; z-index: 50; }
-@media (max-width: 960px) {
-  .plans, .calc, .timeline { grid-template-columns: 1fr; }
-  .summary { position: relative; top: 0; }
-}
-@media (max-width: 600px) {
-  .tiles, .flow, .feat-2, .mode, .steps3 { grid-template-columns: 1fr; }
-  .slide-row { flex-wrap: wrap; }
-  .total { font-size: 44px; }
-  .cov-rate, .scale { display: none; }
-  .card { padding: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vfx .sx, .vfx .pop, .vfx .wr, .vfx .fillg, .vfx .flip, .vfx .mv, .vfx .cyc, .vfx .cnt, .vfx .float { animation: none; }
 }
 </style>

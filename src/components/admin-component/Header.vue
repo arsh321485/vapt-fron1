@@ -1,76 +1,36 @@
 <template>
   <main>
-    <nav class="navbar navbar-expand-lg fixed-top">
-      <div class="container-fluid">
-
-        <router-link :to="appHomePath"><img src="@/assets/images/vaptfix_white.png" alt="logo" class="me-5" width="90" height="30"></router-link>
-        <!-- <div class="browser-bar" style="height: 40px;">
-        <img src="@/assets/images/logo-capital.png" alt="">
-      </div>  -->
+    <nav class="navbar navbar-expand-xl fixed-top" :class="{ 'is-solid': !isMarketingPage }">
+      <div class="container-fluid nav-inner">
+        <router-link :to="appHomePath" class="nav-brand">
+          <img v-if="lightTheme && isMarketingPage" src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX home" width="176" height="40">
+          <img v-else src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX home" width="176" height="40">
+        </router-link>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
           aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-          <!-- Left nav links -->
-          <ul class="navbar-nav me-auto gap-4">
-            <li class="nav-item">
+          <ul class="navbar-nav mx-auto">
+            <li v-for="link in navLinks" :key="link.label" class="nav-item">
               <router-link
-                :to="appHomePath"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': isPublicHomePage }"
-                style="font-size: 1rem;"
-                :aria-current="isPublicHomePage ? 'page' : undefined"
+                :to="link.to"
+                class="nav-link"
+                :class="{ 'nav-link-current': link.current }"
+                :aria-current="link.current ? 'page' : undefined"
               >
-                Home
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link
-                to="/features"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': $route.path === '/features' }"
-                style="font-size: 1rem;"
-                :aria-current="$route.path === '/features' ? 'page' : undefined"
-              >
-                Features
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/pricingplan" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Pricing
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/knowledge-base" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Knowledge Base
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link to="/how-vaptfix-works" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                How VAPTFIX Works
-              </router-link>
-            </li>
-            <li class="nav-item">
-              <router-link
-                to="/our-team"
-                class="nav-link text-white text-decoration-none"
-                :class="{ 'nav-link-current': $route.path === '/our-team' }"
-                style="font-size: 1rem;"
-                :aria-current="$route.path === '/our-team' ? 'page' : undefined"
-              >
-                Our Team
+                {{ link.label }}
               </router-link>
             </li>
             <li class="nav-item dropdown">
               <a
-                class="nav-link dropdown-toggle text-white text-decoration-none"
+                class="nav-link dropdown-toggle"
+                :class="{ 'nav-link-current': isPartnerPage }"
                 href="#"
                 role="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
-                style="font-size: 1rem;"
               >
                 Partners
               </a>
@@ -87,21 +47,25 @@
                 </li>
               </ul>
             </li>
-            <!-- <li class="nav-item">
-              <router-link to="/vulnerabilityexplorer" style="font-size: 1rem;" class="nav-link text-white text-decoration-none">
-                Vulnerability Explorer
-              </router-link>
-            </li> -->
-            <!-- <li class="nav-item">
-              <router-link to="/usersignup" class="nav-link text-white text-decoration-none">
-                Dashboard screen
-              </router-link>
-            </li> -->
-
+            <!-- The design shows Live Threats in the header on the home page only. -->
+            <li v-if="isHomePage" class="nav-item">
+              <router-link to="/live" class="nav-link nav-live">● Live Threats</router-link>
+            </li>
           </ul>
 
-
           <div class="header-cta d-flex align-items-center gap-3">
+            <ExperienceAsMenu v-if="isMarketingPage" />
+            <button
+              v-if="isMarketingPage"
+              type="button"
+              class="thbtn nav-theme"
+              :aria-label="lightTheme ? 'Switch to dark mode' : 'Switch to light mode'"
+              :title="lightTheme ? 'Dark mode' : 'Light mode'"
+              @click="toggleTheme"
+            >
+              <svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+              <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg>
+            </button>
             <template v-if="showProfileInHeader">
               <NotificationPanel :recipient-type="isTeamMember ? 'user' : 'admin'" />
               <div class="position-relative d-inline-block">
@@ -173,42 +137,10 @@
               </div>
             </template>
             <template v-else>
-              <button type="button" class="btn hero-btn text-light text-decoration-none" @click="openAdminSignUpModal">
-               Get Started
-                <i class="bi bi-arrow-right-circle-fill fs-5 ms-1"></i>
-              </button>
-              <button type="button" class="btn signup-modal-btn text-light text-decoration-none" @click="openSignUpModal">
-                Sign In
-                <i class="bi bi-arrow-right-circle-fill fs-5 ms-1"></i>
-              </button>
+              <button type="button" class="nav-signin" @click="openSignUpModal">Sign In</button>
+              <button type="button" class="nav-start" @click="openAdminSignUpModal">Get Started</button>
             </template>
           </div>
-
-
-          <!-- <div class="d-flex justify-content-start gap-2">
-
-  <template v-if="!user">
-    <router-link to="/signup" class="text-white text-decoration-none" tag="button">Signup /</router-link>
-    <router-link to="/signin" class="text-white text-decoration-none" tag="button">Signin</router-link>
-  </template>
-
-
-<template v-else>
-    <router-link to="/profile" class="text-center text-decoration-none d-flex flex-column align-items-center">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/147/147144.png"
-        alt="Profile"
-        class="rounded-circle"
-        width="25"
-        height="25"
-      />
-      <p class="text-light mb-0" style="font-size: 14px;">
-  {{ user.firstname }} {{ user.lastname }}
-</p>
-    </router-link>
-  </template>
-</div> -->
-
         </div>
       </div>
     </nav>
@@ -260,6 +192,8 @@ import {
 import { getAuthenticatedAppHome } from '@/utils/authenticatedHome';
 import { getMySubscription } from '@/services/billingApi';
 import { freemiumLocksUploadScope, isMagicLinkUnlimited } from '@/utils/planLimits';
+import ExperienceAsMenu from '@/components/marketing/ExperienceAsMenu.vue';
+import { MARKETING_PATHS, toggleTheme as flipTheme } from '@/utils/vfTheme';
 
 function readStoredUser() {
   try {
@@ -281,6 +215,7 @@ export default {
     SignUpModal: defineAsyncComponent(() => import('./SignUpModal.vue')),
     AdminSignUpModal: defineAsyncComponent(() => import('./AdminSignUpModal.vue')),
     NotificationPanel,
+    ExperienceAsMenu,
   },
   data() {
     return {
@@ -298,9 +233,30 @@ export default {
       setPasswordEmail: '',
       showAdminSignUpModal: false,
       billingSubscription: null,
+      lightTheme: false,
     };
   },
   computed: {
+    isHomePage() {
+      return this.$route.path === '/' || this.$route.path === '/home';
+    },
+    isMarketingPage() {
+      return this.isPublicHomePage || MARKETING_PATHS.includes(this.$route.path);
+    },
+    isPartnerPage() {
+      return ['/partner', '/partner-lead-portal'].includes(this.$route.path);
+    },
+    navLinks() {
+      const page = (label, to) => ({ label, to, current: this.$route.path === to });
+      return [
+        { label: 'Home', to: this.appHomePath, current: this.isPublicHomePage },
+        page('Features', '/features'),
+        page('Pricing', '/pricingplan'),
+        page('Knowledge Base', '/knowledge-base'),
+        page('How VAPTFIX Works', '/how-vaptfix-works'),
+        page('Our Team', '/our-team'),
+      ];
+    },
     isTeamMember() {
       return !!(this.user && (Array.isArray(this.user.Member_role) || Array.isArray(this.user.Member_role)));
     },
@@ -353,6 +309,12 @@ export default {
     }
   },
   methods: {
+    toggleTheme() {
+      flipTheme();
+    },
+    onThemeChange() {
+      this.lightTheme = document.documentElement.classList.contains('vf-light');
+    },
     /**
      * Set password deep-link → User Sign In modal → Set Password tab.
      * Canonical: /home?signin=user&tab=setPassword&uidb64=...&token=...
@@ -584,33 +546,80 @@ export default {
   },
   mounted() {
     document.addEventListener('click', this.handleClickOutside);
+    window.addEventListener('vf-theme-change', this.onThemeChange);
+    this.onThemeChange();
     this.loadUserData();
     this.applyUserSetPasswordDeepLink();
   },
   beforeUnmount() {
     document.removeEventListener('click', this.handleClickOutside);
+    window.removeEventListener('vf-theme-change', this.onThemeChange);
   },
 };
 </script>
 
-
 <style scoped>
 .navbar {
-  background-color: #241447 !important;
+  min-height: 72px;
+  padding: 0 !important;
+  background-color: rgba(7, 4, 15, 0.82) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+  font-family: Inter, system-ui, sans-serif;
 }
 
-.navbar img[alt="logo"] {
-  height: 34px;
-  width: auto;
-  max-width: 150px;
-  object-fit: contain;
-  object-position: left center;
+/* Over light pages the see-through bar would turn grey. */
+.navbar.is-solid {
+  background-color: #07040f !important;
+}
+
+.nav-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 24px !important;
+  gap: 14px;
+}
+
+.nav-brand img {
+  display: block;
+  width: 176px;
+  height: 40px;
+  margin-top: 6px;
+}
+
+.navbar-nav {
+  gap: 20px;
+}
+
+.navbar .navbar-nav .nav-link {
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  color: #b9b3d1;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus-visible,
+.navbar .navbar-nav .nav-link.show {
+  color: #ffffff;
+}
+
+.navbar .navbar-nav .nav-link-current {
+  color: #ffffff;
+  border-bottom-color: #2dd4bf;
+}
+
+.navbar .navbar-nav .nav-live {
+  color: #fca5a5;
 }
 
 /* ── Partners dropdown to match website theme ── */
 .dropdown-menu {
-  background: rgba(18, 10, 38, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0e0920;
+  border: 1px solid rgba(45, 212, 191, 0.25);
   border-radius: 14px;
   padding: 8px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
@@ -624,76 +633,95 @@ export default {
 
 .dropdown-item:hover,
 .dropdown-item:focus {
-  background: rgba(15, 105, 110, 0.22);
+  background: rgba(45, 212, 191, 0.12);
   color: #ffffff;
 }
 
 .dropdown-item:active {
-  background: rgba(15, 105, 110, 0.35);
+  background: rgba(45, 212, 191, 0.22);
   color: #ffffff;
 }
 
-.hero-btn {
-  background-color: #0f696e;
-  border-radius: 999px;
-  /* padding: 0.8rem 1.5rem; */
-  padding: 4px 12px;
+.nav-signin {
+  padding: 11px 18px;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.08);
   color: #ffffff;
-  font-size: 1rem;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.hero-btn:hover {
-  background-color: #0a4e52;
-  color: white;
+.nav-signin:hover {
+  background: rgba(45, 212, 191, 0.18);
+  border-color: #2dd4bf;
 }
 
-/* ── User Sign In button ── */
-.signin-btn {
-  background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.9rem;
-  font-weight: 500;
-  padding: 5px 16px;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
+.nav-start {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #2dd4bf;
+  color: #07040f;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
+  animation: nav-glow 4s ease-in-out infinite;
 }
 
-.signin-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #ffffff;
+.nav-start:hover {
+  background: #5eead4;
 }
 
-/* ── Sign Up Modal Button ── */
-.signup-modal-btn {
-  background-color: #0f696e;
-  border: none;
-  border-radius: 999px;
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 400;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
+@keyframes nav-glow {
+  50% { box-shadow: 0 0 40px rgba(45, 212, 191, 0.35); }
 }
 
-.signup-modal-btn:hover {
-  background-color: #0a4e52;
-  color: #ffffff;
+@media (prefers-reduced-motion: reduce) {
+  .nav-start { animation: none; }
+}
+
+/* One line from the logo to Get Started. */
+@media (min-width: 1200px) {
+  .navbar-nav { gap: 16px; }
+  .navbar .navbar-nav .nav-link { font-size: 13.5px; }
+  .header-cta { gap: 14px !important; }
+  .header-cta :deep(summary),
+  .nav-signin,
+  .nav-start { padding-left: 15px; padding-right: 15px; font-size: 13.5px; }
+}
+
+@media (min-width: 1200px) and (max-width: 1389.98px) {
+  .nav-inner { gap: 10px; padding: 0 16px !important; }
+  .nav-brand img { width: 141px; height: 32px; }
+  .navbar-nav { gap: 12px; }
+  .navbar .navbar-nav .nav-link { font-size: 13px; }
+  .header-cta { gap: 10px !important; }
+  .header-cta :deep(summary),
+  .nav-signin,
+  .nav-start { padding-left: 12px; padding-right: 12px; font-size: 13px; }
+}
+
+@media (max-width: 1199.98px) {
+  .nav-inner { min-height: 72px; }
+
+  .navbar-collapse {
+    max-height: calc(100vh - 72px);
+    padding: 8px 0 20px;
+    overflow-y: auto;
+  }
+
+  .navbar-nav {
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  .navbar .navbar-nav .nav-link {
+    display: inline-block;
+    padding: 9px 0;
+  }
 }
 
 .header-cta .dropdown-box {
@@ -723,8 +751,59 @@ export default {
   color: #ffffff;
 }
 
-.nav-link-current {
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 #ccfbf1;
+.nav-theme {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.07);
+  color: #5eead4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+</style>
+
+<style>
+/* Light theme of the marketing pages (src/utils/vfTheme.js). Not scoped: Vue would
+   compile ":global(html.vf-light) .x" to just "html.vf-light" and style the whole page. */
+html.vf-light .navbar {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html.vf-light .navbar .navbar-nav .nav-link {
+  color: #475569;
+}
+
+html.vf-light .navbar .navbar-nav .nav-link:hover,
+html.vf-light .navbar .navbar-nav .nav-link:focus-visible,
+html.vf-light .navbar .navbar-nav .nav-link.show,
+html.vf-light .navbar .navbar-nav .nav-link-current {
+  color: #0f172a;
+}
+
+html.vf-light .navbar .navbar-nav .nav-link-current {
+  border-bottom-color: #0d9488;
+}
+
+html.vf-light .nav-signin {
+  color: #0f172a;
+}
+
+html.vf-light .nav-theme {
+  color: #0f766e;
+}
+
+html.vf-light .navbar-toggler {
+  filter: invert(1);
+}
+
+html.vf-light .navbar .navbar-nav .nav-live {
+  color: #dc2626;
 }
 </style>

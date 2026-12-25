@@ -7,7 +7,7 @@
           <!-- LOGO -->
           <div class="logo-wrapper">
             <router-link to="/home">
-              <img src="@/assets/images/vaptfix_white.png" height="38" style="cursor: pointer;">
+              <img src="@/assets/images/vaptfix-ai-logo.svg" height="28" style="cursor: pointer;">
             </router-link>
           </div>
 

@@ -1,0 +1,175 @@
+/*
+ * Dark version of the Sign In, Get Started, OTP and Reset Password dialogs.
+ * vf-dark is set on <html> only while a marketing page is shown in the dark theme
+ * (src/utils/vfTheme.js). The light marketing theme (vf-light) has its own rules at the end;
+ * on every other page the dialogs keep the styles from their own components.
+ */
+.auth-logo-dark.auth-logo-dark.auth-logo-dark { display: none; }
+html.vf-dark .auth-logo-dark.auth-logo-dark.auth-logo-dark { display: block; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .auth-logo-light { display: none; }
+
+html.vf-dark :is(.signup-overlay, .signin-overlay) {
+  background: rgba(3, 1, 8, .78);
+  backdrop-filter: blur(6px);
+  color-scheme: dark;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+/* Panel */
+html.vf-dark :is(.signup-overlay, .signin-overlay) :is(.modal-content, .forgot-modal) {
+  background: #110A26;
+  border: 1px solid rgba(45, 212, 191, .4);
+  border-radius: 22px;
+  box-shadow: 0 0 80px rgba(45, 212, 191, .2);
+  color: #E9E5F5;
+  font-family: Inter, system-ui, sans-serif;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .btn-close-x {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .08);
+  color: #FFFFFF;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .btn-close-x:hover { background: rgba(255, 255, 255, .16); color: #FFFFFF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .modal-close { color: #B9B3D1; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .modal-close:hover { color: #FFFFFF; }
+
+/* Headings */
+html.vf-dark :is(.signup-overlay, .signin-overlay) :is(.form-title, .modal-title, .forgot-modal-header h4) {
+  color: #FFFFFF;
+  font-family: 'Space Grotesk', sans-serif;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .signup-header .form-title { font-size: 24px; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) :is(.form-subtitle, .modal-subtitle, .footer-text, .auth-suggestion, .platform-hint, .option-desc) { color: #B9B3D1; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .text-muted { color: #B9B3D1 !important; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .form-subtitle strong { color: #FFFFFF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .form-divider {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #2DD4BF, transparent);
+}
+html.vf-dark .signup-overlay .form-divider { margin: 12px 0; }
+
+/* Sign-in type cards */
+html.vf-dark .signin-overlay .signup-option-card { background: #0E0920; border: 1px solid rgba(45, 212, 191, .25); }
+html.vf-dark .signin-overlay .signup-option-card:hover { background: rgba(45, 212, 191, .08); border-color: #2DD4BF; box-shadow: 0 0 24px rgba(45, 212, 191, .2); }
+html.vf-dark .signin-overlay .option-title { color: #FFFFFF; }
+html.vf-dark .signin-overlay .option-arrow { color: #2DD4BF; }
+html.vf-dark .signin-overlay .user-icon { background: rgba(45, 212, 191, .14); color: #2DD4BF; }
+html.vf-dark .signin-overlay .admin-icon { background: rgba(123, 131, 235, .16); color: #A5ABF5; }
+
+/* Back button and tabs */
+html.vf-dark .signin-overlay .back-btn { border-color: rgba(255, 255, 255, .2); color: #E9E5F5; }
+html.vf-dark .signin-overlay .back-btn:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .35); color: #FFFFFF; }
+html.vf-dark .signin-overlay .user-tabs { border-bottom-color: rgba(255, 255, 255, .12); }
+html.vf-dark .signin-overlay .user-tab { color: #B9B3D1; }
+html.vf-dark .signin-overlay .user-tab:hover { color: #FFFFFF; }
+html.vf-dark .signin-overlay .user-tab.active { color: #2DD4BF; border-bottom-color: #2DD4BF; }
+
+/* Fields */
+html.vf-dark :is(.signup-overlay, .signin-overlay) :is(.field-label, .form-label) {
+  color: #B9B3D1;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .field-icon { color: #2DD4BF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .password-toggle { color: #B9B3D1; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .password-toggle:hover { color: #FFFFFF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .field-input {
+  background: #0A0618;
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #FFFFFF;
+  caret-color: #FFFFFF;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .field-input:focus { border-color: #2DD4BF; box-shadow: 0 0 0 3px rgba(45, 212, 191, .18); }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .field-input::placeholder { color: #8E88A8; }
+/* Browser autofill paints its own light background; cover it. */
+html.vf-dark :is(.signup-overlay, .signin-overlay) .field-input:-webkit-autofill {
+  -webkit-text-fill-color: #FFFFFF;
+  box-shadow: inset 0 0 0 1000px #0A0618;
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .pwd-rule-fail { color: #FCA5A5; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .pwd-rule-pass { color: #86EFAC; }
+
+/* Buttons and links */
+html.vf-dark :is(.signup-overlay, .signin-overlay) .submit-btn {
+  background: #2DD4BF;
+  color: #07040F;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 0 30px rgba(45, 212, 191, .35);
+}
+html.vf-dark :is(.signup-overlay, .signin-overlay) .submit-btn:hover:not(:disabled) { background: #5EEAD4; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) :is(.footer-link, .forgot-link, .platform-hint--ok) { color: #5EEAD4; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-divider-line { background: rgba(255, 255, 255, .12); }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-divider-text { color: #8E88A8; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-btn { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .2); color: #FFFFFF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-btn:hover:not(:disabled) { background: rgba(45, 212, 191, .08); border-color: #2DD4BF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .slack-logo-frame { border-radius: 5px; background: #FFFFFF; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-connected-btn { background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .5); color: #86EFAC; }
+html.vf-dark :is(.signup-overlay, .signin-overlay) .social-connected-btn:hover:not(:disabled) { background: rgba(34, 197, 94, .2); border-color: #22C55E; }
+
+/* Messages */
+html.vf-dark .signin-overlay .error-alert { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .4); color: #FCA5A5; }
+html.vf-dark .signin-overlay :is(.error-alert .bi-exclamation-circle-fill, .alert-close-btn) { color: #FCA5A5; }
+html.vf-dark .signup-overlay .invite-banner-pending { background: rgba(123, 131, 235, .14); border-color: rgba(123, 131, 235, .45); color: #C7CAFB; }
+html.vf-dark .signup-overlay .invite-banner-ok { background: rgba(34, 197, 94, .12); border-color: rgba(34, 197, 94, .4); color: #86EFAC; }
+html.vf-dark .signup-overlay :is(.invite-banner-expired, .otp-note) { background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .4); color: #FDE68A; }
+
+/* OTP */
+html.vf-dark .signup-overlay .otp-box { background: #0A0618; border-color: rgba(255, 255, 255, .16); color: #FFFFFF; }
+html.vf-dark .signup-overlay .otp-box:focus { outline: none; border-color: #2DD4BF; box-shadow: 0 0 0 3px rgba(45, 212, 191, .18); }
+html.vf-dark .signup-overlay .otp-timer-text { color: #5EEAD4; }
+html.vf-dark .signup-overlay .otp-note-text { color: #FDE68A; }
+
+/* reCAPTCHA's frame is only see-through under a light colour scheme; otherwise it gets a white edge. */
+html.vf-dark :is(.signup-overlay, .signin-overlay) .recaptcha-wrap { color-scheme: light; }
+html.vf-dark .signin-overlay .form-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---- Shared by the dark and light marketing themes: sizes and shapes of the design. ---- */
+html:is(.vf-dark, .vf-light) .signup-overlay .signup-panel { max-width: 560px; }
+html:is(.vf-dark, .vf-light) .signup-overlay .signup-header .form-title,
+html:is(.vf-dark, .vf-light) .signin-overlay .modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+html:is(.vf-dark, .vf-light) .signup-overlay .form-subtitle,
+html:is(.vf-dark, .vf-light) .signin-overlay .modal-subtitle { font-size: 15px; line-height: 1.5; }
+html:is(.vf-dark, .vf-light) :is(.signup-overlay, .signin-overlay) .form-divider { height: 2px; margin: 18px 0; border: 0; background: linear-gradient(90deg, rgba(45, 212, 191, 0), #2DD4BF, rgba(45, 212, 191, 0)); }
+html:is(.vf-dark, .vf-light) :is(.signup-overlay, .signin-overlay) .btn-close-x { width: 44px; height: 44px; border-radius: 10px; }
+html:is(.vf-dark, .vf-light) :is(.signup-overlay, .signin-overlay) .field-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; }
+html:is(.vf-dark, .vf-light) :is(.signup-overlay, .signin-overlay) .field-input { height: 50px; font-size: 16px; }
+html:is(.vf-dark, .vf-light) .signup-overlay .field-group { margin-bottom: 14px; }
+html:is(.vf-dark, .vf-light) :is(.signup-overlay, .signin-overlay) .submit-btn { height: 52px; border-radius: 12px; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html:is(.vf-dark, .vf-light) .signup-overlay .social-btn { height: 52px; border-color: rgba(45, 212, 191, .4); background: rgba(45, 212, 191, .07); font-size: 15px; }
+html:is(.vf-dark, .vf-light) .signup-overlay .social-btn:hover:not(:disabled) { border-color: #2DD4BF; background: rgba(45, 212, 191, .16); }
+html:is(.vf-dark, .vf-light) .signup-overlay .social-divider { gap: 14px; margin: 18px 0; }
+html:is(.vf-dark, .vf-light) .signup-overlay .social-divider-line { background: rgba(139, 148, 170, .35); }
+html:is(.vf-dark, .vf-light) .signup-overlay .social-divider-text { font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+html:is(.vf-dark, .vf-light) .signin-overlay .signup-option-card { gap: 18px; padding: 22px 20px; border-width: 1px; border-radius: 16px; }
+html:is(.vf-dark, .vf-light) .signin-overlay .signup-option-card:hover { transform: translateY(-2px); }
+html:is(.vf-dark, .vf-light) .signin-overlay .option-icon { width: 56px; height: 56px; border-radius: 14px; }
+html:is(.vf-dark, .vf-light) .signin-overlay .option-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; }
+html:is(.vf-dark, .vf-light) .signin-overlay .option-desc { font-size: 14px; line-height: 1.55; }
+html:is(.vf-dark, .vf-light) .signin-overlay .option-arrow { color: #2DD4BF; font-size: 32px; }
+
+html.vf-dark .signup-overlay .social-title { color: #FFFFFF; }
+html.vf-dark .signup-overlay .social-divider-text { color: #B9B3D1; }
+
+/* ---- Light marketing theme ---- */
+html.vf-light :is(.signup-overlay, .signin-overlay) .modal-content { border: 1px solid rgba(13, 148, 136, .3); border-radius: 22px; color: #1E293B; font-family: Inter, system-ui, sans-serif; }
+html.vf-light :is(.signup-overlay, .signin-overlay) .btn-close-x { background: #F1F5F9; color: #0F172A; }
+html.vf-light :is(.signup-overlay, .signin-overlay) .btn-close-x:hover { background: rgba(45, 212, 191, .16); }
+html.vf-light :is(.signup-overlay, .signin-overlay) :is(.form-subtitle, .modal-subtitle, .option-desc, .footer-text, .field-label, .social-divider-text) { color: #475569; }
+html.vf-light :is(.signup-overlay, .signin-overlay) .field-icon { color: #0D9488; }
+html.vf-light :is(.signup-overlay, .signin-overlay) .field-input { border: 1px solid rgba(15, 23, 42, .16); background: #F1F5F9; color: #0F172A; }
+html.vf-light :is(.signup-overlay, .signin-overlay) .field-input:focus { border-color: #2DD4BF; background: #F1F5F9; box-shadow: 0 0 0 3px rgba(45, 212, 191, .18); }
+html.vf-light :is(.signup-overlay, .signin-overlay) .submit-btn { background: #2DD4BF; color: #07040F; box-shadow: 0 8px 24px rgba(13, 148, 136, .2); }
+html.vf-light :is(.signup-overlay, .signin-overlay) .submit-btn:hover:not(:disabled) { background: #5EEAD4; }
+html.vf-light :is(.signup-overlay, .signin-overlay) :is(.footer-link, .forgot-link) { color: #0F766E; }
+html.vf-light .signin-overlay .signup-option-card { border-color: rgba(15, 23, 42, .14); background: #FFFFFF; }
+html.vf-light .signin-overlay .signup-option-card:hover { border-color: rgba(13, 148, 136, .6); background: rgba(45, 212, 191, .07); }
+html.vf-light .signin-overlay .user-icon { background: rgba(45, 212, 191, .14); color: #0D9488; }
+html.vf-light .signin-overlay .admin-icon { background: rgba(79, 70, 229, .1); color: #4F46E5; }

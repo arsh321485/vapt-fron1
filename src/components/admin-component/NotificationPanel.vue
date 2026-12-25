@@ -9,6 +9,9 @@
     </button>
   </div>
 
+  <!-- In <body>: the website navbar's backdrop-filter would otherwise trap this
+       fixed panel inside the navbar. -->
+  <Teleport to="body">
   <div class="notification-panel" :class="{ open: showNotifications, fullscreen: isFullscreen }">
     <div class="notif-drawer card border-0 rounded-0 h-100 d-flex flex-column overflow-hidden">
       <!-- Header — dashboard purple -->
@@ -85,6 +88,7 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script>
@@ -321,6 +325,9 @@ export default {
       if (this.showNotifications) {
         this.syncUnreadCount();
         this.fetchNotifications({ includeRead: true });
+      } else {
+        // The fullscreen class alone keeps the panel on screen.
+        this.isFullscreen = false;
       }
     },
     toggleFullscreen() {
@@ -373,6 +380,11 @@ export default {
     );
     window.addEventListener("focus", this.handleWindowFocus);
     document.addEventListener("visibilitychange", this.handleVisibilityChange);
+  },
+  deactivated() {
+    // Kept-alive dashboard pages leave the teleported panel in <body>.
+    this.showNotifications = false;
+    this.isFullscreen = false;
   },
   beforeUnmount() {
     if (this.unsubscribePoll) this.unsubscribePoll();

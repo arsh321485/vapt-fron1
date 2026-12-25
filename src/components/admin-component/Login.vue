@@ -2,7 +2,7 @@
     <main>
         <div class="container mt-5">
     <div class="text-center">
-      <img src="@/assets/images/smaller-logo.png" alt="Logo" class="mb-3 login-brand-logo" />
+      <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="Logo" class="mb-3 login-brand-logo" />
 
       <div
         class="card shadow p-4"

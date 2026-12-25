@@ -4,7 +4,7 @@
       <!-- Sidebar — product nav: Home … Support Requests + VAPTFIX logo mark -->
       <aside class="dashboard-sidebar" aria-label="Demo navigation">
         <div class="sidebar-logo" aria-label="VAPTFIX">
-          <img src="@/assets/images/vaptfix_white.png" alt="VAPTFIX" class="sidebar-logo-img" width="90" height="30" />
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="sidebar-logo-img" width="79" height="18" />
         </div>
         <button
           type="button"

@@ -11,7 +11,8 @@
         <!-- Sign Up Form -->
         <div v-if="!otpSent" class="form-container">
           <div class="signup-header">
-            <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signup-logo" width="124" height="40">
+            <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signup-logo auth-logo-light" width="150" height="34">
+            <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signup-logo auth-logo-dark" width="150" height="34">
             <h3 class="form-title">Get Started</h3>
             <p class="form-subtitle">Create your VAPTFIX account to begin your security engagement</p>
           </div>
@@ -22,6 +23,59 @@
           <hr class="form-divider" />
 
           <form @submit.prevent="handleSignup">
+
+            <div class="social-title">Sign up with</div>
+            <div class="social-signup-btns">
+              <button
+                v-if="!teamsConnected"
+                type="button"
+                aria-label="Sign up with Microsoft Teams"
+                class="social-btn social-btn-teams"
+                :disabled="isTeamsDisabled || invitePending"
+                @click.prevent="startMicrosoftLogin"
+              >
+                <img :src="teamsIcon" alt="" class="social-btn-icon" />
+                Microsoft Teams
+              </button>
+              <button
+                v-else
+                type="button"
+                class="social-connected-btn social-connected-teams"
+                @click.prevent="startMicrosoftLogin"
+              >
+                <img :src="teamsIcon" alt="" class="social-btn-icon" />
+                <i class="bi bi-check-circle-fill"></i>
+                Microsoft Teams connected
+              </button>
+
+              <button
+                v-if="!slackConnected"
+                type="button"
+                aria-label="Sign up with Slack"
+                class="social-btn social-btn-slack"
+                :disabled="isSlackDisabled || invitePending"
+                @click.prevent="startSlackLogin"
+              >
+                <span class="slack-logo-frame"><img :src="slackIcon" alt="" /></span>
+                Slack
+              </button>
+              <button
+                v-else
+                type="button"
+                class="social-connected-btn social-connected-slack"
+                @click.prevent="startSlackLogin"
+              >
+                <span class="slack-logo-frame"><img :src="slackIcon" alt="" /></span>
+                <i class="bi bi-check-circle-fill"></i>
+                Slack connected
+              </button>
+            </div>
+
+            <div class="social-divider">
+              <span class="social-divider-line"></span>
+              <span class="social-divider-text">or use your email</span>
+              <span class="social-divider-line"></span>
+            </div>
 
             <!-- Email -->
             <div class="field-group">
@@ -109,56 +163,6 @@
               Send OTP
             </button>
 
-            <div class="social-divider">
-              <span class="social-divider-line"></span>
-              <span class="social-divider-text">or</span>
-              <span class="social-divider-line"></span>
-            </div>
-
-            <div class="social-signup-btns">
-              <button
-                v-if="!slackConnected"
-                type="button"
-                class="social-btn social-btn-slack"
-                :disabled="isSlackDisabled || invitePending"
-                @click.prevent="startSlackLogin"
-              >
-                <span class="slack-logo-frame"><img :src="slackIcon" alt="" /></span>
-                Sign up with Slack
-              </button>
-              <button
-                v-else
-                type="button"
-                class="social-connected-btn social-connected-slack"
-                @click.prevent="startSlackLogin"
-              >
-                <span class="slack-logo-frame"><img :src="slackIcon" alt="" /></span>
-                <i class="bi bi-check-circle-fill"></i>
-                Slack connected
-              </button>
-
-              <button
-                v-if="!teamsConnected"
-                type="button"
-                class="social-btn social-btn-teams"
-                :disabled="isTeamsDisabled || invitePending"
-                @click.prevent="startMicrosoftLogin"
-              >
-                <img :src="teamsIcon" alt="" class="social-btn-icon" />
-                Sign up with Microsoft Teams
-              </button>
-              <button
-                v-else
-                type="button"
-                class="social-connected-btn social-connected-teams"
-                @click.prevent="startMicrosoftLogin"
-              >
-                <img :src="teamsIcon" alt="" class="social-btn-icon" />
-                <i class="bi bi-check-circle-fill"></i>
-                Microsoft Teams connected
-              </button>
-            </div>
-
             <!-- Already have account -->
             <p class="footer-text">
               Already have an account?
@@ -244,6 +248,7 @@
 
 <script>
 import { useAuthStore } from '@/stores/authStore';
+import { isDark } from '@/utils/vfTheme';
 import { markAdminSetPasswordEmailIfNew } from '@/utils/postLoginSuccess';
 import Swal from 'sweetalert2';
 import teamsIcon from '@/assets/images/teams.png';
@@ -536,6 +541,7 @@ export default {
       try {
         this.recaptchaWidgetId = window.grecaptcha.render(container, {
           sitekey: this.recaptchaSiteKey,
+          theme: isDark() ? 'dark' : 'light',
           callback: (token) => { this.recaptchaToken = token; },
           'expired-callback': () => { this.recaptchaToken = ''; }
         });
@@ -1127,6 +1133,10 @@ export default {
   justify-content: flex-end;
   padding-top: 68px;
   padding-right: 24px;
+  padding-bottom: 24px;
+  /* The form is taller than a laptop screen: scroll the overlay to reach Send OTP. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 9999;
   animation: fadeIn 0.15s ease;
 }
@@ -1187,7 +1197,7 @@ export default {
 }
 .signup-logo {
   display: block;
-  width: 124px;
+  width: 150px;
   height: auto;
   margin: 0 auto 12px;
   background: transparent;
@@ -1351,6 +1361,13 @@ export default {
 .submit-btn:disabled { background: #241447; opacity: 1; cursor: not-allowed; }
 
 /* Social signup */
+.social-title {
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
 .social-divider {
   display: flex;
   align-items: center;
@@ -1507,6 +1524,9 @@ export default {
 .otp-note-text { font-size: 12px; color: #92400e; margin: 0; line-height: 1.5; }
 .otp-note-text strong { font-weight: 700; }
 
+@media (max-height: 880px) {
+  .signup-overlay { padding-top: 16px; }
+}
 @media (max-width: 640px) {
   .signup-overlay { padding-right: 12px; padding-left: 12px; justify-content: center; }
   .signup-panel { max-width: 100%; }

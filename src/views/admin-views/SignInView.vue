@@ -4,7 +4,7 @@
 
       <!-- Logo Header -->
       <div class="text-center mb-4 signin-top-header">
-        <img src="@/assets/images/vaptfix_white.png" alt="VAPTFIX" class="signin-logo" />
+        <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signin-logo" />
       </div>
 
       <h2 class="signin-title">Welcome back</h2>

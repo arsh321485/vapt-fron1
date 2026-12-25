@@ -3,7 +3,7 @@
     <!-- Top bar -->
     <div class="aur-topbar">
       <router-link to="/home">
-        <img src="@/assets/images/vaptfix_white.png" alt="VAPTFIX" class="aur-logo" />
+        <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="aur-logo" />
       </router-link>
     </div>
 

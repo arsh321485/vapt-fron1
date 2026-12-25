@@ -2,30 +2,30 @@
   <main class="pricing-page">
     <Header ref="pageHeader" />
 
-    <section class="vulnerability-explorer" :class="{ 'pricing-bg-bleed': step === 'plans' }">
+    <PricingShowcase
+      v-if="step === 'plans'"
+      :freemium-locked="fromScopeFile && !fromScanReport"
+      :management-locked="managementModeLocked"
+      :testing-locked="testingModeLocked"
+      :asset-count="detectedAssetCount"
+      :vulnerability-count="detectedVulnerabilityCount"
+      :vulnerability-cap="detectedVulnerabilityCap"
+      :checkout-loading="checkoutLoading"
+      :notice="showcaseNotice"
+      :error="checkoutError"
+      :over-ceiling="detectedAssetCount > 250"
+      :initial-mode="premiumMode === 'testing' ? 'test' : 'mgmt'"
+      @freemium="selectPlan('freemium')"
+      @custom="selectPlan('custom')"
+      @pay="checkoutFromQuote"
+    />
+
+    <section v-else class="vulnerability-explorer">
       <div class="container-fluid py-4 py-md-5">
         <div class="container mt-2 mt-md-3 pt-1">
 
-          <PricingShowcase
-            v-if="step === 'plans'"
-            :freemium-locked="fromScopeFile && !fromScanReport"
-            :management-locked="managementModeLocked"
-            :testing-locked="testingModeLocked"
-            :asset-count="detectedAssetCount"
-            :vulnerability-count="detectedVulnerabilityCount"
-            :vulnerability-cap="detectedVulnerabilityCap"
-            :checkout-loading="checkoutLoading"
-            :notice="showcaseNotice"
-            :error="checkoutError"
-            :over-ceiling="detectedAssetCount > 250"
-            :initial-mode="premiumMode === 'testing' ? 'test' : 'mgmt'"
-            @freemium="selectPlan('freemium')"
-            @custom="selectPlan('custom')"
-            @pay="checkoutFromQuote"
-          />
-
           <!-- STEP 2: Plan details -->
-          <template v-else-if="step === 'details' && activePlan">
+          <template v-if="step === 'details' && activePlan">
             <div class="pricing-flow mt-4 mt-md-5">
               <button type="button" class="pricing-back" @click="goBack">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to plans
@@ -394,42 +394,8 @@
       </div>
     </section>
 
-    <section v-if="step === 'plans'">
-      <div class="container-fluid mb-4 mb-md-5 py-4 py-md-5">
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-10 fix-card py-lg-5 px-lg-5 py-md-4 px-md-4 py-3 px-3 position-relative">
-            <div class="start-fixing-glow"></div>
-            <div class="row position-relative align-items-center" style="z-index: 1">
-              <div class="col-12 col-md-6 mb-3 mb-md-0">
-                <h1 class="mb-3 start-fixing-title">Start Fixing Critical Bugs Instantly.</h1>
-                <p class="my-3 my-md-4 start-fixing-desc">
-                  Identify, prioritize, and fix security flaws fast. Reduce risk with zero-friction setup and smart automation.
-                </p>
-                <button
-                  type="button"
-                  class="btn rounded-pill mt-2 mt-md-4 start-fixing-btn"
-                  @click="openAdminSignUpModal"
-                >
-                  Get Started
-                  <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i>
-                </button>
-              </div>
-              <div class="col-12 col-md-6 text-center">
-                <img
-                  src="@/assets/images/start-fixing-img.png"
-                  alt=""
-                  class="img-fluid start-fixing-img"
-                  width="320"
-                  height="280"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
 
     <AdminSignUpModal v-if="showAdminSignUpModal" :show="showAdminSignUpModal" @close="closeAdminSignUpModal" />
   </main>
@@ -438,6 +404,7 @@
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
 import PricingShowcase from '@/views/admin-views/PricingShowcase.vue';
 import Swal from 'sweetalert2';
@@ -548,7 +515,7 @@ const PLAN_CONFIG = {
 
 export default {
   name: 'PricingplansView',
-  components: {
+  components: { ThreatRadar,
     Header,
     Footer,
     AdminSignUpModal,
@@ -1965,11 +1932,6 @@ export default {
 </script>
 
 <style scoped>
-.pricing-bg-bleed {
-  overflow-x: hidden;
-}
-
-
 .pricing-page {
   overflow-x: hidden;
 }
@@ -2894,35 +2856,6 @@ export default {
   .pricing-pay-tab span {
     font-size: 0.72rem;
   }
-}
-
-.start-fixing-title {
-  color: #ffffff;
-  font-weight: 800;
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  line-height: 1.2;
-}
-
-.start-fixing-desc {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 15px;
-  line-height: 1.65;
-  font-weight: 400;
-}
-
-.start-fixing-btn {
-  background-color: #0f696e;
-  color: #fff;
-  font-weight: 400;
-  font-size: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.start-fixing-img {
-  max-width: min(100%, 320px);
-  height: auto;
 }
 
 .pricing-return-banner {

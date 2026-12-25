@@ -1,325 +1,664 @@
 <template>
-  <div class="fp-root">
-    <Header />
+  <div>
+    <Header ref="pageHeader" />
 
-    <header class="fp-hero">
-      <section class="fp-wrap fp-hero-grid">
-        <div class="fp-hero-copy">
-          <div class="fp-eyebrow">Platform capabilities</div>
-          <h1>From vulnerability discovery <span class="fp-hl">to verified remediation.</span></h1>
-          <p>VAPTFIX is a Vulnerability Management Program as a service. Import your existing vulnerability assessment reports or engage our team to conduct the testing. Each finding is mapped to its asset, routed to the appropriate specialist team, remediated, and independently verified within your defined service levels.</p>
-          <div class="fp-actions">
-            <a class="fp-btn fp-btn-primary" :href="demoUrl" target="_blank" rel="noopener">
-              Book a Demo
-              <svg aria-hidden="true"><use href="#fp-i-arrow" /></svg>
-            </a>
-            <a class="fp-btn fp-btn-outline" href="#lifecycle">Explore the Workflow</a>
-          </div>
-        </div>
-        <aside class="fp-access-card">
-          <div class="fp-access-head">
-            <span class="fp-access-label">Available on</span>
-          </div>
-          <div class="fp-access-list">
-            <div class="fp-access-item">
-              <span class="fp-access-icon" aria-hidden="true"><svg><use href="#fp-i-web" /></svg></span>
-              <span class="fp-access-copy"><strong>Web Platform</strong></span>
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
+      <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
+        <div class="scan"></div>
+        <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+          <div class="up" style="flex: 1 1 520px; min-width: 0">
+            <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>PLATFORM CAPABILITIES</div>
+            <h1 style="margin: 26px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(42px, 5.4vw, 70px); line-height: 1.04; letter-spacing: -.03em; color: #FFFFFF">From <span class="gl" data-t="vulnerability discovery">vulnerability discovery</span> to <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">verified remediation.</span></h1>
+            <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 600px">VAPTFIX is a Vulnerability Management Program as a service. Import your existing vulnerability assessment reports or engage our team to conduct the testing. Each finding is mapped to its asset, routed to the appropriate specialist team, remediated, and independently verified within your defined service levels.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
+              <router-link to="/experience#admin" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Experience VAPTFIX →</router-link>
+              <a href="#lifecycle" style="border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">Explore the Workflow</a>
             </div>
-            <button type="button" class="fp-access-item" @click="startSlackSignup">
-              <span class="fp-access-icon"><span class="slack-logo-frame is-28"><img :src="slackIcon" alt="" /></span></span>
-              <span class="fp-access-copy"><strong>Slack</strong><span>Sign up with Slack</span></span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="fp-access-item" @click="startTeamsSignup">
-              <span class="fp-access-icon"><img :src="teamsIcon" alt="" width="28" height="28" /></span>
-              <span class="fp-access-copy"><strong>Microsoft Teams</strong><span>Sign Up with Ms teams</span></span>
-              <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-          <p class="fp-access-desc">Assign vulnerabilities and track remediation without leaving your collaboration platform.</p>
-        </aside>
-      </section>
-    </header>
-
-    <main>
-      <section id="lifecycle" class="fp-wrap fp-lifecycle">
-        <div class="fp-section-head">
-          <div class="fp-eyebrow">End-to-end lifecycle</div>
-          <h2>Ownership, a deadline, a fix and a paper trail for every vulnerability.</h2>
-        </div>
-        <ol class="fp-journey">
-          <li v-for="(step, index) in lifecycleSteps" :key="step.num" :class="{ 'is-active': activeJourney === index }">
-            <button type="button" class="fp-journey-btn" @click="activeJourney = index">
-              <span class="fp-journey-num">{{ step.num }}</span>
-              <span class="fp-journey-copy">
-                <strong>{{ step.title }}</strong>
-                <span class="fp-desc">{{ step.desc }}</span>
-              </span>
-            </button>
-          </li>
-        </ol>
-      </section>
-
-      <section id="capabilities" class="fp-wrap fp-features">
-        <div class="fp-section-head">
-          <div class="fp-eyebrow">Core capabilities</div>
-          <h2>Capabilities that drive every finding to closure</h2>
-        </div>
-        <div class="fp-grid">
-          <article class="fp-card">
-            <div class="fp-tag">01 · Track</div>
-            <h3>Vulnerability Management</h3>
-            <p>A single, authoritative register of every open risk, with clear prioritization and defined ownership.</p>
-            <div class="fp-sev" aria-label="Severity levels">
-              <span class="fp-sev-c">Critical</span>
-              <span class="fp-sev-h">High</span>
-              <span class="fp-sev-m">Medium</span>
-              <span class="fp-sev-l">Low</span>
+            <div style="margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #5EEAD4">AVAILABLE ON</div>
+            <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px">
+              <span class="lc avail"><img :src="markIcon" alt="" style="width: 22px; height: 22px" />Web Platform</span>
+              <button type="button" @click="startSlackSignup" class="lc vf-btn avail"><img :src="slackIcon" alt="" style="width: 22px; height: 22px; border-radius: 4px" />Sign up with Slack</button>
+              <button type="button" @click="startTeamsSignup" class="lc vf-btn avail"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span class="lc avail"><img :src="googleWorkspaceIcon" alt="" style="width: 22px; height: 22px; object-fit: contain; flex: none" />Google Workspace · Coming soon</span>
             </div>
-            <ul class="fp-ticks">
-              <li>Centralized vulnerability register</li>
-              <li>Severity-based prioritization</li>
-              <li>Consolidated view of open and closed findings</li>
-              <li>Asset-level mapping by exposure: External, Internal and DMZ</li>
-              <li>Real-time dashboards and MTTR reporting</li>
-            </ul>
-          </article>
-
-          <article class="fp-card">
-            <div class="fp-tag">02 · Remediate</div>
-            <h3>Remediation Management</h3>
-            <p>Manage every finding from identification through verified resolution, without reliance on spreadsheets or email.</p>
-            <ul class="fp-ticks">
-              <li>Structured, step-by-step remediation workflows</li>
-              <li>Downloadable Python scripts for automated remediation</li>
-              <li>Manual remediation guidance where automation is not appropriate</li>
-              <li>Validation of resolution prior to closure</li>
-              <li>Progress tracking by vulnerability and asset</li>
-            </ul>
-          </article>
-
-          <article class="fp-card">
-            <div class="fp-tag">03 · Govern</div>
-            <h3>Governance &amp; SLA Oversight</h3>
-            <p>Maintain control over deadlines, exceptions and accountability, with audit-ready evidence at every stage.</p>
-            <ul class="fp-ticks">
-              <li>SLA compliance monitoring with breach notifications</li>
-              <li>Approval workflows for Mitigation Timeline Extensions</li>
-              <li>Immutable, append-only audit trail</li>
-              <li>Support Request management</li>
-              <li><strong>Operational Reality Mapping</strong> — compare actual exposure windows against committed SLA timelines</li>
-            </ul>
-          </article>
-
-          <article class="fp-card">
-            <div class="fp-tag">04 · Assess</div>
-            <h3>Continuous Vulnerability Assessment</h3>
-            <p>Ongoing assessment that identifies new exposures as they emerge, rather than relying on periodic point-in-time testing.</p>
-            <ul class="fp-ticks">
-              <li>Continuous assessment cycles</li>
-              <li>Hybrid cloud environments</li>
-              <li>On-premises infrastructure</li>
-              <li>Endpoint coverage</li>
-            </ul>
-          </article>
-
-          <article class="fp-card">
-            <div class="fp-tag">05 · Validate</div>
-            <h3>Expert-Validated Mitigation</h3>
-            <p>Automation delivers speed; security specialists ensure accuracy. Every AI-generated recommendation undergoes expert review.</p>
-            <ul class="fp-ticks">
-              <li>Expert validation of AI-generated recommendations</li>
-              <li>Reduced false positives reaching operational teams</li>
-              <li>Compensating controls where vendor patches are not yet available</li>
-            </ul>
-          </article>
-
-          <article class="fp-card">
-            <div class="fp-tag">06 · Connect</div>
-            <h3>Integrations &amp; Alerts</h3>
-            <p>Operate within the VAPTFIX web platform or within the tools your teams already rely on.</p>
-            <ul class="fp-ticks">
-              <li>Vulnerability workflows in Slack and Microsoft Teams</li>
-              <li>Web platform with real-time dashboards</li>
-              <li>Automated escalation alerts</li>
-              <li>Import of VA/VAPT reports, or testing conducted by our team</li>
-              <li>Asset Register synchronization</li>
-            </ul>
-          </article>
+            <p style="margin: 12px 0 0; font-size: 14px; color: #8E88A8">Assign vulnerabilities and track remediation without leaving Slack or Microsoft Teams. Google Workspace is coming soon.</p>
+          </div>
+          <div class="up" style="flex: 1 1 460px; min-width: 0; display: flex; justify-content: center">
+            <div class="vf-art" style="position: relative; width: 460px; height: 460px; --vf-art-zoom: 0.67">
+              <svg class="si" width="460" height="460" viewBox="0 0 460 460" style="position: absolute; inset: 0" aria-hidden="true">
+                <circle cx="230" cy="230" r="178" fill="none" stroke="rgba(45,212,191,.25)" stroke-width="1.5" />
+                <g class="spin">
+                  <circle cx="230" cy="230" r="212" fill="none" stroke="rgba(45,212,191,.18)" stroke-dasharray="2 9" />
+                </g>
+                <g class="spinr">
+                  <circle cx="230" cy="230" r="128" fill="none" stroke="rgba(123,131,235,.3)" stroke-dasharray="30 12 4 12" />
+                </g>
+                <circle cx="230" cy="230" r="90" fill="rgba(36,20,71,.6)" stroke="rgba(45,212,191,.4)" />
+              </svg>
+              <div class="orbit" style="position: absolute; inset: 0">
+                <span style="position: absolute; left: 225px; top: 47px; width: 10px; height: 10px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 18px #2DD4BF"></span>
+              </div>
+              <!-- vf-dark-surface: the text sits on the dark disc, so it keeps its light colours in the light theme. -->
+              <div class="vf-dark-surface" style="position: absolute; left: 160px; top: 160px; width: 140px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+                <span class="ring" style="position: absolute; inset: 20px; border-radius: 50%; border: 2px solid #2DD4BF"></span>
+                <img :src="markIcon" alt="" style="width: 54px; height: 54px; position: relative" />
+                <span style="position: relative; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #FFFFFF; letter-spacing: .05em">VAPTFIX</span>
+                <span style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4">VMP AS A SERVICE</span>
+              </div>
+              <div class="lc lit" style="position: absolute; left: 178px; top: 35px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.0s"><span style="color: #2DD4BF">01</span>INGEST</div>
+              <div class="lc lit" style="position: absolute; left: 317px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.5s"><span style="color: #2DD4BF">02</span>TRACK</div>
+              <div class="lc lit" style="position: absolute; left: 352px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.0s"><span style="color: #2DD4BF">03</span>PRIORITIZE</div>
+              <div class="lc lit" style="position: absolute; left: 255px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.5s"><span style="color: #2DD4BF">04</span>ASSIGN</div>
+              <div class="lc lit" style="position: absolute; left: 101px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.0s"><span style="color: #2DD4BF">05</span>REMEDIATE</div>
+              <div class="lc lit" style="position: absolute; left: 4px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.5s"><span style="color: #2DD4BF">06</span>VALIDATE</div>
+              <div class="lc lit" style="position: absolute; left: 39px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 3.0s"><span style="color: #2DD4BF">07</span>GOVERN</div>
+            </div>
+          </div>
         </div>
       </section>
-
-      <section id="collaboration" class="fp-wrap fp-collab">
-        <div class="fp-collab-box">
-          <div class="fp-collab-top">
-            <div class="fp-collab-intro">
-              <div class="fp-eyebrow">Product access</div>
-              <h2>Works inside Slack and Microsoft Teams</h2>
-              <p class="fp-lead">The web platform is the home of your Vulnerability Management Program. Slack and Microsoft Teams carry its workflows into the conversations where your engineers and third-party vendors already work, so every assignment reaches its owner without delay.</p>
-              <p class="fp-collab-quote">Assign it in Slack or Teams. Track it to done.</p>
-              <div class="fp-platforms">
-                <button type="button" class="fp-platform" @click="startSlackSignup">
-                  <span class="fp-platform-logo">
-                    <span class="slack-logo-frame is-32"><img :src="slackIcon" alt="" /></span>
-                  </span>
-                  <span><strong>Slack</strong><em>Sign up with Slack</em></span>
-                </button>
-                <button type="button" class="fp-platform" @click="startTeamsSignup">
-                  <span class="fp-platform-logo">
-                    <img :src="teamsIcon" alt="" width="32" height="32" />
-                  </span>
-                  <span><strong>Microsoft Teams</strong><em>Sign Up with Ms teams</em></span>
-                </button>
+      <section id="lifecycle" style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// END-TO-END LIFECYCLE</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Ownership, a deadline, a fix and a paper trail for every vulnerability.</h2>
+        </div>
+        <div style="position: relative; margin-top: 56px">
+          <div style="position: absolute; left: 7%; right: 7%; top: 31px; height: 2px; background: rgba(45,212,191,.2)">
+            <span class="trav" style="position: absolute; top: -5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 18px #2DD4BF"></span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 20px; position: relative">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.0s; position: relative; z-index: 1">01</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Ingest</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Import VA/VAPT reports or commission testing</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.5s; position: relative; z-index: 1">02</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Track</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Centralized register mapped to assets</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.0s; position: relative; z-index: 1">03</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Prioritize</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Ranked by severity and mitigation timeline</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.5s; position: relative; z-index: 1">04</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Assign</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Automatically routed to a specialist team</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.0s; position: relative; z-index: 1">05</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Remediate</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Automated or guided manual remediation</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.5s; position: relative; z-index: 1">06</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Validate</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Expert-verified closure</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 3.0s; position: relative; z-index: 1">07</div>
+              <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Govern</div>
+              <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">SLA compliance, extensions and audit trail</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="g" style="border-top: 1px solid rgba(45,212,191,.12); border-bottom: 1px solid rgba(45,212,191,.12)">
+        <div style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// CORE CAPABILITIES</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Capabilities that drive every finding to closure</h2>
+          <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
+                  <rect class="grw" x="30" y="18" width="130" height="12" rx="3" fill="#b42318" style="animation-delay:0.0s" />
+                  <text x="170" y="28" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">CRITICAL</text>
+                  <rect class="grw" x="30" y="40" width="100" height="12" rx="3" fill="#dc2626" style="animation-delay:0.3s" />
+                  <text x="140" y="50" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">HIGH</text>
+                  <rect class="grw" x="30" y="62" width="120" height="12" rx="3" fill="#f59e0b" style="animation-delay:0.6s" />
+                  <text x="160" y="72" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">MEDIUM</text>
+                  <rect class="grw" x="30" y="84" width="50" height="12" rx="3" fill="#10b981" style="animation-delay:0.8999999999999999s" />
+                  <text x="90" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">LOW</text>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">01 · TRACK</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Vulnerability Management</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">A single, authoritative register of every open risk, with clear prioritization and defined ownership.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Centralized vulnerability register</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Severity-based prioritization</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Consolidated view of open and closed findings</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Asset-level mapping by exposure: External, Internal and DMZ</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Real-time dashboards and MTTR reporting</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="230" height="110" viewBox="0 0 230 110" aria-hidden="true">
+                  <rect x="20" y="12" width="190" height="86" rx="8" fill="rgba(7,4,15,.8)" stroke="rgba(45,212,191,.4)" />
+                  <g font-family="JetBrains Mono, monospace" font-size="10">
+                    <text x="32" y="34" fill="#FFFFFF">$ python fix_smbv1.py</text>
+                    <text class="ln" x="32" y="52" fill="#86EFAC" style="animation-delay:1s">✓ 12/12 hosts patched</text>
+                    <text class="ln" x="32" y="70" fill="#5EEAD4" style="animation-delay:2s">→ queued for validation</text>
+                  </g>
+                  <rect x="32" y="80" width="140" height="6" rx="3" fill="rgba(255,255,255,.08)" />
+                  <rect class="grw" x="32" y="80" width="140" height="6" rx="3" fill="#2DD4BF" />
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">02 · REMEDIATE</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Remediation Management</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Manage every finding from identification through verified resolution, without reliance on spreadsheets or email.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Structured, step-by-step remediation workflows</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Downloadable Python scripts for automated remediation</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Manual remediation guidance where automation is not appropriate</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Validation of resolution prior to closure</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Progress tracking by vulnerability and asset</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
+                  <path d="M40 84 A44 44 0 0 1 128 84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round" />
+                  <path class="gauge" d="M40 84 A44 44 0 0 1 128 84" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round" />
+                  <text x="84" y="80" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF" text-anchor="middle">SLA</text>
+                  <g font-family="JetBrains Mono, monospace" font-size="9">
+                    <rect x="142" y="24" width="64" height="18" rx="4" fill="rgba(34,197,94,.15)" stroke="#22C55E" />
+                    <text x="174" y="37" fill="#86EFAC" text-anchor="middle">ON TRACK</text>
+                    <g class="pl">
+                      <rect x="142" y="50" width="64" height="18" rx="4" fill="rgba(239,68,68,.15)" stroke="#EF4444" />
+                      <text x="174" y="63" fill="#FCA5A5" text-anchor="middle">BREACH!</text>
+                    </g>
+                    <rect x="142" y="76" width="64" height="18" rx="4" fill="rgba(251,191,36,.12)" stroke="#FBBF24" />
+                    <text x="174" y="89" fill="#FDE68A" text-anchor="middle">EXTENSION</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">03 · GOVERN</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Governance &amp; SLA Oversight</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Maintain control over deadlines, exceptions and accountability, with audit-ready evidence at every stage.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>SLA compliance monitoring with breach notifications</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Approval workflows for Mitigation Timeline Extensions</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Immutable, append-only audit trail</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Support Request management</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Operational Reality Mapping — compare actual exposure windows against committed SLA timelines</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true">
+                  <circle cx="100" cy="55" r="48" fill="none" stroke="rgba(45,212,191,.35)" />
+                  <circle cx="100" cy="55" r="30" fill="none" stroke="rgba(45,212,191,.25)" />
+                  <circle cx="100" cy="55" r="12" fill="none" stroke="rgba(45,212,191,.2)" />
+                  <path class="sw" d="M100 55 L100 7 A48 48 0 0 1 142 31 Z" fill="rgba(45,212,191,.3)" />
+                  <circle class="pl" cx="122" cy="30" r="3.5" fill="#EF4444" />
+                  <circle class="pl" cx="76" cy="74" r="3" fill="#FBBF24" style="animation-delay:.6s" />
+                  <circle class="pl" cx="128" cy="80" r="2.5" fill="#22C55E" style="animation-delay:1.1s" />
+                  <g font-family="JetBrains Mono, monospace" font-size="8" fill="#8E88A8">
+                    <text x="4" y="20">CLOUD</text>
+                    <text x="160" y="20">ON-PREM</text>
+                    <text x="4" y="104">ENDPOINT</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">04 · ASSESS</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Continuous Vulnerability Assessment</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Ongoing assessment that identifies new exposures as they emerge, rather than relying on periodic point-in-time testing.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Continuous assessment cycles</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Hybrid cloud environments</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>On-premises infrastructure</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Endpoint coverage</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
+                  <circle class="ring" cx="80" cy="55" r="36" fill="none" stroke="#2DD4BF" style="transform-box:fill-box;transform-origin:center" />
+                  <path d="M80 18l30 12v22c0 20-13 32-30 38-17-6-30-18-30-38V30z" fill="rgba(45,212,191,.1)" stroke="#2DD4BF" stroke-width="2" />
+                  <path class="draw" d="M66 54l10 10 18-20" fill="none" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <g font-family="JetBrains Mono, monospace" font-size="9">
+                    <text x="130" y="40" fill="#5EEAD4">AI DRAFT</text>
+                    <text x="130" y="58" fill="#FDE68A">EXPERT ✓</text>
+                    <text x="130" y="76" fill="#FCA5A5" text-decoration="line-through">FALSE+</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">05 · VALIDATE</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Expert-Validated Mitigation</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Automation delivers speed; security specialists ensure accuracy. Every AI-generated recommendation undergoes expert review.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Expert validation of AI-generated recommendations</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Reduced false positives reaching operational teams</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Compensating controls where vendor patches are not yet available</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+              <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
+                  <path class="flow" d="M110 55L40 25M110 55L180 25M110 55L50 96M110 55L170 96" stroke="#2DD4BF" stroke-width="2" fill="none" />
+                  <circle cx="110" cy="55" r="16" fill="#241447" stroke="#2DD4BF" stroke-width="2" />
+                  <svg x="100" y="45.5" width="20" height="19" viewBox="0 0 579 558"><polygon points="208.4,0.0 393.7,279.0 208.4,558.0 0.0,558.0 185.3,279.0 0.0,0.0 208.4,0.0" fill="#45B4A3" /><polygon points="370.6,0.0 579.0,0.0 414.1,248.3 309.9,91.3 370.6,0.0" fill="#FBBF24" /><polygon points="579.0,558.0 370.6,558.0 309.9,466.7 414.1,309.7 579.0,558.0" fill="#EF4444" /></svg>
+                  <g font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">
+                    <rect x="12" y="12" width="56" height="20" rx="5" fill="#0E0920" stroke="#E01E5A" />
+                    <text x="40" y="25" fill="#F9A8C0">SLACK</text>
+                    <rect x="152" y="12" width="56" height="20" rx="5" fill="#0E0920" stroke="#7B83EB" />
+                    <text x="180" y="25" fill="#C3C7F5">TEAMS</text>
+                    <rect x="22" y="88" width="56" height="18" rx="5" fill="#0E0920" stroke="#2DD4BF" />
+                    <text x="50" y="100" fill="#5EEAD4">WEB</text>
+                    <rect x="138" y="88" width="64" height="18" rx="5" fill="#0E0920" stroke="#4285F4" />
+                    <text x="170" y="100" fill="#8AB4F8">WORKSPACE</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">06 · CONNECT</div>
+              <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Integrations &amp; Alerts</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Operate within the VAPTFIX web platform or within Slack and Microsoft Teams, the tools your teams already rely on. Google Workspace is coming soon.</p>
+              <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Vulnerability workflows in Slack and Microsoft Teams (Google Workspace coming soon)</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Web platform with real-time dashboards</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Automated escalation alerts</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Import of VA/VAPT reports, or testing conducted by our team</span>
+                </li>
+                <li style="display: flex; gap: 10px; align-items: flex-start">
+                  <TickIcon />
+                  <span>Asset Register synchronization</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+          <div style="flex: 1 1 480px; min-width: 0">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PRODUCT ACCESS</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Works inside Slack and Microsoft Teams</h2>
+            <p style="margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.65; color: #B9B3D1">The web platform is the home of your Vulnerability Management Program. Slack and Microsoft Teams carry its workflows into the conversations where your engineers and third-party vendors already work, so every assignment reaches its owner without delay. Google Workspace is coming soon.</p>
+            <div style="margin-top: 18px; font-size: 17px; font-weight: 600; color: #5EEAD4">Assign it in Slack or Teams. Track it to done.</div>
+            <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px">
+              <button type="button" @click="startSlackSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="slackIcon" alt="" style="width: 22px; height: 22px" />Sign up with Slack</button>
+              <button type="button" @click="startTeamsSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="googleWorkspaceIcon" alt="" style="width: 22px; height: 22px; object-fit: contain; flex: none" />Google Workspace · Coming soon</span>
+            </div>
+            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 18px">
+              <div style="display: flex; gap: 16px">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">01</span>
+                <div>
+                  <div style="font-size: 16px; font-weight: 600; color: #FFFFFF">Assign vulnerabilities</div>
+                  <div style="margin-top: 4px; font-size: 14px; line-height: 1.55; color: #B9B3D1">Allocate findings to the responsible team directly from your collaboration channel.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 16px">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">02</span>
+                <div>
+                  <div style="font-size: 16px; font-weight: 600; color: #FFFFFF">Real-time notifications</div>
+                  <div style="margin-top: 4px; font-size: 14px; line-height: 1.55; color: #B9B3D1">Assignments, status changes and SLA alerts are delivered the moment they occur.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 16px">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">03</span>
+                <div>
+                  <div style="font-size: 16px; font-weight: 600; color: #FFFFFF">Task management</div>
+                  <div style="margin-top: 4px; font-size: 14px; line-height: 1.55; color: #B9B3D1">Manage remediation tasks alongside day-to-day work, for internal teams and external vendors alike.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 16px">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">04</span>
+                <div>
+                  <div style="font-size: 16px; font-weight: 600; color: #FFFFFF">Track every fix to closure</div>
+                  <div style="margin-top: 4px; font-size: 14px; line-height: 1.55; color: #B9B3D1">Follow each vulnerability from assignment to verified closure, with evidence logged in VAPTFIX.</div>
+                </div>
               </div>
             </div>
-            <ol class="fp-collab-list" aria-label="Slack and Microsoft Teams capabilities">
-              <li><span class="fp-num">01</span><div><strong>Assign vulnerabilities</strong><span class="fp-desc">Allocate findings to the responsible team directly from your collaboration channel.</span></div></li>
-              <li><span class="fp-num">02</span><div><strong>Real-time notifications</strong><span class="fp-desc">Assignments, status changes and SLA alerts are delivered the moment they occur.</span></div></li>
-              <li><span class="fp-num">03</span><div><strong>Task management</strong><span class="fp-desc">Manage remediation tasks alongside day-to-day work, for internal teams and external vendors alike.</span></div></li>
-              <li><span class="fp-num">04</span><div><strong>Track every fix to closure</strong><span class="fp-desc">Follow each vulnerability from assignment to verified closure, with evidence logged in VAPTFIX.</span></div></li>
-            </ol>
           </div>
-        </div>
-      </section>
-
-      <section id="teams" class="fp-teams-band">
-        <div class="fp-wrap fp-teams">
-          <div class="fp-section-head">
-            <div class="fp-eyebrow">Teams &amp; ownership</div>
-            <h2>Every finding reaches the team built to fix it</h2>
-            <p class="fp-lead">Findings are automatically routed to one of four specialized teams, removing manual triage and giving every vulnerability a clear owner. A TLS misconfiguration and an authorization flaw are handled in parallel, never in the same queue. Internal engineers and external vendors work from the same register, with role-based access enforced server-side.</p>
-          </div>
-          <div class="fp-group-label">Specialized teams</div>
-          <div class="fp-team-grid">
-            <div class="fp-team">
-              <span class="fp-focus">Infrastructure focus</span>
-              <h3>Network Security</h3>
-              <p>SSL/TLS weaknesses, exposed ports, insecure protocols, firewall rules and perimeter controls.</p>
-              <div class="fp-chips">SSL/TLS · FIREWALL · OPEN PORTS</div>
-            </div>
-            <div class="fp-team fp-team-patch">
-              <span class="fp-focus">Lifecycle management</span>
-              <h3>Patch Management</h3>
-              <p>Missing security patches, outdated software and CVEs for which vendor fixes are available.</p>
-              <div class="fp-chips">CVE REMEDIATION · SOFTWARE UPDATES · OS PATCHES</div>
-            </div>
-            <div class="fp-team fp-team-config">
-              <span class="fp-focus">System configuration</span>
-              <h3>Configuration Management</h3>
-              <p>Misconfigurations, weak settings, insecure defaults and system and service hardening.</p>
-              <div class="fp-chips">HARDENING · MISCONFIGURATIONS · DEFAULTS</div>
-            </div>
-            <div class="fp-team fp-team-arch">
-              <span class="fp-focus">Design &amp; architecture</span>
-              <h3>Architectural Flaw</h3>
-              <p>Design-level weaknesses, authentication and authorization flaws, and structural risks.</p>
-              <div class="fp-chips">AUTHENTICATION · DESIGN REVIEW · RBAC</div>
-            </div>
-          </div>
-
-          <div class="fp-custom">
-            <div>
-              <div class="fp-group-label">Custom team configuration</div>
-              <h3 class="fp-custom-title">Align remediation teams with your organizational structure</h3>
-              <p>Retain the specialized teams, replace them, or supplement them with your own, structured by business unit, location, application or vendor.</p>
-              <ol class="fp-custom-steps">
-                <li><span>01</span>Define the team</li>
-                <li><span>02</span>Add internal and external members</li>
-                <li><span>03</span>Allocate vulnerability ownership</li>
-              </ol>
-            </div>
-            <div class="fp-example-teams" aria-label="Example custom teams">
-              <div class="fp-ex-label">EXAMPLE TEAMS</div>
-              <div class="fp-ex"><strong>Finance Applications</strong><em>BY APPLICATION</em></div>
-              <div class="fp-ex"><strong>Regional Data Centre</strong><em>BY LOCATION</em></div>
-              <div class="fp-ex"><strong>Cloud Operations</strong><em>BY BUSINESS UNIT</em></div>
-              <div class="fp-ex fp-ex-add">+ Add a Team</div>
+          <div class="dz" style="flex: 1 1 460px; min-width: 0; border: 1px solid rgba(45,212,191,.25); border-radius: 18px; background: #0B0718; overflow: hidden; box-shadow: 0 0 60px rgba(45,212,191,.08)">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #B9B3D1"><img :src="slackIcon" alt="" style="width: 20px; height: 20px; border-radius: 4px" /># sec-remediation<span style="margin-left: auto; display: flex; align-items: center; gap: 6px"><img :src="teamsIcon" alt="" style="width: 20px; height: 20px" />Security channel</span></div>
+            <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div class="ln" style="display: flex; gap: 12px">
+                <img :src="markIcon" alt="" style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #241447; padding: 4px; box-sizing: border-box" />
+                <div style="flex: 1; min-width: 0">
+                  <div style="font-size: 13px; color: #FFFFFF; font-weight: 600">VAPTFIX <span style="font-weight: 400; color: #8E88A8">APP</span></div>
+                  <div style="margin-top: 6px; padding: 12px 14px; border-left: 3px solid #EF4444; background: #141029; border-radius: 6px; font-size: 14px; line-height: 1.5; color: #D6D1E8">Assigned to <b style="color: #5EEAD4">Network Security</b>: weak TLS ciphers on 4 external hosts. SLA: 3 days.<div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap"><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; background: #2DD4BF; color: #07040F; font-weight: 600">Accept</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Fix steps</span><span style="font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2)">Request extension</span></div></div>
+                </div>
+              </div>
+              <div class="ln" style="display: flex; gap: 12px; animation-delay: 1.5s">
+                <span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #0F696E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">R</span>
+                <div>
+                  <div style="font-size: 13px; color: #FFFFFF; font-weight: 600">Ravi <span style="font-weight: 400; color: #8E88A8">· Vendor</span></div>
+                  <div style="margin-top: 4px; font-size: 14px; color: #D6D1E8">Accepted. Rolling out the cipher policy tonight.</div>
+                </div>
+              </div>
+              <div class="ln" style="display: flex; gap: 12px; animation-delay: 3s">
+                <img :src="markIcon" alt="" style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #241447; padding: 4px; box-sizing: border-box" />
+                <div style="padding: 10px 14px; border-left: 3px solid #22C55E; background: #141029; border-radius: 6px; font-size: 14px; color: #86EFAC">✓ Re-scan verified · finding closed · evidence logged</div>
+              </div>
+              <div style="display: flex; gap: 5px; padding-left: 48px">
+                <span class="dot3" style="width: 7px; height: 7px; border-radius: 50%; background: #8E88A8"></span>
+                <span class="dot3" style="width: 7px; height: 7px; border-radius: 50%; background: #8E88A8; animation-delay: .15s"></span>
+                <span class="dot3" style="width: 7px; height: 7px; border-radius: 50%; background: #8E88A8; animation-delay: .3s"></span>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-      <section id="hybrid" class="fp-wrap fp-hybrid">
-        <div class="fp-section-head">
-          <div class="fp-eyebrow">Hybrid remediation delivery</div>
-          <h2>Automated where possible. Guided where necessary. Verified in every case.</h2>
-        </div>
-        <div class="fp-hybrid-grid">
-          <div class="fp-mini">
-            <div class="fp-icon"><svg aria-hidden="true"><use href="#fp-i-code" /></svg></div>
-            <h3>Automated remediation</h3>
-            <p>Downloadable Python scripts apply fixes rapidly and consistently across all affected assets.</p>
+      <section class="g" style="border-top: 1px solid rgba(45,212,191,.12); border-bottom: 1px solid rgba(45,212,191,.12)">
+        <div style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+          <div style="max-width: 860px">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// TEAMS &amp; OWNERSHIP</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Every finding reaches the team built to fix it</h2>
+            <p style="margin: 16px 0 0; max-width: 860px; font-size: 17px; line-height: 1.65; color: #B9B3D1">Findings are automatically distributed team-wise across four specialized teams, with no manual triage. A TLS misconfiguration and an authorization flaw are handled in parallel, never in the same queue. Internal engineers and external vendors work from the same register, with role-based access enforced server-side.</p>
           </div>
-          <div class="fp-mini">
-            <div class="fp-icon"><svg aria-hidden="true"><use href="#fp-i-list" /></svg></div>
-            <h3>Guided manual remediation</h3>
-            <p>Clear, human-readable steps tailored to your technology stack, for changes that require manual execution or architectural consideration.</p>
-          </div>
-          <div class="fp-mini">
-            <div class="fp-icon"><svg aria-hidden="true"><use href="#fp-i-check" /></svg></div>
-            <h3>Expert validation</h3>
-            <p>Security specialists verify the effectiveness of each fix before the vulnerability is formally closed.</p>
+          <div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+            <div style="flex: 1 1 220px; min-width: 0; max-width: 260px; display: flex; flex-direction: column; gap: 10px">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em">INCOMING FINDINGS</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.0s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF"></span>TLS 1.0 enabled</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.8s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #FBBF24"></span>Missing KB5034441</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 1.6s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #7B83EB"></span>Default admin creds</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 2.4000000000000004s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span>Broken access control</div>
+            </div>
+            <div class="route-map" style="flex: none; display: flex; align-items: center">
+              <div style="position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center">
+                <span class="ring" style="position: absolute; inset: 10px; border-radius: 50%; border: 2px solid #2DD4BF"></span>
+                <div class="dz" style="width: 96px; height: 96px; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 40px rgba(45,212,191,.35); display: flex; flex-direction: column; align-items: center; justify-content: center">
+                  <img :src="markIcon" alt="" style="width: 34px; height: 34px" />
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4">AUTO-ROUTE</span>
+                </div>
+              </div>
+              <div class="route-lines" style="position: relative; width: 180px; height: 526px">
+                <svg class="si" width="180" height="526" viewBox="0 0 180 526" style="position: absolute; inset: 0" aria-hidden="true">
+                  <path class="flow" d="M0 263 C90 263 90 59 180 59" fill="none" stroke="#2DD4BF" stroke-width="2" />
+                  <path class="flow" d="M0 263 C90 263 90 195 180 195" fill="none" stroke="#FBBF24" stroke-width="2" />
+                  <path class="flow" d="M0 263 C90 263 90 331 180 331" fill="none" stroke="#7B83EB" stroke-width="2" />
+                  <path class="flow" d="M0 263 C90 263 90 467 180 467" fill="none" stroke="#EF4444" stroke-width="2" />
+                </svg>
+                <span class="pk" style="position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 12px #2DD4BF; offset-path: path('M0 263 C90 263 90 59 180 59'); animation-delay: 0.0s"></span>
+                <span class="pk" style="position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 12px #FBBF24; offset-path: path('M0 263 C90 263 90 195 180 195'); animation-delay: 0.6s"></span>
+                <span class="pk" style="position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #7B83EB; box-shadow: 0 0 12px #7B83EB; offset-path: path('M0 263 C90 263 90 331 180 331'); animation-delay: 1.2s"></span>
+                <span class="pk" style="position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #EF4444; box-shadow: 0 0 12px #EF4444; offset-path: path('M0 263 C90 263 90 467 180 467'); animation-delay: 1.7999999999999998s"></span>
+              </div>
+            </div>
+            <div class="route-cards" style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-rows: repeat(4, 118px); gap: 18px">
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #2DD4BF; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #2DD4BF">INFRASTRUCTURE FOCUS</div>
+                <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Network Security</div>
+                <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">SSL/TLS weaknesses, exposed ports, insecure protocols, firewall rules and perimeter controls.</div>
+                <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">SSL/TLS · FIREWALL · OPEN PORTS</div>
+              </div>
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #FBBF24; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FBBF24">LIFECYCLE MANAGEMENT</div>
+                <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Patch Management</div>
+                <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Missing security patches, outdated software and CVEs for which vendor fixes are available.</div>
+                <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">CVE REMEDIATION · SOFTWARE UPDATES · OS PATCHES</div>
+              </div>
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #7B83EB; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7B83EB">SYSTEM CONFIGURATION</div>
+                <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Configuration Management</div>
+                <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Misconfigurations, weak settings, insecure defaults and system and service hardening.</div>
+                <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">HARDENING · MISCONFIGURATIONS · DEFAULTS</div>
+              </div>
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #EF4444; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #EF4444">DESIGN &amp; ARCHITECTURE</div>
+                <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Architectural Flaw</div>
+                <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Design-level weaknesses, authentication and authorization flaws, and structural risks.</div>
+                <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">AUTHENTICATION · DESIGN REVIEW · RBAC</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      <section id="demo" class="fp-wrap fp-cta-wrap">
-        <div class="fp-cta">
-          <div>
-            <h2>Move from vulnerability visibility to verified closure.</h2>
-            <p>Schedule a guided walkthrough of VAPTFIX with our security specialists.</p>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+          <div style="flex: 1 1 420px; min-width: 0">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// CUSTOM TEAM CONFIGURATION</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Align remediation teams with your organizational structure</h2>
+            <p style="margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.65; color: #B9B3D1">Retain the specialized teams, replace them, or supplement them with your own, structured by business unit, location, application or vendor.</p>
+            <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">01</span>Define the team</div>
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">02</span>Add internal and external members</div>
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">03</span><span>Allocate vulnerability ownership<span style="display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.5; color: #B9B3D1">Map the assets and vulnerabilities accordingly.</span></span></div>
+            </div>
           </div>
-          <a class="fp-btn fp-btn-white" :href="demoUrl" target="_blank" rel="noopener">
-            Book a Demo
-            <svg aria-hidden="true"><use href="#fp-i-arrow" /></svg>
-          </a>
+          <div style="flex: 1 1 460px; min-width: 0">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em; margin-bottom: 12px">EXAMPLE TEAMS</div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+                <div style="display: flex">
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #FBBF24; border: 2px solid #0E0920; margin-left: -8px"></span>
+                </div>
+                <div style="margin-top: 12px; font-size: 16px; font-weight: 700; color: #FFFFFF">Finance Applications</div>
+                <div style="margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">BY APPLICATION</div>
+              </div>
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+                <div style="display: flex; gap: -6px">
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #FBBF24; border: 2px solid #0E0920; margin-left: -8px"></span>
+                </div>
+                <div style="margin-top: 12px; font-size: 16px; font-weight: 700; color: #FFFFFF">Regional Data Centre</div>
+                <div style="margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">BY LOCATION</div>
+              </div>
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+                <div style="display: flex; gap: -6px">
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: #FBBF24; border: 2px solid #0E0920; margin-left: -8px"></span>
+                </div>
+                <div style="margin-top: 12px; font-size: 16px; font-weight: 700; color: #FFFFFF">Cloud Operations</div>
+                <div style="margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">BY BUSINESS UNIT</div>
+              </div>
+              <button type="button" @click="$refs.pageHeader.openAdminSignUpModal()" class="dash vf-btn" style="border-radius: 14px; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 600; color: #2DD4BF; min-height: 96px">+ Add a Team</button>
+            </div>
+          </div>
         </div>
       </section>
-      <p class="fp-wrap fp-tm">Slack is a trademark of Slack Technologies, LLC. Microsoft Teams is a trademark of Microsoft Corporation.</p>
+      <section class="dz" style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
+        <div style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+          <div style="text-align: center; max-width: 820px; margin: 0 auto">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// HYBRID REMEDIATION DELIVERY</div>
+            <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Automated where possible. Guided where necessary. Verified in every case.</h2>
+          </div>
+          <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px">
+            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); border-top: 3px solid #2DD4BF; background: #1A1038; border-radius: 18px; padding: 26px">
+              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 160px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="230" height="120" viewBox="0 0 230 120" aria-hidden="true">
+                  <rect x="14" y="10" width="202" height="100" rx="8" fill="rgba(7,4,15,.8)" stroke="rgba(45,212,191,.4)" />
+                  <g font-family="JetBrains Mono, monospace" font-size="10">
+                    <text x="26" y="32" fill="#FFFFFF">$ python remediate.py --all</text>
+                    <text class="ln" x="26" y="50" fill="#5EEAD4" style="animation-delay:.8s">→ host-01 … patched</text>
+                    <text class="ln" x="26" y="66" fill="#5EEAD4" style="animation-delay:1.6s">→ host-02 … patched</text>
+                    <text class="ln" x="26" y="82" fill="#5EEAD4" style="animation-delay:2.4s">→ host-03 … patched</text>
+                    <text class="ln" x="26" y="100" fill="#86EFAC" style="animation-delay:3.2s">✓ done in 42s</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; color: #FFFFFF">Automated remediation</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D1E8">Downloadable Python scripts apply fixes rapidly and consistently across all affected assets.</p>
+            </div>
+            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); border-top: 3px solid #2DD4BF; background: #1A1038; border-radius: 18px; padding: 26px">
+              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 160px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="230" height="120" viewBox="0 0 230 120" aria-hidden="true">
+                  <g font-family="JetBrains Mono, monospace" font-size="11">
+                    <rect x="30" y="14" width="16" height="16" rx="4" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
+                    <path class="draw" d="M33 22l4 4 7-8" fill="none" stroke="#22C55E" stroke-width="2.5" style="animation-delay:0.0s" />
+                    <text x="56" y="26" fill="#D6D1E8">Step 1: Back up config</text>
+                    <rect x="30" y="40" width="16" height="16" rx="4" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
+                    <path class="draw" d="M33 48l4 4 7-8" fill="none" stroke="#22C55E" stroke-width="2.5" style="animation-delay:0.6s" />
+                    <text x="56" y="52" fill="#D6D1E8">Step 2: Apply hardening</text>
+                    <rect x="30" y="66" width="16" height="16" rx="4" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
+                    <path class="draw" d="M33 74l4 4 7-8" fill="none" stroke="#22C55E" stroke-width="2.5" style="animation-delay:1.2s" />
+                    <text x="56" y="78" fill="#D6D1E8">Step 3: Restart service</text>
+                    <rect x="30" y="92" width="16" height="16" rx="4" fill="none" stroke="#2DD4BF" stroke-width="1.5" />
+                    <path class="draw" d="M33 100l4 4 7-8" fill="none" stroke="#22C55E" stroke-width="2.5" style="animation-delay:1.7999999999999998s" />
+                    <text x="56" y="104" fill="#D6D1E8">Step 4: Confirm change</text>
+                  </g>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; color: #FFFFFF">Guided manual remediation</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D1E8">Clear, human-readable steps tailored to your technology stack, for changes that require manual execution or architectural consideration.</p>
+            </div>
+            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.25); border-top: 3px solid #2DD4BF; background: #1A1038; border-radius: 18px; padding: 26px">
+              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 160px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+                <svg width="230" height="120" viewBox="0 0 230 120" aria-hidden="true">
+                  <circle class="ring" cx="115" cy="58" r="38" fill="none" stroke="#2DD4BF" style="transform-box:fill-box;transform-origin:center" />
+                  <path d="M115 20l32 13v23c0 22-14 34-32 40-18-6-32-18-32-40V33z" fill="rgba(45,212,191,.1)" stroke="#2DD4BF" stroke-width="2" />
+                  <path class="draw" d="M100 58l10 10 20-22" fill="none" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="115" y="114" font-family="JetBrains Mono, monospace" font-size="10" fill="#86EFAC" text-anchor="middle">VERIFIED · CLOSED</text>
+                </svg>
+                <div class="scan"></div>
+              </div>
+              <h3 style="margin: 0 0 10px; font-size: 21px; color: #FFFFFF">Expert validation</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D1E8">Security specialists verify the effectiveness of each fix before the vulnerability is formally closed.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
+        <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+          <div class="g" style="position: absolute; inset: 0; opacity: .7"></div>
+          <div class="scan"></div>
+          <div style="position: relative">
+            <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); background: rgba(7,4,15,.5); padding: 8px 14px; border-radius: 8px">$ vaptfix experience --as admin<span class="cur" style="display: inline-block; width: 8px; height: 15px; background: #2DD4BF"></span></div>
+            <h2 style="margin: 22px auto 0; max-width: 820px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: #FFFFFF">Move from vulnerability visibility to <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.5)">verified closure.</span></h2>
+            <p style="margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DDF2">Step inside VAPTFIX as an Admin or a User and see exactly what you would be signing up for.</p>
+            <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+              <router-link to="/experience#admin" class="nb" style="display: inline-block; background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px">Experience as Admin →</router-link>
+              <router-link to="/experience#user" style="display: inline-block; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 12px">Experience as User</router-link>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 22px 0 0; text-align: center; font-size: 12px; color: #6E6890">Slack is a trademark of Slack Technologies, LLC. Microsoft Teams is a trademark of Microsoft Corporation.</p>
+      </section>
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
     <AdminSignUpModal ref="platformSignup" :show="false" @close="() => {}" />
-
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="fp-i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-      <symbol id="fp-i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5 14 12l-3.5 3.5"/></symbol>
-      <symbol id="fp-i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
-      <symbol id="fp-i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".5" fill="currentColor"/><circle cx="4.5" cy="12" r=".5" fill="currentColor"/><circle cx="4.5" cy="18" r=".5" fill="currentColor"/></symbol>
-      <symbol id="fp-i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
-    </svg>
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
 import Swal from 'sweetalert2';
+import TickIcon from '@/components/marketing/TickIcon.vue';
+import markIcon from '@/assets/images/vaptfix-mark.svg';
+import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
-import slackIcon from '@/assets/images/slack-logo.jpg';
+import googleWorkspaceIcon from '@/assets/images/google-workspace.svg';
+import PageRain from '@/components/marketing/PageRain.vue';
+import '@/assets/vfx.css';
 
 const PAGE_TITLE = 'Features | VAPTFIX';
 const PAGE_DESCRIPTION = 'VAPTFIX capabilities: a centralized vulnerability register, automated and guided remediation, SLA governance, continuous assessment, expert-validated mitigation, and vulnerability workflows inside Slack and Microsoft Teams.';
 
 export default {
   name: 'FeaturesView',
-  components: { Header, Footer, AdminSignUpModal },
+  components: { ThreatRadar, PageRain, Header, Footer, AdminSignUpModal, TickIcon },
   data() {
     return {
-      demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',
+      markIcon,
       slackIcon,
       teamsIcon,
-      activeJourney: 6,
-      lifecycleSteps: [
-        { num: '01', title: 'Ingest', desc: 'Import VA/VAPT reports or commission testing' },
-        { num: '02', title: 'Track', desc: 'Centralized register mapped to assets' },
-        { num: '03', title: 'Prioritize', desc: 'Ranked by severity and mitigation timeline' },
-        { num: '04', title: 'Assign', desc: 'Automatically routed to a specialist team' },
-        { num: '05', title: 'Remediate', desc: 'Automated or guided manual remediation' },
-        { num: '06', title: 'Validate', desc: 'Expert-verified closure' },
-        { num: '07', title: 'Govern', desc: 'SLA compliance, extensions and audit trail' },
-      ],
+      googleWorkspaceIcon,
       previousTitle: '',
       previousDescription: '',
     };
@@ -379,664 +718,41 @@ export default {
 </script>
 
 <style scoped>
-.fp-root {
-  --violet-950: #12102a;
-  --violet-900: #1a1041;
-  --violet: #241447;
-  --violet-700: #2d1b4d;
-  --violet-500: #513d7c;
-  --lavender: #c4c0e8;
-  --teal: #0f696e;
-  --teal-hover: #0b5458;
-  --teal-100: #ccfbf1;
-  --teal-50: #e0f2f1;
-  --text: #334155;
-  --muted: #64748b;
-  --subtle: #94a3b8;
-  --rule: #e5e7eb;
-  --paper: #fafbfc;
-  --white: #ffffff;
-  --sev-critical: #b42318;
-  background: #f1f5f9;
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  min-height: 100vh;
-}
-.fp-root :is(h1, h2, h3) {
-  margin: 0;
-  color: var(--violet);
-  font-weight: 800;
-}
-.fp-root h2 {
-  font-size: clamp(28px, 3.4vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-.fp-root h3 { font-weight: 700; }
-.fp-root p { margin: 0; }
-.fp-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-.fp-eyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-.fp-section-head {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 780px;
-}
-.fp-lead { font-size: 17px; line-height: 1.6; color: var(--text); }
+/* Lines fade in on this page instead of snapping in. */
+.vfx .ln { animation: ln-fade 6s linear infinite; }
+@keyframes ln-fade { 0%, 8% { opacity: 0; } 12%, 100% { opacity: 1; } }
 
-.fp-btn {
+.vfx .dash { border: 1px dashed rgba(45, 212, 191, .5); }
+
+/* "Available on" chips in the hero. */
+.vfx .avail {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  font-size: 16px;
-}
-.fp-btn svg { width: 18px; height: 18px; }
-.fp-btn-primary { background: var(--teal); color: var(--white); }
-.fp-btn-primary:hover { background: var(--teal-hover); color: var(--white); }
-.fp-btn-outline { color: var(--white); border: 1px solid var(--violet-500); }
-.fp-btn-outline:hover { border-color: var(--lavender); color: var(--white); }
-.fp-btn-white { background: var(--white); color: var(--teal); }
-.fp-btn-white:hover { background: var(--teal-50); color: var(--teal-hover); }
-
-.fp-hero {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(15, 105, 110, 0.42), transparent 46%),
-    linear-gradient(160deg, var(--violet-900) 0%, var(--violet) 60%, var(--violet-700) 100%);
-  color: var(--white);
-  padding-top: 88px;
-}
-.fp-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: 48px;
-  align-items: center;
-  padding-top: 64px;
-  padding-bottom: 80px;
-}
-.fp-hero-copy { display: flex; flex-direction: column; gap: 20px; }
-.fp-hero .fp-eyebrow { color: var(--teal-100); }
-.fp-hero h1 {
-  color: var(--white);
-  font-size: clamp(36px, 4.4vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-.fp-hl { color: var(--teal-100); }
-.fp-hero-copy p {
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.65;
-  color: var(--lavender);
-  max-width: 640px;
-}
-.fp-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
-.fp-access-card {
-  background: #fff;
-  color: #334155;
-  border-radius: 24px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 24px 50px rgba(18, 16, 42, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-.fp-access-head { padding: 16px 16px 8px; }
-.fp-access-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0f696e;
-}
-.fp-access-list { display: flex; flex-direction: column; gap: 8px; }
-.fp-access-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 76px;
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  background: #f6f4fa;
-  text-align: left;
-  font-family: 'Inter', sans-serif;
-  cursor: default;
-  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-button.fp-access-item { cursor: pointer; }
-button.fp-access-item:hover {
-  background: #fff;
-  border-color: #0f696e;
-  box-shadow: 0 10px 24px rgba(15, 105, 110, 0.14);
-  transform: translateY(-2px);
-}
-button.fp-access-item:hover .bi-arrow-right { color: #0f696e; transform: translateX(3px); }
-.fp-access-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid #ebe6f3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  color: #241447;
-  box-shadow: 0 1px 2px rgba(36, 20, 71, 0.06);
-}
-.fp-access-icon svg { width: 22px; height: 22px; }
-.fp-access-icon img { width: 26px; height: 26px; object-fit: contain; }
-.slack-logo-frame {
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.slack-logo-frame.is-28 { width: 28px; height: 28px; }
-.slack-logo-frame.is-32 { width: 32px; height: 32px; }
-.fp-access-icon .slack-logo-frame img,
-.fp-platform-logo .slack-logo-frame img {
-  width: 155%;
-  height: 155%;
-  max-width: none;
-  object-fit: cover;
-}
-.fp-access-copy { min-width: 0; }
-.fp-access-item strong { display: block; font-size: 16px; font-weight: 700; color: #241447; }
-.fp-access-item strong + span { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #64748b; }
-.fp-access-item .bi-arrow-right {
-  margin-left: auto;
-  color: #94a3b8;
-  font-size: 16px;
-  transition: color 0.2s, transform 0.2s;
-}
-.fp-access-card .fp-access-desc {
-  margin: 4px 8px 10px;
-  padding-top: 12px;
-  border-top: 1px solid #ebe6f3;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.55;
-  color: #64748b;
-}
-
-.fp-lifecycle {
-  padding-top: 80px;
-  padding-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-.fp-journey {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(4, auto);
-  grid-template-columns: 1fr 1fr;
-  column-gap: 56px;
-}
-.fp-journey li {
-  position: relative;
-  padding-bottom: 26px;
-}
-.fp-journey-btn {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 16px;
-  align-items: start;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  color: inherit;
-}
-.fp-journey-btn:hover .fp-journey-num {
-  border-color: #241447;
-  color: #241447;
-}
-.fp-journey li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 25px;
-  top: 48px;
-  bottom: 4px;
-  width: 2px;
-  background: #d9d3e8;
-}
-.fp-journey-num {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid #0f696e;
-  background: #fff;
-  color: #0f696e;
-  font-weight: 700;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+  background: #0E0920;
+  color: var(--vfffffff, #fff);
   font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
+  transition: border-color .2s;
 }
-.fp-journey strong { display: block; font-size: 18px; font-weight: 700; color: #241447; }
-.fp-journey .fp-desc { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: #64748b; }
-.fp-journey li.is-active .fp-journey-num,
-.fp-journey li.is-active .fp-journey-btn:hover .fp-journey-num {
-  background: #241447;
-  border-color: #241447;
-  color: #ccfbf1;
-}
-.fp-num { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; color: var(--teal); }
-
-.fp-features {
-  padding-top: 72px;
-  padding-bottom: 72px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-.fp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.fp-card {
-  background: #fff;
-  border: 1px solid #ebe6f3;
-  border-left: 4px solid #0f696e;
-  border-radius: 20px;
-  padding: 28px 28px 28px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 4px 6px rgba(36, 20, 71, 0.04);
-}
-.fp-card:nth-child(even) { border-left-color: #241447; }
-.fp-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.fp-card h3 { font-size: 22px; letter-spacing: -0.01em; }
-.fp-card p { font-size: 16px; line-height: 1.6; color: var(--text); }
-.fp-ticks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.fp-ticks li { position: relative; padding-left: 26px; }
-.fp-ticks li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.2em;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--teal-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230F696E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5'/%3E%3C/svg%3E") center / 16px no-repeat;
-}
-.fp-ticks strong { color: var(--violet); }
-.fp-sev { display: flex; flex-wrap: wrap; gap: 8px; }
-.fp-sev span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-.fp-sev-c { background: #fee4e2; color: var(--sev-critical); }
-.fp-sev-h { background: #fee2e2; color: #b91c1c; }
-.fp-sev-m { background: #fef3c7; color: #92400e; }
-.fp-sev-l { background: #d1fae5; color: #047857; }
-
-.fp-collab { padding-top: 16px; padding-bottom: 88px; }
-.fp-collab-box {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 40px;
-}
-.fp-collab-top {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 40px;
-  align-items: start;
-}
-.fp-collab-intro { display: flex; flex-direction: column; gap: 16px; }
-.fp-collab-quote { font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.01em; }
-.fp-platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.fp-platform {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  text-align: left;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 16px 18px;
-  background: var(--white);
-  cursor: pointer;
-  font-family: inherit;
-  color: inherit;
-}
-.fp-platform:hover { border-color: var(--violet-500); background: #fafbfc; }
-.fp-platform-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.fp-platform-logo img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.fp-platform strong { display: block; font-size: 17px; font-weight: 700; color: var(--violet); }
-.fp-platform em {
-  display: block;
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--teal);
-  margin-top: 2px;
-}
-.fp-collab-list {
-  margin: 0;
-  padding: 22px 22px 6px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  background: #f6f4fa;
-  border: 1px solid #ebe6f3;
-  border-radius: 20px;
-}
-.fp-collab-list li {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 0 0 18px;
-  position: relative;
-}
-.fp-collab-list li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 20px;
-  top: 34px;
-  bottom: 0;
-  width: 2px;
-  background: #d9d3e8;
-}
-.fp-collab-list .fp-num {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #241447;
-  color: #ccfbf1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-.fp-collab-list strong { display: block; font-size: 16px; font-weight: 700; color: #241447; margin-bottom: 4px; }
-.fp-collab-list .fp-desc { font-size: 14px; line-height: 1.55; color: #64748b; }
-
-.fp-teams-band { background: linear-gradient(180deg, var(--violet-900), var(--violet)); }
-.fp-teams {
-  padding-top: 88px;
-  padding-bottom: 88px;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-.fp-teams .fp-eyebrow,
-.fp-teams .fp-group-label { color: var(--lavender); }
-.fp-teams h2 { color: var(--white); }
-.fp-teams .fp-lead { color: var(--lavender); }
-.fp-group-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.fp-team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.fp-team {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--team-network-color);
-  border-radius: 14px;
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-.fp-team:hover {
-  background: var(--team-network-bg);
-  border-color: var(--team-network-color);
-  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.22);
-  transform: translateY(-4px);
-}
-.fp-team-patch { border-top-color: var(--team-patch-color); }
-.fp-team-config { border-top-color: var(--team-configuration-color); }
-.fp-team-arch { border-top-color: var(--team-architectural-color); }
-.fp-team-patch:hover {
-  background: var(--team-patch-bg);
-  border-color: var(--team-patch-color);
-  box-shadow: 0 12px 28px rgba(91, 33, 182, 0.22);
-}
-.fp-team-config:hover {
-  background: var(--team-configuration-bg);
-  border-color: var(--team-configuration-color);
-  box-shadow: 0 12px 28px rgba(6, 182, 212, 0.22);
-}
-.fp-team-arch:hover {
-  background: var(--team-architectural-bg);
-  border-color: var(--team-architectural-color);
-  box-shadow: 0 12px 28px rgba(192, 38, 211, 0.22);
-}
-.fp-focus {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--team-network-color);
-}
-.fp-team-patch .fp-focus,
-.fp-team-patch .fp-chips { color: var(--team-patch-color); }
-.fp-team-config .fp-focus,
-.fp-team-config .fp-chips { color: var(--team-configuration-color); }
-.fp-team-arch .fp-focus,
-.fp-team-arch .fp-chips { color: var(--team-architectural-color); }
-.fp-team h3 { font-size: 19px; color: var(--violet); }
-.fp-team p { font-size: 15px; line-height: 1.6; color: var(--text); }
-.fp-chips {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--team-network-color);
-  line-height: 1.8;
-}
-.fp-custom {
-  border: 1px solid var(--violet-500);
-  background: var(--violet-950);
-  border-radius: 14px;
-  padding: 36px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 32px;
-  align-items: center;
-}
-.fp-root h3.fp-custom-title {
-  margin-top: 10px;
-  font-size: 26px;
-  line-height: 1.25;
-  color: #ffffff;
-}
-.fp-custom > div > p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--lavender);
-  margin-top: 12px;
-}
-.fp-custom-steps {
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fp-custom-steps li {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  font-size: 15px;
-  color: var(--white);
-}
-.fp-custom-steps li span {
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--teal-100);
-}
-.fp-example-teams { display: flex; flex-direction: column; gap: 10px; }
-.fp-ex-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--subtle);
-  margin-bottom: 4px;
-}
-.fp-ex {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  background: var(--violet);
-  border: 1px solid var(--violet-700);
-  border-radius: 12px;
-  padding: 14px 16px;
-  font-size: 15px;
-  color: var(--white);
-}
-.fp-ex strong { font-weight: 600; }
-.fp-ex em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--lavender); }
-.fp-ex-add {
-  border-style: dashed;
-  border-color: var(--violet-500);
-  color: var(--teal-100);
-  justify-content: flex-start;
-  background: transparent;
+.vfx button.avail:hover,
+.vfx button.avail:focus-visible {
+  border-color: #2dd4bf;
 }
 
-.fp-hybrid {
-  padding-top: 88px;
-  padding-bottom: 88px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-.fp-hybrid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.fp-mini {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fp-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--teal-50);
-  color: var(--teal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.fp-icon svg { width: 22px; height: 22px; }
-.fp-mini h3 { font-size: 19px; }
-.fp-mini p { font-size: 15px; line-height: 1.6; }
+html.vf-light .vfx .avail { border-color: rgba(15, 23, 42, .14); }
 
-.fp-cta-wrap { padding-bottom: 28px; }
-.fp-cta {
-  background: var(--teal);
-  color: var(--white);
-  border-radius: 14px;
-  padding: 56px 40px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
-  justify-content: space-between;
+/* The route lines only make sense beside the team cards. */
+@media (max-width: 991px) {
+  .vfx .route-map { width: 100%; justify-content: center; }
+  .vfx .route-lines { display: none; }
+  .vfx .route-cards { grid-template-rows: none !important; }
 }
-.fp-cta h2 { font-size: clamp(26px, 3vw, 34px); color: var(--white); }
-.fp-cta p { font-size: 17px; line-height: 1.6; margin-top: 10px; color: var(--teal-50); }
-.fp-cta > div { max-width: 640px; }
-.fp-tm { font-size: 12px; color: var(--muted); padding-bottom: 24px; }
-.fp-root section[id] { scroll-margin-top: 96px; }
 
-@media (min-width: 801px) {
-  .fp-journey li:nth-child(4)::after { display: none; }
-}
-@media (max-width: 900px) {
-  .fp-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 800px) {
-  .fp-journey {
-    grid-auto-flow: row;
-    grid-template-rows: none;
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 640px) {
-  .fp-card, .fp-collab-box { padding: 24px; }
-  .fp-cta { padding: 40px 24px; }
-  .fp-hero-grid { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; }
+@media (prefers-reduced-motion: reduce) {
+  .vfx .ln { animation: none; }
+  .vfx .avail { transition: none; }
 }
 </style>

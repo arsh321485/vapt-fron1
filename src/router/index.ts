@@ -76,9 +76,19 @@ const router = createRouter({
       component: () => import("../views/admin-views/HowVaptfixWorksView.vue"),
     },
     {
+      path: "/experience",
+      name: "experience",
+      component: () => import("../views/admin-views/ExperienceView.vue"),
+    },
+    {
       path: "/our-team",
       name: "our-team",
       component: () => import("../views/admin-views/OurTeamView.vue"),
+    },
+    {
+      path: "/live",
+      name: "live-threats",
+      component: () => import("../views/admin-views/LiveThreatsView.vue"),
     },
     {
       path: "/nvidia-inception",
@@ -581,21 +591,25 @@ const router = createRouter({
       redirect: "/home",
     },
   ],
-  scrollBehavior(to, from, savedPosition) {
-    // Scroll to top for these public confirmation / onboarding pages
-    if (
-      to.path === "/admindashboardonboarding" ||
-      to.path === "/webinarform-thankyou" ||
-      to.path === "/webinarform" ||
-      to.path === "/how-vaptfix-works" ||
-      to.path === "/our-team"
-    ) {
-      return new Promise((resolve) => {
-        setTimeout(() => resolve({ top: 0, left: 0 }), 0);
-      });
+  scrollBehavior(to, from) {
+    // "instant" because Bootstrap sets scroll-behavior: smooth on :root, which
+    // would open the new page midway and then slide up.
+    const top = { top: 0, left: 0, behavior: "instant" as const };
+
+    if (to.path === from.path) {
+      // Clicking the link of the current page goes back to its top. Query and
+      // hash changes (filters, tabs, in-page anchors) keep the position.
+      const sameQuery = JSON.stringify(to.query) === JSON.stringify(from.query);
+      return sameQuery && !to.hash ? top : false;
     }
-    // For other routes, preserve default behavior
-    return false;
+
+    // Links to a section of another page, e.g. /live#CVE-...
+    if (to.hash && document.getElementById(to.hash.slice(1))) {
+      return { el: to.hash, top: 90, behavior: "instant" as const };
+    }
+
+    // Every page opens at the top.
+    return top;
   },
 });
 
@@ -666,7 +680,8 @@ router.beforeEach(async (to, from, next) => {
   const isPublicMarketing =
     to.path === "/" || to.path === "/home" || to.path === "/features" ||
     to.path === "/integrations" || to.path === "/security" || to.path === "/how-vaptfix-works" ||
-    to.path === "/nvidia-inception" || to.path === "/our-team";
+    to.path === "/nvidia-inception" || to.path === "/our-team" || to.path === "/live" ||
+    to.path === "/experience";
 
   // Typed URL / refresh (no previous in-app route). Stay on the last real page.
   // Deep links (Teams / Slack / email) skip this lock and use token auth only.

@@ -17,16 +17,6 @@
 
         <!-- Sign In Options -->
         <div class="signup-options" v-if="!showForm">
-          <button class="signup-option-card" @click="selectUserSignIn">
-            <div class="option-icon user-icon">
-              <i class="bi bi-person-circle"></i>
-            </div>
-            <div class="option-content">
-              <h4 class="option-title">User Sign In</h4>
-              <p class="option-desc">Sign in to access vulnerability reports, track remediation progress, and collaborate seamlessly with your team.</p>
-            </div>
-            <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
-          </button>
           <button class="signup-option-card" @click="selectAdminSignIn">
             <div class="option-icon admin-icon">
               <i class="bi bi-shield-lock-fill"></i>
@@ -37,11 +27,22 @@
             </div>
             <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
           </button>
+          <button class="signup-option-card" @click="selectUserSignIn">
+            <div class="option-icon user-icon">
+              <i class="bi bi-person-circle"></i>
+            </div>
+            <div class="option-content">
+              <h4 class="option-title">User Sign In</h4>
+              <p class="option-desc">Sign in to access vulnerability reports, track remediation progress, and collaborate seamlessly with your team.</p>
+            </div>
+            <i class="bi bi-arrow-right-circle-fill option-arrow"></i>
+          </button>
         </div>
 
         <!-- User Sign In Form -->
         <div v-if="showForm && formType === 'user'" class="form-container">
-          <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signin-logo" width="96" height="31">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo auth-logo-light" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signin-logo auth-logo-dark" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -237,7 +238,8 @@
 
         <!-- Admin Sign In Form -->
         <div v-if="showForm && formType === 'admin'" class="form-container">
-          <img src="@/assets/images/logo-capital.png" alt="VAPTFIX" class="signin-logo" width="96" height="31">
+          <img src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX" class="signin-logo auth-logo-light" width="132" height="30">
+          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX" class="signin-logo auth-logo-dark" width="132" height="30">
           <div class="back-header">
             <button class="back-btn" @click="goBack">
               <i class="bi bi-arrow-left"></i> Back
@@ -445,6 +447,7 @@
 
 <script>
 import { useAuthStore } from '@/stores/authStore';
+import { isDark } from '@/utils/vfTheme';
 import { extractClaimInviteToken, isClaimInviteFlow, readClaimInviteToken, setClaimInviteValid, storeClaimInviteToken, currentClaimInviteToken, ensureClaimInviteCaptured } from '@/utils/claimInvite';
 import { markAdminSetPasswordEmailIfNew, markPostLoginSuccess } from '@/utils/postLoginSuccess';
 import router from '@/router';
@@ -1435,7 +1438,8 @@ export default {
         container.innerHTML = '';
         try {
           this.userRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('User reCAPTCHA render error:', e);
@@ -1456,7 +1460,8 @@ export default {
         container.innerHTML = '';
         try {
           this.userSetPasswordRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('User Set Password reCAPTCHA render error:', e);
@@ -1474,7 +1479,8 @@ export default {
         container.innerHTML = '';
         try {
           this.adminRecaptchaWidgetId = window.grecaptcha.render(container, {
-            sitekey: this.recaptchaSiteKey
+            sitekey: this.recaptchaSiteKey,
+            theme: isDark() ? 'dark' : 'light'
           });
         } catch (e) {
           console.error('Admin reCAPTCHA render error:', e);
@@ -1862,6 +1868,10 @@ export default {
   justify-content: flex-end;
   padding-top: 68px;
   padding-right: 24px;
+  padding-bottom: 24px;
+  /* The sign-in forms can be taller than the screen. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 9999;
   animation: fadeIn 0.15s ease;
 }
@@ -2001,7 +2011,7 @@ export default {
 
 .signin-logo {
   display: block;
-  width: 96px;
+  width: 132px;
   height: auto;
   margin: 0 auto 8px;
   background: transparent;

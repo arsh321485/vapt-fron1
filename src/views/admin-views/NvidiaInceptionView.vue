@@ -1,318 +1,153 @@
 <template>
-  <div class="nv-root">
+  <div>
     <Header ref="pageHeader" />
 
-    <section class="nv-hero">
-      <div class="nv-container nv-hero-inner">
-        <h1><span class="nv-hero-line"><span class="nv-hero-accent">NVIDIA</span> Inception Program</span><span class="nv-hero-accent">Member</span></h1>
-        <p class="nv-hero-sub">
-          VAPTFIX is a member of the NVIDIA Inception program, which helps startups move faster with
-          technology, expert guidance, and a network around AI. For VAPTFIX, that work is finding
-          vulnerabilities, assigning them to the right team, and getting them fixed.
-        </p>
-      </div>
-    </section>
-
-    <section class="nv-section">
-      <div class="nv-container nv-split">
-        <div>
-          <p class="nv-label">About the programme</p>
-          <h2>What is NVIDIA Inception?</h2>
-          <p class="nv-lead">
-            NVIDIA Inception is a program for startups working in AI and data. Members can get access
-            to technology, training, co-marketing, and introductions to investors and industry teams.
-            Preferred pricing on NVIDIA hardware and software, and support taking a product from early
-            build to production, are part of why members join.
-          </p>
+    <main class="vfx" style="position: relative; isolation: isolate">
+      <PageRain />
+      <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
+        <div class="scan">
         </div>
-        <div>
-          <p class="nv-label">Programme benefits</p>
-          <ul class="nv-benefits">
-            <li>Access to NVIDIA DGX Cloud credits</li>
-            <li>Technical guidance from NVIDIA engineers</li>
-            <li>Co-marketing and brand exposure</li>
-            <li>Venture capital introductions</li>
-            <li>Preferred pricing on GPU hardware</li>
-            <li>Access to the NVIDIA AI Enterprise suite</li>
+        <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 84px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+          <div class="up" style="flex: 1 1 540px; min-width: 0">
+            <router-link to="/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #B9B3D1">← Back to home</router-link>
+            <h1 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(42px, 5.4vw, 70px); line-height: 1.05; letter-spacing: -.03em; color: #FFFFFF"><span style="color: #9BD34A">NVIDIA</span> Inception Program Member</h1>
+            <p style="margin: 22px 0 0; max-width: 660px; font-size: 18px; line-height: 1.65; color: #B9B3D1">VAPTFIX is a member of the NVIDIA Inception program, which helps startups move faster with technology, expert guidance, and a network around AI. For VAPTFIX, that work is finding vulnerabilities, assigning them to the right team, and getting them fixed.</p>
+          </div>
+          <div class="dz g" style="position: relative; flex: 1 1 380px; min-width: 0; height: 340px; overflow: hidden; border-radius: 24px; border: 1px solid rgba(118,185,0,.4); background-color: #0A0618; box-shadow: 0 0 60px rgba(118,185,0,.12); display: flex; align-items: center; justify-content: center">
+            <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+              <g fill="none" stroke="#76B900">
+                <circle cx="240" cy="170" r="150" stroke-opacity=".35" />
+                <circle cx="240" cy="170" r="205" stroke-opacity=".22" />
+                <circle cx="240" cy="170" r="260" stroke-opacity=".12" />
+              </g>
+              <circle class="pl" cx="134" cy="64" r="5" fill="#76B900" />
+              <circle class="pl" cx="385" cy="315" r="5" fill="#2DD4BF" style="animation-delay: .5s" />
+              <circle class="pl" cx="390" cy="170" r="4" fill="#9BD34A" style="animation-delay: 1s" /></svg>
+            <div style="position: relative; width: min(78%, 320px); box-sizing: border-box; padding: 18px; border-radius: 18px; background: #FFFFFF">
+              <img :src="badge" alt="NVIDIA Inception Program badge" style="display: block; width: 100%; height: auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+        <div style="flex: 1 1 480px; min-width: 0">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">
+            // ABOUT THE PROGRAM
+          </div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">What is NVIDIA Inception?</h2>
+          <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #B9B3D1">NVIDIA Inception is a program for startups working in AI and data. Members can get access to technology, training, co-marketing, and introductions to investors and industry teams. Preferred pricing on NVIDIA hardware and software, and support taking a product from early build to production, are part of why members join.</p>
+        </div>
+        <div class="lc" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; border: 1px solid rgba(45,212,191,.22); background: #0E0920; border-radius: 20px; padding: 28px 30px 14px">
+          <h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.3; color: #FFFFFF">Program benefits</h3>
+          <ul style="margin: 0; padding: 0; list-style: none">
+            <li v-for="(benefit, index) in benefits" :key="benefit" :style="index ? { borderTop: '1px solid rgba(255,255,255,.08)' } : null" style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; font-size: 16px; font-weight: 500; line-height: 1.45; color: #E9E5F5">
+              <svg class="si" width="18" height="18" viewBox="0 0 16 16" style="flex: none; margin-top: 2px" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>{{ benefit }}</span>
+            </li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="nv-section nv-section-alt">
-      <div class="nv-container">
-        <p class="nv-label">AI in vulnerability operations</p>
-        <h2>How VAPTFIX uses AI</h2>
-        <p class="nv-lead">
-          A vulnerability program is full of repeated classification, assignment, and follow-up.
-          VAPTFIX uses that work to keep findings moving from the report into a fix.
-        </p>
-        <div class="nv-cards">
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-funnel"></i></span>
-            <h3>Finding classification</h3>
-            <p>Findings are grouped by severity and by the team that should own the fix: Network Security, Patch Management, Configuration Management, or Architectural Flaws.</p>
-          </article>
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-wrench-adjustable"></i></span>
-            <h3>Remediation guidance</h3>
-            <p>Each open item can carry automation-script steps or a manual fix path, so the assigned team knows how to remediate it.</p>
-          </article>
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-calendar-event"></i></span>
-            <h3>Deadline tracking</h3>
-            <p>The calendar shows each finding’s due date, any extension, and the teams that still own the item.</p>
-          </article>
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
-            <h3>Shared team ownership</h3>
-            <p>A vulnerability can belong to more than one team. VAPTFIX keeps every owning team on the finding instead of hiding all but the first.</p>
-          </article>
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-file-earmark-arrow-up"></i></span>
-            <h3>Report intake</h3>
-            <p>Uploaded assessment results become a register of assets, findings, and status, so the team works from one list instead of a static report.</p>
-          </article>
-          <article class="nv-card">
-            <span class="nv-card-icon" aria-hidden="true"><i class="bi bi-flag"></i></span>
-            <h3>Exception review</h3>
-            <p>Support requests and exceptions stay attached to the finding and the teams that own it, so a delay is visible before the deadline passes.</p>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 104px 24px 0">
+        <div style="max-width: 760px">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">
+            // AI IN VULNERABILITY OPERATIONS
+          </div>
+          <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">How VAPTFIX uses AI</h2>
+          <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; color: #B9B3D1">A vulnerability program is full of repeated classification, assignment, and follow-up. VAPTFIX uses that work to keep findings moving from the report into a fix.</p>
+        </div>
+        <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
+          <article v-for="card in cards" :key="card.title" class="lc lift" style="border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <svg class="si" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="card.icon" /></svg>
+            <h3 style="margin: 18px 0 8px; font-size: 19px; line-height: 1.3; color: #FFFFFF">{{ card.title }}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #B9B3D1">{{ card.text }}</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="nv-section">
-      <div class="nv-container">
-        <div class="nv-legal">
-          <h2>Trademark and brand usage</h2>
-          <p>
-            NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of
-            NVIDIA Corporation in the United States and other countries. The NVIDIA Inception programme
-            badge is used in line with
-            <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">NVIDIA’s brand guidelines</a>.
-          </p>
-          <p>
-            VAPTFIX’s membership in NVIDIA Inception does not constitute an endorsement by NVIDIA of any products or services.
-          </p>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 96px 24px 0">
+        <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 68px clamp(24px, 4vw, 48px); background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+          <div class="g" style="position: absolute; inset: 0; opacity: .7">
+          </div>
+          <div style="position: relative">
+            <h2 style="margin: 0 auto; max-width: 820px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Vulnerability remediation, <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.5)">in one place.</span></h2>
+            <p style="margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DDF2">See how VAPTFIX turns assessment findings into assigned work, deadlines, and fixes.</p>
+            <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+              <button type="button" class="nb vf-btn" @click="$refs.pageHeader.openAdminSignUpModal()" style="display: inline-block; background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px">Get Started</button>
+              <router-link to="/how-vaptfix-works" style="display: inline-block; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 12px">How VAPTFIX Works</router-link>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="nv-cta">
-      <div class="nv-container">
-        <h2>Vulnerability remediation, in one place.</h2>
-        <p>See how VAPTFIX turns assessment findings into assigned work, deadlines, and fixes.</p>
-        <div class="nv-cta-actions">
-          <button type="button" class="nv-btn nv-btn-primary" @click="openGetStarted">Get Started</button>
-          <router-link class="nv-btn nv-btn-ghost" to="/how-vaptfix-works">How VAPTFIX works</router-link>
+      </section>
+      <section style="max-width: 1260px; margin: 0 auto; padding: 56px 24px 80px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3; color: #FFFFFF">Trademark and brand usage</h2>
+        <div style="max-width: 900px">
+          <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #B9B3D1">NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the United States and other countries. The NVIDIA Inception program badge is used in line with <a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" style="color: #5EEAD4; text-decoration: underline; text-underline-offset: 3px">NVIDIA’s brand guidelines</a>.</p>
+          <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #B9B3D1">VAPTFIX’s membership in NVIDIA Inception does not constitute an endorsement by NVIDIA of any products or services.</p>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
+import PageRain from '@/components/marketing/PageRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
+import badge from '@/assets/images/nvidia-inception-badge.png';
+import '@/assets/vfx.css';
 
 export default {
   name: 'NvidiaInceptionView',
-  components: { Header, Footer },
-  methods: {
-    openGetStarted() {
-      this.$refs.pageHeader?.openAdminSignUpModal();
-    },
+  components: { Header, Footer, PageRain, ThreatRadar },
+  data() {
+    return {
+      badge,
+      benefits: [
+        'Access to NVIDIA DGX Cloud credits',
+        'Technical guidance from NVIDIA engineers',
+        'Co-marketing and brand exposure',
+        'Venture capital introductions',
+        'Preferred pricing on GPU hardware',
+        'Access to the NVIDIA AI Enterprise suite',
+      ],
+      cards: [
+        {
+          title: 'Report intake',
+          text: 'Uploaded assessment results become a register of assets, findings, and status, so the team works from one list instead of a static report.',
+          icon: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 18v-6M9.500 14.500 12 12l2.500 2.500',
+        },
+        {
+          title: 'Finding classification',
+          text: 'Findings are grouped by severity and by the team that should own the fix: Network Security, Patch Management, Configuration Management, or Architectural Flaws.',
+          icon: 'M3 5h18l-7 8v6l-4 2v-8z',
+        },
+        {
+          title: 'Shared team ownership',
+          text: 'A vulnerability can belong to more than one team. VAPTFIX keeps every owning team on the finding instead of hiding all but the first.',
+          icon: 'M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.200a6.500 6.500 0 0 1 3 5.800',
+        },
+        {
+          title: 'Remediation guidance',
+          text: 'Each open item can carry automation-script steps or a manual fix path, so the assigned team knows how to remediate it.',
+          icon: 'M14.5 6.5a4.5 4.5 0 0 1 5.6-1.2l-3 3 .8 2.1 2.1.8 1.6-1.6a4.5 4.5 0 0 1-6.200 4.700L8.500 21.200a2.100 2.100 0 0 1-3-3l7-7a4.500 4.500 0 0 1 2-4.700z',
+        },
+        {
+          title: 'Deadline tracking',
+          text: 'The calendar shows each finding’s due date, any extension, and the teams that still own the item.',
+          icon: 'M5.5 5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13a2.5 2.5 0 0 1-2.5-2.5v-11a2.5 2.5 0 0 1 2.5-2.5zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4',
+        },
+        {
+          title: 'Exception review',
+          text: 'Support requests and exceptions stay attached to the finding and the teams that own it, so a delay is visible before the deadline passes.',
+          icon: 'M5 21V4M5 4h13l-2.500 4.500L18 13H5',
+        },
+      ],
+    };
+  },
+  mounted() {
+    window.scrollTo(0, 0);
   },
 };
 </script>
-
-<style scoped>
-.nv-root {
-  font-family: Inter, sans-serif;
-  background: #f8f9fc;
-  color: #1e293b;
-  min-height: 100vh;
-}
-.nv-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-.nv-hero {
-  background: linear-gradient(135deg, #241447 0%, #0f696e 100%);
-  padding: 108px 0 72px;
-}
-.nv-hero-inner { max-width: 760px; }
-.nv-hero h1 {
-  display: flex;
-  flex-direction: column;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 0 16px;
-  font-size: clamp(32px, 5vw, 52px);
-  line-height: 1.12;
-  font-weight: 800;
-  color: #fff;
-}
-.nv-hero h1 > span:last-child {
-  text-align: center;
-}
-.nv-hero-accent {
-  color: #5eead4;
-}
-.nv-hero-sub {
-  margin: 0;
-  max-width: 680px;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
-}
-.nv-section { background: #fff; padding: 72px 0; }
-.nv-section-alt { background: #f8f9fc; }
-.nv-split {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 36px;
-  align-items: start;
-}
-.nv-label {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0f696e;
-}
-.nv-section h2,
-.nv-legal h2 {
-  margin: 0 0 12px;
-  font-size: clamp(26px, 3vw, 36px);
-  line-height: 1.2;
-  font-weight: 800;
-  color: #241447;
-}
-.nv-lead {
-  margin: 0;
-  max-width: 720px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #475569;
-}
-.nv-benefits {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-.nv-benefits li {
-  padding: 12px 14px;
-  background: #fff;
-  border: 1px solid #e7e3f0;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #241447;
-}
-.nv-benefits li::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 50%;
-  background: #0f696e;
-}
-.nv-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 28px;
-}
-.nv-card {
-  background: #fff;
-  border: 1px solid #e7e3f0;
-  border-radius: 16px;
-  padding: 22px 20px 24px;
-}
-.nv-card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin-bottom: 12px;
-  border-radius: 10px;
-  background: #ecfeff;
-  color: #0f696e;
-  font-size: 18px;
-}
-.nv-card h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
-  color: #241447;
-}
-.nv-card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #475569;
-}
-.nv-legal {
-  padding: 22px 22px 8px;
-  border: 1px solid #e7e3f0;
-  border-radius: 16px;
-  background: #fff;
-}
-.nv-legal h2 { font-size: 22px; }
-.nv-legal p { font-size: 14px; line-height: 1.7; color: #475569; }
-.nv-legal a { color: #0f696e; font-weight: 700; }
-.nv-cta {
-  background: #241447;
-  color: #fff;
-  padding: 64px 0;
-  text-align: center;
-}
-.nv-cta h2 {
-  margin: 0 0 10px;
-  color: #fff;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 800;
-}
-.nv-cta p {
-  margin: 0 auto 22px;
-  max-width: 560px;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.6;
-}
-.nv-cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.nv-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  cursor: pointer;
-  font-family: inherit;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-}
-.nv-btn-primary { background: #0f696e; color: #fff; }
-.nv-btn-primary:hover { background: #0c5559; }
-.nv-btn-ghost {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-.nv-btn-ghost:hover { border-color: #fff; }
-@media (max-width: 800px) {
-  .nv-split, .nv-cards { grid-template-columns: 1fr; }
-  .nv-hero { padding-top: 96px; }
-}
-</style>

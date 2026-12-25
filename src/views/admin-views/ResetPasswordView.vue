@@ -6,7 +6,7 @@
         <div class="col-12 form-section">
           <!-- LOGO -->
           <div class="logo-wrapper">
-            <img src="@/assets/images/vaptfix_white.png" height="28" alt="VAPTFIX">
+            <img src="@/assets/images/vaptfix-ai-logo.svg" height="28" alt="VAPTFIX">
           </div>
 
           <div class="form-area text-white">

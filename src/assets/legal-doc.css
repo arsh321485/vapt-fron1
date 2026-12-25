@@ -1,0 +1,99 @@
+/*
+ * Privacy, Terms, Support, DPA and Sub-processors (LegalPage.vue, LegalDocument.vue,
+ * LegalCards.vue). The --vf... variables come from vfx-theme.css and exist in the light
+ * theme only, so the fallback in each var() is the dark colour.
+ */
+.lgl-hero { position: relative; overflow: hidden; border-bottom: 1px solid rgba(45, 212, 191, .12); }
+.lgl-hero-inner { position: relative; max-width: 1260px; margin: 0 auto; padding: 70px 24px 42px; }
+.lgl-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .1em; color: var(--vf2dd4bf, #2DD4BF); }
+.vfx .lgl-hero h1 { margin: 14px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(42px, 5.4vw, 70px); line-height: 1.05; letter-spacing: -.03em; color: var(--vfffffff, #FFFFFF); overflow-wrap: break-word; }
+.lgl-glow { color: var(--vf2dd4bf, #2DD4BF); text-shadow: 0 0 30px rgba(45, 212, 191, .45); }
+.lgl-lead { margin: 20px 0 0; max-width: 720px; font-size: 18px; line-height: 1.65; color: var(--vfb9b3d1, #B9B3D1); }
+.lgl-chips { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.lgl-chips span { border: 1px solid var(--vfbd, rgba(255, 255, 255, .12)); border-radius: 8px; padding: 7px 11px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--vfb9b3d1, #B9B3D1); }
+.lgl-pills { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.vfx .lgl-pill { border: 1px solid var(--vfbd, rgba(255, 255, 255, .16)); background: var(--vfw03, rgba(255, 255, 255, .03)); color: var(--vfb9b3d1, #B9B3D1); font-size: 14px; font-weight: 600; padding: 11px 16px; border-radius: 999px; }
+.vfx .lgl-pill:hover { border-color: #2DD4BF; }
+.vfx .lgl-pill[aria-current] { border-color: #2DD4BF; background: rgba(45, 212, 191, .12); color: var(--vfffffff, #FFFFFF); }
+/* Support and Sub-processors have a roomier header than the three long documents. */
+.lgl-hero.is-roomy .lgl-hero-inner { padding: 78px 24px 46px; }
+.lgl-hero.is-roomy .lgl-eyebrow { letter-spacing: .14em; }
+.lgl-hero.is-roomy .lgl-pills { margin-top: 34px; }
+
+/* ── Topic list and document ── */
+.lgl-body { max-width: 1260px; margin: 0 auto; padding: 44px 24px 90px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px; }
+.vfx .lgl-body[id] { scroll-margin-top: 80px; }
+.lgl-side { flex: 1 1 260px; max-width: 320px; }
+.lgl-side-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; color: var(--vf8e88a8, #8E88A8); margin: 0 0 10px 14px; }
+.lgl-topics { display: flex; flex-direction: column; gap: 3px; }
+.lgl-group { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: var(--vf8e88a8, #8E88A8); margin: 16px 0 6px 14px; }
+.vfx .lgl-topic { cursor: pointer; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--vfe9e5f5, #E9E5F5); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.vfx .lgl-topic:hover { background: var(--vfw03, rgba(255, 255, 255, .03)); }
+.vfx .lgl-topic.is-on { border-color: #2DD4BF; background: rgba(45, 212, 191, .12); }
+
+.lgl-doc { flex: 999 1 560px; min-width: 0; border: 1px solid rgba(45, 212, 191, .22); background: #0E0920; border-radius: 22px; padding: 34px clamp(20px, 3.4vw, 40px); }
+.lgl-no { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--vf5eead4, #5EEAD4); }
+.vfx .lgl-doc h2 { margin: 8px 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -.02em; color: var(--vfffffff, #FFFFFF); }
+.vfx .lgl-doc h3 { margin: 26px 0 10px; font-size: 18px; line-height: 1.35; color: var(--vfffffff, #FFFFFF); }
+.vfx :is(.lgl-doc, .lgl-card) p { margin: 0 0 14px; font-size: 16px; line-height: 1.75; color: var(--vfc9c3de, #C9C3DE); overflow-wrap: anywhere; }
+.vfx .lgl-doc ul { margin: 0 0 16px; padding: 0 0 0 20px; list-style: disc; }
+.vfx .lgl-doc li { margin: 0 0 9px; font-size: 16px; line-height: 1.65; color: var(--vfc9c3de, #C9C3DE); }
+.vfx .lgl-doc li::marker { color: var(--vf2dd4bf, #2DD4BF); }
+.vfx .lgl-doc strong { color: var(--vfffffff, #FFFFFF); font-weight: 600; }
+.vfx :is(.lgl-doc, .lgl-card) :is(p, li, td) a { color: var(--vf5eead4, #5EEAD4); text-decoration: underline; text-underline-offset: 3px; }
+
+.lgl-note { margin: 0 0 18px; border: 1px solid rgba(45, 212, 191, .35); background: rgba(45, 212, 191, .06); border-radius: 14px; padding: 18px 20px 6px; }
+.lgl-note.is-warn { border-color: rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .07); }
+
+.lgl-bases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.lgl-basis { border: 1px solid var(--vfbd, rgba(255, 255, 255, .12)); background: var(--vfw03, rgba(255, 255, 255, .03)); border-radius: 14px; padding: 16px; }
+.lgl-basis-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--vf5eead4, #5EEAD4); }
+.lgl-basis-name { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--vfffffff, #FFFFFF); }
+.lgl-basis-text { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--vfc9c3de, #C9C3DE); }
+
+.lgl-table { overflow-x: auto; margin: 4px 0 18px; border: 1px solid var(--vfbd, rgba(255, 255, 255, .1)); border-radius: 14px; }
+.lgl-table:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+.lgl-table table { width: 100%; min-width: 600px; border-collapse: collapse; }
+.vfx .lgl-table th { text-align: left; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--vf5eead4, #5EEAD4); background: rgba(45, 212, 191, .07); border-bottom: 1px solid rgba(45, 212, 191, .25); }
+.vfx .lgl-table td { vertical-align: top; padding: 13px 14px; font-size: 14.5px; line-height: 1.55; color: var(--vfc9c3de, #C9C3DE); border-bottom: 1px solid var(--vfbd, rgba(255, 255, 255, .08)); }
+.lgl-table.is-sub { margin-bottom: 16px; }
+.lgl-table.is-sub table { min-width: 620px; }
+.vfx .lgl-table.is-sub th { letter-spacing: .06em; }
+.vfx .lgl-table.is-sub td { font-size: 15px; }
+.vfx .lgl-table.is-sub td:first-child { color: var(--vfffffff, #FFFFFF); font-weight: 600; }
+
+.lgl-pager { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--vfbd, rgba(255, 255, 255, .14)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.vfx .lgl-pager button { cursor: pointer; border: 1px solid var(--vfbd, rgba(255, 255, 255, .14)); background: transparent; text-align: left; border-radius: 12px; padding: 12px 16px; color: var(--vfffffff, #FFFFFF); font-size: 14px; line-height: normal; }
+.vfx .lgl-pager button:hover { border-color: #2DD4BF; }
+.vfx .lgl-pager button.is-next { margin-left: auto; border-color: rgba(45, 212, 191, .4); background: rgba(45, 212, 191, .06); text-align: right; }
+.lgl-pager span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--vf8e88a8, #8E88A8); }
+.lgl-pager .is-next span { color: var(--vf5eead4, #5EEAD4); }
+
+/* ── Numbered cards (Support questions, Sub-processors) ── */
+.lgl-body.is-cards { padding-top: 56px; gap: 34px; }
+.is-cards .lgl-side-title { margin-left: 12px; }
+.lgl-links { display: flex; flex-direction: column; gap: 2px; }
+.vfx .lgl-link { display: flex; gap: 12px; padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.4; color: var(--vfc9c3de, #C9C3DE); }
+.vfx .lgl-link:hover { background: var(--vfw03, rgba(255, 255, 255, .03)); }
+.lgl-links span { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; line-height: 1.65; color: var(--vf5eead4, #5EEAD4); }
+.lgl-cards { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.vfx .lgl-card { scroll-margin-top: 96px; border: 1px solid rgba(45, 212, 191, .2); background: #0E0920; border-radius: 18px; padding: 28px clamp(20px, 3vw, 34px) 18px; }
+.lgl-card .lgl-no { letter-spacing: normal; }
+.vfx .lgl-card h2 { margin: 8px 0 14px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.25; letter-spacing: -.01em; color: var(--vfffffff, #FFFFFF); }
+
+/* ── Support channels ── */
+.lgl-channels { max-width: 1260px; margin: 0 auto; padding: 56px 24px 0; }
+.lgl-channel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.lgl-channel { display: flex; flex-direction: column; border: 1px solid rgba(45, 212, 191, .22); background: #0E0920; border-radius: 18px; padding: 24px; }
+.lgl-channel-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: var(--vf5eead4, #5EEAD4); }
+.vfx .lgl-channel h2 { margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25; color: var(--vfffffff, #FFFFFF); }
+.lgl-channel p { margin: 10px 0 18px; font-size: 15px; line-height: 1.65; color: var(--vfb9b3d1, #B9B3D1); }
+.vfx .lgl-channel a { margin-top: auto; font-weight: 600; font-size: 15px; color: var(--vf2dd4bf, #2DD4BF); }
+
+/* The side list only sticks while it is beside the cards; stacked, it would cover them. */
+@media (min-width: 960px) {
+  .is-cards .lgl-side { position: sticky; top: 96px; }
+}
+@media (max-width: 959.98px) {
+  .lgl-side { max-width: none; }
+}
