@@ -5,15 +5,14 @@
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 80px 24px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
           <div class="up" style="flex: 1 1 560px; min-width: 0">
             <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>TRUST CENTER · 14 TOPICS</div>
             <h1 style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 5.6vw, 74px); line-height: 1.03; letter-spacing: -.03em; color: #FFFFFF">Knowledge <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">Base</span></h1>
             <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 600px">How VAPTFIX works, how it protects your data, and how it aligns with the frameworks your auditors ask about.</p>
-            <div style="margin-top: 26px; display: flex; align-items: center; gap: 10px; max-width: 560px; border: 1px solid rgba(45,212,191,.45); background: rgba(7,4,15,.8); border-radius: 14px; padding: 6px 6px 6px 16px; box-shadow: 0 0 30px rgba(45,212,191,.12)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" aria-hidden="true">
+            <div class="lc" style="margin-top: 26px; display: flex; align-items: center; gap: 10px; max-width: 560px; border: 1px solid rgba(45,212,191,.45); background: rgba(7,4,15,.8); border-radius: 14px; padding: 6px 6px 6px 16px; box-shadow: 0 0 30px rgba(45,212,191,.12)">
+              <svg class="si" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20l-4-4" />
               </svg>
@@ -31,9 +30,9 @@
           </div>
           <div class="up" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
             <div class="vf-art" style="position: relative; width: 380px; height: 360px; --vf-art-zoom: 0.8">
-              <div class="fan1" style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(-6deg); z-index: 1; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%"></div>
-              <div class="fan3" style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(6deg); z-index: 2; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%"></div>
-              <div style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(0deg); z-index: 3; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%">
+              <div class="lc fan1" style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(-6deg); z-index: 1; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%"></div>
+              <div class="lc fan3" style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(6deg); z-index: 2; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%"></div>
+              <div class="lc" style="position: absolute; left: 80px; top: 40px; width: 220px; height: 280px; border-radius: 14px; border: 1px solid rgba(45,212,191,.4); background: #0E0920; box-shadow: 0 20px 60px rgba(0,0,0,.5); transform: rotate(0deg); z-index: 3; padding: 20px; box-sizing: border-box; transform-origin: 50% 100%">
                 <div style="display: flex; align-items: center; gap: 8px">
                   <img :src="markIcon" alt="" style="width: 26px; height: 26px" />
                   <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">SECURITY WHITEPAPER</span>
@@ -64,11 +63,11 @@
           </nav>
           <div style="margin-top: 18px; border: 1px dashed rgba(45,212,191,.4); border-radius: 14px; padding: 16px; font-size: 13px; line-height: 1.55; color: #B9B3D1">Need something that isn't covered here? <router-link to="/support" style="font-weight: 600">Contact support →</router-link></div>
         </aside>
-        <article ref="article" style="flex: 999 1 560px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.25); background: #0B0718; border-radius: 22px; overflow: hidden">
+        <article class="lc" ref="article" style="flex: 999 1 560px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.25); background: #0B0718; border-radius: 22px; overflow: hidden">
           <div style="height: 3px; background: rgba(255,255,255,.06)">
             <div :key="`bar-${a.n}`" class="cyc" style="height: 3px; width: 100%; background: linear-gradient(90deg,#2DD4BF,#7B83EB); animation-duration: 3s; animation-iteration-count: 1"></div>
           </div>
-          <div class="g" style="position: relative; overflow: hidden; padding: 34px 38px 28px; border-bottom: 1px solid rgba(45,212,191,.15); background-color: #0E0920">
+          <div class="lc2 g" style="position: relative; overflow: hidden; padding: 34px 38px 28px; border-bottom: 1px solid rgba(45,212,191,.15); background-color: #0E0920">
             <div class="scan"></div>
             <div style="position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #07040F; background: #2DD4BF; padding: 4px 9px; border-radius: 6px">{{ a.n }}</span>
@@ -82,12 +81,12 @@
             <template v-for="(b, bIndex) in a.blocks" :key="bIndex">
               <h3 v-if="b.isH" style="margin: 28px 0 10px; display: flex; align-items: center; gap: 10px; font-size: 20px; color: #FFFFFF"><span style="width: 8px; height: 8px; border-radius: 2px; background: #2DD4BF; box-shadow: 0 0 10px #2DD4BF"></span>{{ b.x }}</h3>
               <p v-if="b.isP" style="margin: 0 0 12px; font-size: 15px; line-height: 1.75; color: #C9C3DE">{{ b.x }}</p>
-              <div v-if="b.isLi" style="display: flex; gap: 12px; padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: rgba(14,9,32,.7)">
+              <div class="lc2" v-if="b.isLi" style="display: flex; gap: 12px; padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: rgba(14,9,32,.7)">
                 <TickIcon :size="18" />
                 <div style="font-size: 15px; line-height: 1.6; color: #C9C3DE"><b style="color: #FFFFFF">{{ b.k }}</b>{{ b.sep }}{{ b.x }}</div>
               </div>
               <div v-if="b.isStep" style="display: flex; gap: 14px; padding: 12px 0">
-                <span class="lit" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 12px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700" :style="{ animationDelay: b.delay }">{{ b.no }}</span>
+                <span class="lc2 lit" style="flex: none; width: 40px; height: 40px; box-sizing: border-box; border-radius: 12px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700" :style="{ animationDelay: b.delay }">{{ b.no }}</span>
                 <div style="font-size: 15px; line-height: 1.6; color: #C9C3DE"><b style="color: #FFFFFF">{{ b.k }}</b> — {{ b.x }}</div>
               </div>
               <div v-if="b.isTbl" style="overflow-x: auto; margin: 6px 0 14px">
@@ -113,15 +112,15 @@
         </article>
       </section>
       <section style="max-width: 1260px; margin: 0 auto; padding: 0 24px 96px">
-        <div style="position: relative; overflow: hidden; border-radius: 28px; padding: 60px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+        <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 60px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
           <div class="g" style="position: absolute; inset: 0; opacity: .7"></div>
           <div class="scan"></div>
           <div style="position: relative">
             <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); background: rgba(7,4,15,.5); padding: 8px 14px; border-radius: 8px">$ vaptfix security-review --request<span class="cur" style="display: inline-block; width: 8px; height: 15px; background: #2DD4BF"></span></div>
             <h2 style="margin: 20px auto 0; max-width: 760px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Running a vendor security review? <span style="color: #2DD4BF">We'll help.</span></h2>
-            <p style="margin: 14px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #E2DDF2">Talk to our security specialists about your questionnaire, or book a guided walkthrough of the platform.</p>
+            <p style="margin: 14px auto 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #E2DDF2">Talk to our security specialists about your questionnaire, or try the platform yourself as an Admin or a User.</p>
             <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-              <a :href="demoUrl" target="_blank" rel="noopener" class="nb" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 12px">Book a Demo →</a>
+              <router-link to="/experience#admin" class="nb" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 12px">Experience VAPTFIX →</router-link>
               <router-link to="/support" style="border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px 30px; border-radius: 12px">Contact support</router-link>
             </div>
           </div>
@@ -130,13 +129,14 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import TickIcon from '@/components/marketing/TickIcon.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import TOPICS from '@/data/marketing/knowledgeBaseTopics.json';
@@ -168,10 +168,9 @@ const SEARCH_INDEX = TOPICS.map((topic) => {
 
 export default {
   name: 'KnowledgeBaseView',
-  components: { PageRain, Header, Footer, MatrixRain, TickIcon },
+  components: { ThreatRadar, PageRain, Header, Footer, TickIcon },
   data() {
     return {
-      demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',
       markIcon,
       current: 0,
       query: '',

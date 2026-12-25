@@ -15,7 +15,7 @@
         </p>
       </div>
       <div class="xw-pickers">
-        <div class="xw-tabs" role="tablist" aria-label="Choose where you work" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
+        <div class="lc2 xw-tabs" role="tablist" aria-label="Choose where you work" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
           <button
             v-for="p in platforms"
             :key="p.id"
@@ -29,7 +29,7 @@
             <img :src="p.img" alt="" style="width: 20px; height: 20px; border-radius: 5px; background: #FFFFFF; padding: 2px; box-sizing: border-box" />{{ p.label }}
           </button>
         </div>
-        <div class="xw-tabs" role="tablist" aria-label="Choose a role" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
+        <div class="lc2 xw-tabs" role="tablist" aria-label="Choose a role" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: #07040F">
           <button
             v-for="r in roles"
             :key="r.id"
@@ -44,7 +44,7 @@
           </button>
         </div>
         <button v-if="closable" type="button" class="xw-close" aria-label="Close" style="cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 10px; border: 0; background: rgba(255,255,255,.08); color: #FFFFFF; display: flex; align-items: center; justify-content: center" @click="$emit('close')">
-          <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          <svg class="si" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
         </button>
       </div>
     </div>
@@ -56,7 +56,7 @@
         <div style="display: flex"><FixySay :font-size="17" say-class="say0">{{ roleData.intro[platform] }}</FixySay></div>
         <div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #8E88A8">THE STORY IN {{ stories.length }} CHAPTERS</div>
         <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
-          <div v-for="c in chapters" :key="c.n" class="tb" style="display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: #0E0920" :style="{ animationDelay: c.d }">
+          <div v-for="c in chapters" :key="c.n" class="lc2 tb" style="display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: #0E0920" :style="{ animationDelay: c.d }">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2DD4BF">{{ c.n }}</span>
             <span style="font-size: 14px; color: #E9E5F5">{{ c.t }}</span>
           </div>
@@ -99,7 +99,7 @@
           <FixyBot :mood="step.mood || 'point'" :width="78" :say-class="sayClass" />
           <FixySay :key="talk" :say-class="sayClass">{{ step.say }}</FixySay>
         </div>
-        <div style="margin-top: 16px; border: 1px solid rgba(45,212,191,.3); border-radius: 16px; overflow: hidden; background: #0A0618">
+        <div class="dz" style="margin-top: 16px; border: 1px solid rgba(45,212,191,.3); border-radius: 16px; overflow: hidden; background: #0A0618">
           <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); background: #0E0920">
             <span style="width: 10px; height: 10px; border-radius: 50%; background: #EF4444"></span>
             <span style="width: 10px; height: 10px; border-radius: 50%; background: #FBBF24"></span>

@@ -1868,6 +1868,10 @@ export default {
   justify-content: flex-end;
   padding-top: 68px;
   padding-right: 24px;
+  padding-bottom: 24px;
+  /* The sign-in forms can be taller than the screen. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 9999;
   animation: fadeIn 0.15s ease;
 }

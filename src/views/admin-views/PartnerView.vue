@@ -5,7 +5,6 @@
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 84px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
           <div class="up" style="flex: 1 1 540px; min-width: 0">
@@ -19,7 +18,7 @@
           </div>
           <div class="up" style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
             <div class="vf-art" style="position: relative; width: 480px; height: 380px; --vf-art-zoom: 0.65">
-              <svg width="480" height="380" viewBox="0 0 480 380" style="position: absolute; inset: 0" aria-hidden="true">
+              <svg class="si" width="480" height="380" viewBox="0 0 480 380" style="position: absolute; inset: 0" aria-hidden="true">
                 <line class="flow" x1="240" y1="190" x2="60" y2="70" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
                 <line class="flow" x1="240" y1="190" x2="390" y2="60" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
                 <line class="flow" x1="240" y1="190" x2="430" y2="250" stroke="rgba(45,212,191,.45)" stroke-width="1.5" />
@@ -35,16 +34,16 @@
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M40 260 L240 190'); animation-delay: 2.0s"></span>
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M150 170 L240 190'); animation-delay: 2.5s"></span>
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 10px #2DD4BF; offset-path: path('M330 160 L240 190'); animation-delay: 3.0s"></span>
-              <span class="lit" style="position: absolute; left: 43px; top: 53px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.0s">P1</span>
-              <span class="lit" style="position: absolute; left: 373px; top: 43px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.4s">P2</span>
-              <span class="lit" style="position: absolute; left: 413px; top: 233px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.8s">P3</span>
-              <span class="lit" style="position: absolute; left: 233px; top: 313px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.2000000000000002s">P4</span>
-              <span class="lit" style="position: absolute; left: 23px; top: 243px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.6s">P5</span>
-              <span class="lit" style="position: absolute; left: 133px; top: 153px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.0s">P6</span>
-              <span class="lit" style="position: absolute; left: 313px; top: 143px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.4000000000000004s">P7</span>
+              <span class="lc lit" style="position: absolute; left: 43px; top: 53px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.0s">P1</span>
+              <span class="lc lit" style="position: absolute; left: 373px; top: 43px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.4s">P2</span>
+              <span class="lc lit" style="position: absolute; left: 413px; top: 233px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 0.8s">P3</span>
+              <span class="lc lit" style="position: absolute; left: 233px; top: 313px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.2000000000000002s">P4</span>
+              <span class="lc lit" style="position: absolute; left: 23px; top: 243px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 1.6s">P5</span>
+              <span class="lc lit" style="position: absolute; left: 133px; top: 153px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.0s">P6</span>
+              <span class="lc lit" style="position: absolute; left: 313px; top: 143px; width: 34px; height: 34px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.35); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4; animation-delay: 2.4000000000000004s">P7</span>
               <div style="position: absolute; left: 180px; top: 130px; width: 120px; height: 120px">
                 <span class="ring" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2DD4BF"></span>
-                <div style="position: absolute; inset: 0; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 50px rgba(45,212,191,.4); display: flex; align-items: center; justify-content: center">
+                <div class="dz" style="position: absolute; inset: 0; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 50px rgba(45,212,191,.4); display: flex; align-items: center; justify-content: center">
                   <img :src="markIcon" alt="" style="width: 54px; height: 54px" />
                 </div>
               </div>
@@ -58,25 +57,25 @@
           <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Choose how you partner</h2>
         </div>
         <div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #2DD4BF">01</div>
             <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Reseller</h3>
             <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Resell VAPTFIX plans to your clients.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #FBBF24">02</div>
             <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Gold</h3>
             <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Deeper co-selling and joint go-to-market.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #A5ABF5">03</div>
             <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Premium</h3>
             <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B9B3D1">Priority enablement and specialist support.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #F472B6">04</div>
             <h3 style="margin: 10px 0 6px; font-size: 21px; color: #FFFFFF">Strategic</h3>
@@ -91,33 +90,33 @@
             <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Apply in four short steps</h2>
             <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #B9B3D1">Tell us who you are, the company you represent, how you want to partner and the clients you serve. Our partnerships team reviews every application.</p>
             <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px">
-              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="lc lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6" />
                 </svg>
                 <span style="font-size: 14px; color: #E9E5F5">Contact Information</span>
               </div>
-              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="lc lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6" />
                 </svg>
                 <span style="font-size: 14px; color: #E9E5F5">Company Information</span>
               </div>
-              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="lc lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M8 12l3 3 5-6M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
                 </svg>
                 <span style="font-size: 14px; color: #E9E5F5">Partnership Details</span>
               </div>
-              <div class="lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="lc lift" style="display: flex; gap: 12px; align-items: center; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 12px; padding: 12px 14px">
+                <svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
                 </svg>
                 <span style="font-size: 14px; color: #E9E5F5">Qualification</span>
               </div>
             </div>
           </div>
-          <div style="flex: 2 1 620px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: linear-gradient(180deg, #0E0920, #0B0718); border-radius: 22px; padding: 30px; box-shadow: 0 0 60px rgba(45,212,191,.08)">
+          <div class="lc" style="flex: 2 1 620px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: linear-gradient(180deg, #0E0920, #0B0718); border-radius: 22px; padding: 30px; box-shadow: 0 0 60px rgba(45,212,191,.08)">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 22px 22px 0 0"></div>
             <form novalidate @submit.prevent="next">
               <div class="steps-row" style="display: grid; gap: 8px">
@@ -138,33 +137,33 @@
                   <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Full Name <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.full_name" :aria-invalid="!!errors.full_name" type="text" placeholder="Jane Doe" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.full_name" :aria-invalid="!!errors.full_name" type="text" placeholder="Jane Doe" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.full_name" class="field-error">{{ errors.full_name }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Job Title <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.job_title" :aria-invalid="!!errors.job_title" type="text" placeholder="Head of Security" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.job_title" :aria-invalid="!!errors.job_title" type="text" placeholder="Head of Security" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.job_title" class="field-error">{{ errors.job_title }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Work Email <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.work_email" :aria-invalid="!!errors.work_email" type="email" placeholder="jane@company.com" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.work_email" :aria-invalid="!!errors.work_email" type="email" placeholder="jane@company.com" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.work_email" class="field-error">{{ errors.work_email }}</span>
                 </label>
                     <label class="phone-field" style="display: flex; flex-direction: column; gap: 7px">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Phone</span>
                   <span style="display: flex; gap: 8px">
-                    <select v-model="form.phone_country_code" aria-label="Country code" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; width: 118px; flex: none">
-                      <option v-for="item in phoneCountryCodes" :key="`${item.country}-${item.code}`" :value="item.code" style="background: #0E0920">{{ item.code }} {{ item.country }}</option>
+                    <select v-model="form.phone_country_code" aria-label="Country code" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; width: 118px; flex: none">
+                      <option class="lc2" v-for="item in phoneCountryCodes" :key="`${item.country}-${item.code}`" :value="item.code" style="background: #0E0920">{{ item.code }} {{ item.country }}</option>
                     </select>
-                    <input v-model="form.phone_number" :aria-invalid="!!errors.phone_number" type="tel" placeholder="98765 43210" class="fi" style="flex: 1; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                    <input v-model="form.phone_number" :aria-invalid="!!errors.phone_number" type="tel" placeholder="98765 43210" class="lc2 fi" style="flex: 1; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   </span>
                   <span v-if="errors.phone_number" class="field-error">{{ errors.phone_number }}</span>
                   <span v-if="errors.phone_country_code" class="field-error">{{ errors.phone_country_code }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">LinkedIn Profile</span>
-                  <input v-model="form.linkedin_profile" :aria-invalid="!!errors.linkedin_profile" type="text" placeholder="linkedin.com/in/…" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.linkedin_profile" :aria-invalid="!!errors.linkedin_profile" type="text" placeholder="linkedin.com/in/…" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.linkedin_profile" class="field-error">{{ errors.linkedin_profile }}</span>
                 </label>
                   </div>
@@ -177,38 +176,38 @@
                   <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Name <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.company_name" :aria-invalid="!!errors.company_name" type="text" placeholder="Acme Security" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.company_name" :aria-invalid="!!errors.company_name" type="text" placeholder="Acme Security" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.company_name" class="field-error">{{ errors.company_name }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Website <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.website" :aria-invalid="!!errors.website" type="text" placeholder="https://" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.website" :aria-invalid="!!errors.website" type="text" placeholder="https://" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.website" class="field-error">{{ errors.website }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Country <span style="color: #2DD4BF">*</span></span>
-                  <select v-model="form.country" :aria-invalid="!!errors.country" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
-                    <option value="" style="background: #0E0920">Select Country</option>
-                    <option v-for="item in countries" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  <select v-model="form.country" :aria-invalid="!!errors.country" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option class="lc2" value="" style="background: #0E0920">Select Country</option>
+                    <option class="lc2" v-for="item in countries" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
                   </select>
                   <span v-if="errors.country" class="field-error">{{ errors.country }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Industry <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.industry" :aria-invalid="!!errors.industry" type="text" placeholder="e.g. MSSP, IT services" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.industry" :aria-invalid="!!errors.industry" type="text" placeholder="e.g. MSSP, IT services" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.industry" class="field-error">{{ errors.industry }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Company Size</span>
-                  <select v-model="form.company_size" :aria-invalid="!!errors.company_size" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
-                    <option value="" style="background: #0E0920">Select</option>
-                    <option v-for="item in companySizeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  <select v-model="form.company_size" :aria-invalid="!!errors.company_size" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option class="lc2" value="" style="background: #0E0920">Select</option>
+                    <option class="lc2" v-for="item in companySizeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
                   </select>
                   <span v-if="errors.company_size" class="field-error">{{ errors.company_size }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Year Founded</span>
-                  <input v-model="form.year_founded" :aria-invalid="!!errors.year_founded" type="number" min="1900" :max="new Date().getFullYear()" placeholder="2015" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.year_founded" :aria-invalid="!!errors.year_founded" type="number" min="1900" :max="new Date().getFullYear()" placeholder="2015" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.year_founded" class="field-error">{{ errors.year_founded }}</span>
                 </label>
                   </div>
@@ -221,30 +220,30 @@
                   <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Partner Type <span style="color: #2DD4BF">*</span></span>
-                  <select v-model="form.partner_type" :aria-invalid="!!errors.partner_type" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
-                    <option value="" style="background: #0E0920">Select Type</option>
-                    <option v-for="item in partnerTypeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
+                  <select v-model="form.partner_type" :aria-invalid="!!errors.partner_type" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option class="lc2" value="" style="background: #0E0920">Select Type</option>
+                    <option class="lc2" v-for="item in partnerTypeOptions" :key="item" :value="item" style="background: #0E0920">{{ item }}</option>
                   </select>
                   <span v-if="errors.partner_type" class="field-error">{{ errors.partner_type }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Why do you want to partner with us? <span style="color: #2DD4BF">*</span></span>
-                  <textarea v-model="form.why_partner" :aria-invalid="!!errors.why_partner" rows="3" placeholder="Tell us about your goals" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <textarea v-model="form.why_partner" :aria-invalid="!!errors.why_partner" rows="3" placeholder="Tell us about your goals" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
                   <span v-if="errors.why_partner" class="field-error">{{ errors.why_partner }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Markets / Regions you serve <span style="color: #2DD4BF">*</span></span>
-                  <input v-model="form.markets_regions" :aria-invalid="!!errors.markets_regions" type="text" placeholder="e.g. India, GCC" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.markets_regions" :aria-invalid="!!errors.markets_regions" type="text" placeholder="e.g. India, GCC" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.markets_regions" class="field-error">{{ errors.markets_regions }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Target customer profile</span>
-                  <input v-model="form.target_customer" :aria-invalid="!!errors.target_customer" type="text" placeholder="e.g. mid-market SaaS" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model="form.target_customer" :aria-invalid="!!errors.target_customer" type="text" placeholder="e.g. mid-market SaaS" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.target_customer" class="field-error">{{ errors.target_customer }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">How will you promote VAPTFIX?</span>
-                  <textarea v-model="form.promotion_plan" :aria-invalid="!!errors.promotion_plan" rows="3" placeholder="Channels, campaigns, events" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <textarea v-model="form.promotion_plan" :aria-invalid="!!errors.promotion_plan" rows="3" placeholder="Channels, campaigns, events" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
                   <span v-if="errors.promotion_plan" class="field-error">{{ errors.promotion_plan }}</span>
                 </label>
                   </div>
@@ -257,26 +256,26 @@
                   <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Do you sell similar security services? <span style="color: #2DD4BF">*</span></span>
-                  <select v-model="form.sells_similar_service" :aria-invalid="!!errors.sells_similar_service" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
-                    <option :value="null" style="background: #0E0920">Select</option>
-                    <option :value="true" style="background: #0E0920">Yes</option>
-                    <option :value="false" style="background: #0E0920">No</option>
+                  <select v-model="form.sells_similar_service" :aria-invalid="!!errors.sells_similar_service" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px">
+                    <option class="lc2" :value="null" style="background: #0E0920">Select</option>
+                    <option class="lc2" :value="true" style="background: #0E0920">Yes</option>
+                    <option class="lc2" :value="false" style="background: #0E0920">No</option>
                   </select>
                   <span v-if="errors.sells_similar_service" class="field-error">{{ errors.sells_similar_service }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Estimated referrals per year <span style="color: #2DD4BF">*</span></span>
-                  <input v-model.number="form.estimated_referrals_per_year" :aria-invalid="!!errors.estimated_referrals_per_year" type="number" min="0" placeholder="e.g. 10" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model.number="form.estimated_referrals_per_year" :aria-invalid="!!errors.estimated_referrals_per_year" type="number" min="0" placeholder="e.g. 10" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.estimated_referrals_per_year" class="field-error">{{ errors.estimated_referrals_per_year }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: auto">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Total number of active clients <span style="color: #2DD4BF">*</span></span>
-                  <input v-model.number="form.total_active_clients" :aria-invalid="!!errors.total_active_clients" type="number" min="0" placeholder="e.g. 120" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
+                  <input v-model.number="form.total_active_clients" :aria-invalid="!!errors.total_active_clients" type="number" min="0" placeholder="e.g. 120" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px" />
                   <span v-if="errors.total_active_clients" class="field-error">{{ errors.total_active_clients }}</span>
                 </label>
                     <label style="display: flex; flex-direction: column; gap: 7px; grid-column: 1 / -1">
                   <span style="font-size: 13px; font-weight: 600; color: #E9E5F5">Describe your audience</span>
-                  <textarea v-model="form.audience_description" :aria-invalid="!!errors.audience_description" rows="3" placeholder="Who are your clients?" class="fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
+                  <textarea v-model="form.audience_description" :aria-invalid="!!errors.audience_description" rows="3" placeholder="Who are your clients?" class="lc2 fi" style="font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 13px 14px; resize: vertical"></textarea>
                   <span v-if="errors.audience_description" class="field-error">{{ errors.audience_description }}</span>
                 </label>
                     <label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #C9C3DE; cursor: pointer"><input v-model="form.agreed_privacy_policy" type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #2DD4BF" />
@@ -306,12 +305,12 @@
               <span style="padding: 7px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); color: #B9B3D1">03 SPECIALIST FOLLOW-UP</span>
             </div>
           </div>
-          <div style="flex: 1 1 440px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: #0E0920; border-radius: 22px; padding: 30px; overflow: hidden">
+          <div class="lc" style="flex: 1 1 440px; min-width: 0; position: relative; border: 1px solid rgba(45,212,191,.3); background: #0E0920; border-radius: 22px; padding: 30px; overflow: hidden">
             <div class="scan"></div>
             <div style="position: relative; display: flex; align-items: center; gap: 14px">
               <div style="position: relative; width: 52px; height: 52px; flex: none">
                 <span class="spin" style="position: absolute; inset: 0; border-radius: 14px; border: 1px dashed #2DD4BF"></span>
-                <div style="position: absolute; inset: 6px; border-radius: 10px; background: #241447; display: flex; align-items: center; justify-content: center">
+                <div class="dz" style="position: absolute; inset: 6px; border-radius: 10px; background: #241447; display: flex; align-items: center; justify-content: center">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="1.8" aria-hidden="true">
                     <rect x="5" y="10" width="14" height="10" rx="2" />
                     <path d="M8 10V7a4 4 0 018 0v3" />
@@ -326,7 +325,7 @@
             <label style="position: relative; margin-top: 24px; display: flex; flex-direction: column; gap: 8px">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #8E88A8">PARTNER EMAIL</span>
               <div style="display: flex; gap: 10px; flex-wrap: wrap">
-                <input type="email" v-model="leadEmail" @input="leadError = ''" @keyup.enter="verifyPartner" placeholder="you@partnercompany.com" class="fi" style="flex: 1 1 220px; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px" />
+                <input type="email" v-model="leadEmail" @input="leadError = ''" @keyup.enter="verifyPartner" placeholder="you@partnercompany.com" class="lc2 fi" style="flex: 1 1 220px; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px" />
                 <button type="button" @click="verifyPartner" class="nb" style="cursor: pointer; font: 700 15px Inter, sans-serif; padding: 14px 22px; border-radius: 10px; border: 0; background: #2DD4BF; color: #07040F">Verify Email</button>
               </div>
             </label>
@@ -338,13 +337,14 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -368,7 +368,7 @@ const STEP_FIELDS = [
 
 export default {
   name: "PartnerView",
-  components: { PageRain, Header, Footer, MatrixRain },
+  components: { ThreatRadar, PageRain, Header, Footer },
   data() {
     return {
       markIcon,

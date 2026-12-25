@@ -395,6 +395,7 @@
     </section>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
 
     <AdminSignUpModal v-if="showAdminSignUpModal" :show="showAdminSignUpModal" @close="closeAdminSignUpModal" />
   </main>
@@ -403,6 +404,7 @@
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
 import PricingShowcase from '@/views/admin-views/PricingShowcase.vue';
 import Swal from 'sweetalert2';
@@ -513,7 +515,7 @@ const PLAN_CONFIG = {
 
 export default {
   name: 'PricingplansView',
-  components: {
+  components: { ThreatRadar,
     Header,
     Footer,
     AdminSignUpModal,

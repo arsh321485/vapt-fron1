@@ -5,7 +5,6 @@
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 88px 24px 70px; text-align: center">
           <h1 class="gl" data-t="Meet the people behind VAPTFIX" style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 5.6vw, 74px); line-height: 1.03; letter-spacing: -.03em; color: #FFFFFF">Meet the people behind <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">VAPTFIX</span></h1>
@@ -14,14 +13,14 @@
       </section>
       <section style="max-width: 1260px; margin: 0 auto; padding: 80px 24px 100px">
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 18px">
-          <div v-for="(member, index) in members" :key="member.name" class="lift tcard up" style="position: relative; background: #0E0920; border-radius: 18px; padding: 18px; overflow: hidden" :style="{ border: '1px solid rgba(255,255,255,.09)', animationDelay: `${index * 0.04}s` }">
+          <div v-for="(member, index) in members" :key="member.name" class="lc lift tcard up" style="position: relative; background: #0E0920; border-radius: 18px; padding: 18px; overflow: hidden" :style="{ border: '1px solid rgba(255,255,255,.09)', animationDelay: `${index * 0.04}s` }">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="position: relative; width: 150px; height: 150px; margin: 6px auto 0">
               <span class="spin" style="position: absolute; inset: -8px; border-radius: 50%; opacity: .7" :style="{ border: `1px dashed ${member.color}` }"></span>
               <span class="spinr" style="position: absolute; inset: -2px; border-radius: 50%; border: 2px solid transparent" :style="{ borderTopColor: member.color, borderRightColor: member.color }"></span>
               <img :src="member.photo" :alt="`Portrait of ${member.name}`" style="position: absolute; inset: 6px; width: 138px; height: 138px; border-radius: 50%; object-fit: cover" />
               <span class="tscan" style="position: absolute; inset: 6px; border-radius: 50%; overflow: hidden"></span>
-              <span style="position: absolute; right: 2px; bottom: 6px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #241447; border: 2px solid #0E0920; box-shadow: 0 0 12px rgba(45,212,191,.35); display: flex; align-items: center; justify-content: center"><img :src="markIcon" alt="" style="width: 16px; height: 15px" /></span>
+              <span class="lc2 pl" style="position: absolute; right: 2px; bottom: 4px; width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; background: #0E0920; border: 2px solid #241447; display: flex; align-items: center; justify-content: center"><img :src="markIcon" alt="" style="width: 16px; height: 15px" /></span>
             </div>
             <div style="margin-top: 16px; text-align: center">
               <div style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: #FFFFFF">{{ member.name }}</div>
@@ -34,9 +33,9 @@
         <div style="max-width: 900px; margin: 0 auto; padding: 90px 24px; text-align: center">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// JOIN THE MISSION</div>
           <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Work with the team that closes the loop.</h2>
-          <p style="margin: 16px auto 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: #B9B3D1">Talk to us about your remediation program, or become a VAPTFIX partner.</p>
+          <p style="margin: 16px auto 0; max-width: 600px; font-size: 17px; line-height: 1.6; color: #B9B3D1">Try VAPTFIX first-hand as an Admin or a User, or become a VAPTFIX partner.</p>
           <div style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-            <a :href="demoUrl" target="_blank" rel="noopener" class="nb" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 12px">Book a demo</a>
+            <router-link to="/experience#admin" class="nb" style="background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 12px">Experience VAPTFIX →</router-link>
             <router-link to="/partner" style="border: 1px solid rgba(255,255,255,.22); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 28px; border-radius: 12px">Become a partner →</router-link>
           </div>
         </div>
@@ -44,13 +43,14 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
@@ -79,11 +79,10 @@ const COLORS = { lead: '#2DD4BF', product: '#FBBF24', eng: '#A5ABF5', sales: '#F
 
 export default {
   name: 'OurTeamView',
-  components: { PageRain, Header, Footer, MatrixRain },
+  components: { ThreatRadar, PageRain, Header, Footer },
   data() {
     return {
       markIcon,
-      demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',
       members: [
         { name: 'Ashish Sharma', role: 'Founder', color: COLORS.lead, photo: ashish },
         { name: 'Subeer Mishra', role: 'Head Compliance', color: COLORS.lead, photo: subeer },
@@ -93,7 +92,7 @@ export default {
         { name: 'Yash Rohatgi', role: 'CX Products Lead', color: COLORS.lead, photo: yash },
         { name: 'Asha Singh', role: 'GTM Lead', color: COLORS.lead, photo: asha },
         { name: 'Priyanshi Arora', role: 'Product specialist', color: COLORS.product, photo: priyanshi },
-        { name: 'Khushi', role: 'Product specialist', color: COLORS.product, photo: khushi },
+        { name: 'Khushi', role: 'Gen-AI Engineer', color: COLORS.eng, photo: khushi },
         { name: 'Anshul Chutani', role: 'AI Engineer', color: COLORS.eng, photo: anshul },
         { name: 'Shivraj Choudhary', role: 'AI Engineer', color: COLORS.eng, photo: shivraj },
         { name: 'Sakshi Vanjare', role: 'System Engineer', color: COLORS.eng, photo: sakshi },

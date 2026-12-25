@@ -3,7 +3,8 @@
     <div class="footer-inner">
       <div>
         <router-link :to="appHomePath" class="footer-logo">
-          <img src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX.ai" width="132" height="30">
+          <img class="logo-dark" src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX.ai" width="158" height="36">
+          <img class="logo-light" src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX.ai" width="158" height="36">
         </router-link>
         <p class="footer-tagline">Eliminate Vulnerabilities Before They Become Threats.</p>
         <p class="footer-copy">VAPTFIX.ai is a product of Secureitabservices Inc, a Delaware corporation. © 2026 VAPTFIX.ai. All rights reserved.</p>
@@ -43,7 +44,7 @@ export default {
 .footer-inner {
   max-width: 1308px;
   margin: 0 auto;
-  padding: 44px 24px;
+  padding: 44px 24px 124px; /* room for the threat radar pill */
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
@@ -53,7 +54,7 @@ export default {
 
 .footer-logo {
   display: inline-block;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .footer-logo img {
@@ -91,5 +92,37 @@ export default {
 
 .footer-links a:hover {
   color: #5eead4;
+}
+</style>
+
+<style>
+/* Light theme of the marketing pages; not scoped, see Header.vue. */
+.site-footer .footer-logo .logo-light,
+html.vf-light .site-footer .footer-logo .logo-dark {
+  display: none;
+}
+
+html.vf-light .site-footer .footer-logo .logo-light {
+  display: block;
+}
+
+html.vf-light .site-footer {
+  background: #f4f6fa;
+}
+
+html.vf-light .site-footer .footer-tagline {
+  color: #0f172a;
+}
+
+html.vf-light .site-footer .footer-copy {
+  color: #56637a;
+}
+
+html.vf-light .site-footer .footer-links a {
+  color: #475569;
+}
+
+html.vf-light .site-footer .footer-links a:hover {
+  color: #0f766e;
 }
 </style>

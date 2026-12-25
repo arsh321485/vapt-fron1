@@ -12,20 +12,21 @@
             <h1 style="margin: 26px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(42px, 5.4vw, 70px); line-height: 1.04; letter-spacing: -.03em; color: #FFFFFF">From <span class="gl" data-t="vulnerability discovery">vulnerability discovery</span> to <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">verified remediation.</span></h1>
             <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 600px">VAPTFIX is a Vulnerability Management Program as a service. Import your existing vulnerability assessment reports or engage our team to conduct the testing. Each finding is mapped to its asset, routed to the appropriate specialist team, remediated, and independently verified within your defined service levels.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
-              <a :href="demoUrl" target="_blank" rel="noopener" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Book a Demo →</a>
+              <router-link to="/experience#admin" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">Experience VAPTFIX →</router-link>
               <a href="#lifecycle" style="border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">Explore the Workflow</a>
             </div>
             <div style="margin-top: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #5EEAD4">AVAILABLE ON</div>
             <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px">
-              <span class="avail"><img :src="markIcon" alt="" style="width: 22px; height: 22px" />Web Platform</span>
-              <button type="button" @click="startSlackSignup" class="vf-btn avail"><img :src="slackIcon" alt="" style="width: 22px; height: 22px; border-radius: 4px" />Sign up with Slack</button>
-              <button type="button" @click="startTeamsSignup" class="vf-btn avail"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span class="lc avail"><img :src="markIcon" alt="" style="width: 22px; height: 22px" />Web Platform</span>
+              <button type="button" @click="startSlackSignup" class="lc vf-btn avail"><img :src="slackIcon" alt="" style="width: 22px; height: 22px; border-radius: 4px" />Sign up with Slack</button>
+              <button type="button" @click="startTeamsSignup" class="lc vf-btn avail"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span class="lc avail"><img :src="googleWorkspaceIcon" alt="" style="width: 22px; height: 22px; object-fit: contain; flex: none" />Google Workspace · Coming soon</span>
             </div>
-            <p style="margin: 12px 0 0; font-size: 14px; color: #8E88A8">Assign vulnerabilities and track remediation without leaving your collaboration platform.</p>
+            <p style="margin: 12px 0 0; font-size: 14px; color: #8E88A8">Assign vulnerabilities and track remediation without leaving Slack or Microsoft Teams. Google Workspace is coming soon.</p>
           </div>
           <div class="up" style="flex: 1 1 460px; min-width: 0; display: flex; justify-content: center">
             <div class="vf-art" style="position: relative; width: 460px; height: 460px; --vf-art-zoom: 0.67">
-              <svg width="460" height="460" viewBox="0 0 460 460" style="position: absolute; inset: 0" aria-hidden="true">
+              <svg class="si" width="460" height="460" viewBox="0 0 460 460" style="position: absolute; inset: 0" aria-hidden="true">
                 <circle cx="230" cy="230" r="178" fill="none" stroke="rgba(45,212,191,.25)" stroke-width="1.5" />
                 <g class="spin">
                   <circle cx="230" cy="230" r="212" fill="none" stroke="rgba(45,212,191,.18)" stroke-dasharray="2 9" />
@@ -45,13 +46,13 @@
                 <span style="position: relative; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #FFFFFF; letter-spacing: .05em">VAPTFIX</span>
                 <span style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4">VMP AS A SERVICE</span>
               </div>
-              <div class="lit" style="position: absolute; left: 178px; top: 35px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.0s"><span style="color: #2DD4BF">01</span>INGEST</div>
-              <div class="lit" style="position: absolute; left: 317px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.5s"><span style="color: #2DD4BF">02</span>TRACK</div>
-              <div class="lit" style="position: absolute; left: 352px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.0s"><span style="color: #2DD4BF">03</span>PRIORITIZE</div>
-              <div class="lit" style="position: absolute; left: 255px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.5s"><span style="color: #2DD4BF">04</span>ASSIGN</div>
-              <div class="lit" style="position: absolute; left: 101px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.0s"><span style="color: #2DD4BF">05</span>REMEDIATE</div>
-              <div class="lit" style="position: absolute; left: 4px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.5s"><span style="color: #2DD4BF">06</span>VALIDATE</div>
-              <div class="lit" style="position: absolute; left: 39px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 3.0s"><span style="color: #2DD4BF">07</span>GOVERN</div>
+              <div class="lc lit" style="position: absolute; left: 178px; top: 35px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.0s"><span style="color: #2DD4BF">01</span>INGEST</div>
+              <div class="lc lit" style="position: absolute; left: 317px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 0.5s"><span style="color: #2DD4BF">02</span>TRACK</div>
+              <div class="lc lit" style="position: absolute; left: 352px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.0s"><span style="color: #2DD4BF">03</span>PRIORITIZE</div>
+              <div class="lc lit" style="position: absolute; left: 255px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 1.5s"><span style="color: #2DD4BF">04</span>ASSIGN</div>
+              <div class="lc lit" style="position: absolute; left: 101px; top: 373px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.0s"><span style="color: #2DD4BF">05</span>REMEDIATE</div>
+              <div class="lc lit" style="position: absolute; left: 4px; top: 253px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 2.5s"><span style="color: #2DD4BF">06</span>VALIDATE</div>
+              <div class="lc lit" style="position: absolute; left: 39px; top: 102px; width: 104px; height: 34px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(45,212,191,.25); background: rgba(10,6,24,.92); display: flex; align-items: center; justify-content: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; animation-delay: 3.0s"><span style="color: #2DD4BF">07</span>GOVERN</div>
             </div>
           </div>
         </div>
@@ -67,37 +68,37 @@
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 20px; position: relative">
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.0s; position: relative; z-index: 1">01</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.0s; position: relative; z-index: 1">01</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Ingest</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Import VA/VAPT reports or commission testing</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.5s; position: relative; z-index: 1">02</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 0.5s; position: relative; z-index: 1">02</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Track</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Centralized register mapped to assets</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.0s; position: relative; z-index: 1">03</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.0s; position: relative; z-index: 1">03</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Prioritize</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Ranked by severity and mitigation timeline</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.5s; position: relative; z-index: 1">04</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 1.5s; position: relative; z-index: 1">04</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Assign</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Automatically routed to a specialist team</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.0s; position: relative; z-index: 1">05</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.0s; position: relative; z-index: 1">05</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Remediate</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Automated or guided manual remediation</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.5s; position: relative; z-index: 1">06</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 2.5s; position: relative; z-index: 1">06</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Validate</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">Expert-verified closure</div>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px">
-              <div class="lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 3.0s; position: relative; z-index: 1">07</div>
+              <div class="lc lit" style="width: 64px; height: 64px; box-sizing: border-box; border-radius: 18px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; animation-delay: 3.0s; position: relative; z-index: 1">07</div>
               <div style="font-size: 17px; font-weight: 700; color: #FFFFFF">Govern</div>
               <div style="font-size: 13px; line-height: 1.5; color: #B9B3D1; max-width: 150px">SLA compliance, extensions and audit trail</div>
             </div>
@@ -109,9 +110,9 @@
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// CORE CAPABILITIES</div>
           <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Capabilities that drive every finding to closure</h2>
           <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px">
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
                   <rect class="grw" x="30" y="18" width="130" height="12" rx="3" fill="#b42318" style="animation-delay:0.0s" />
                   <text x="170" y="28" font-family="JetBrains Mono, monospace" font-size="9" fill="#B9B3D1">CRITICAL</text>
@@ -150,9 +151,9 @@
                 </li>
               </ul>
             </div>
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="230" height="110" viewBox="0 0 230 110" aria-hidden="true">
                   <rect x="20" y="12" width="190" height="86" rx="8" fill="rgba(7,4,15,.8)" stroke="rgba(45,212,191,.4)" />
                   <g font-family="JetBrains Mono, monospace" font-size="10">
@@ -191,9 +192,9 @@
                 </li>
               </ul>
             </div>
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
                   <path d="M40 84 A44 44 0 0 1 128 84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round" />
                   <path class="gauge" d="M40 84 A44 44 0 0 1 128 84" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round" />
@@ -237,9 +238,9 @@
                 </li>
               </ul>
             </div>
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="200" height="110" viewBox="0 0 200 110" aria-hidden="true">
                   <circle cx="100" cy="55" r="48" fill="none" stroke="rgba(45,212,191,.35)" />
                   <circle cx="100" cy="55" r="30" fill="none" stroke="rgba(45,212,191,.25)" />
@@ -278,9 +279,9 @@
                 </li>
               </ul>
             </div>
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
                   <circle class="ring" cx="80" cy="55" r="36" fill="none" stroke="#2DD4BF" style="transform-box:fill-box;transform-origin:center" />
                   <path d="M80 18l30 12v22c0 20-13 32-30 38-17-6-30-18-30-38V30z" fill="rgba(45,212,191,.1)" stroke="#2DD4BF" stroke-width="2" />
@@ -311,11 +312,11 @@
                 </li>
               </ul>
             </div>
-            <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
+            <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(45,212,191,.2); background: #0E0920; border-radius: 18px; padding: 26px">
               <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2"></div>
-              <div class="g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
+              <div class="dz g" style="position: relative; margin: -26px -26px 20px; height: 150px; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.2); background-color: #0A0618; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 60px rgba(45,212,191,.1)">
                 <svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">
-                  <path class="flow" d="M110 55L40 25M110 55L180 25M110 55L110 98" stroke="#2DD4BF" stroke-width="2" fill="none" />
+                  <path class="flow" d="M110 55L40 25M110 55L180 25M110 55L50 96M110 55L170 96" stroke="#2DD4BF" stroke-width="2" fill="none" />
                   <circle cx="110" cy="55" r="16" fill="#241447" stroke="#2DD4BF" stroke-width="2" />
                   <svg x="100" y="45.5" width="20" height="19" viewBox="0 0 579 558"><polygon points="208.4,0.0 393.7,279.0 208.4,558.0 0.0,558.0 185.3,279.0 0.0,0.0 208.4,0.0" fill="#45B4A3" /><polygon points="370.6,0.0 579.0,0.0 414.1,248.3 309.9,91.3 370.6,0.0" fill="#FBBF24" /><polygon points="579.0,558.0 370.6,558.0 309.9,466.7 414.1,309.7 579.0,558.0" fill="#EF4444" /></svg>
                   <g font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">
@@ -323,19 +324,21 @@
                     <text x="40" y="25" fill="#F9A8C0">SLACK</text>
                     <rect x="152" y="12" width="56" height="20" rx="5" fill="#0E0920" stroke="#7B83EB" />
                     <text x="180" y="25" fill="#C3C7F5">TEAMS</text>
-                    <rect x="82" y="90" width="56" height="18" rx="5" fill="#0E0920" stroke="#2DD4BF" />
-                    <text x="110" y="102" fill="#5EEAD4">WEB</text>
+                    <rect x="22" y="88" width="56" height="18" rx="5" fill="#0E0920" stroke="#2DD4BF" />
+                    <text x="50" y="100" fill="#5EEAD4">WEB</text>
+                    <rect x="138" y="88" width="64" height="18" rx="5" fill="#0E0920" stroke="#4285F4" />
+                    <text x="170" y="100" fill="#8AB4F8">WORKSPACE</text>
                   </g>
                 </svg>
                 <div class="scan"></div>
               </div>
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #2DD4BF">06 · CONNECT</div>
               <h3 style="margin: 10px 0 8px; font-size: 21px; color: #FFFFFF">Integrations &amp; Alerts</h3>
-              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Operate within the VAPTFIX web platform or within the tools your teams already rely on.</p>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B3D1">Operate within the VAPTFIX web platform or within Slack and Microsoft Teams, the tools your teams already rely on. Google Workspace is coming soon.</p>
               <ul style="margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.5; color: #D6D1E8">
                 <li style="display: flex; gap: 10px; align-items: flex-start">
                   <TickIcon />
-                  <span>Vulnerability workflows in Slack and Microsoft Teams</span>
+                  <span>Vulnerability workflows in Slack and Microsoft Teams (Google Workspace coming soon)</span>
                 </li>
                 <li style="display: flex; gap: 10px; align-items: flex-start">
                   <TickIcon />
@@ -363,11 +366,12 @@
           <div style="flex: 1 1 480px; min-width: 0">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// PRODUCT ACCESS</div>
             <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Works inside Slack and Microsoft Teams</h2>
-            <p style="margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.65; color: #B9B3D1">The web platform is the home of your Vulnerability Management Program. Slack and Microsoft Teams carry its workflows into the conversations where your engineers and third-party vendors already work, so every assignment reaches its owner without delay.</p>
+            <p style="margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.65; color: #B9B3D1">The web platform is the home of your Vulnerability Management Program. Slack and Microsoft Teams carry its workflows into the conversations where your engineers and third-party vendors already work, so every assignment reaches its owner without delay. Google Workspace is coming soon.</p>
             <div style="margin-top: 18px; font-size: 17px; font-weight: 600; color: #5EEAD4">Assign it in Slack or Teams. Track it to done.</div>
             <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px">
               <button type="button" @click="startSlackSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="slackIcon" alt="" style="width: 22px; height: 22px" />Sign up with Slack</button>
               <button type="button" @click="startTeamsSignup" class="vf-btn" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="teamsIcon" alt="" style="width: 22px; height: 22px" />Sign up with Microsoft Teams</button>
+              <span style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #241447; font-weight: 600; font-size: 14px; padding: 11px 16px; border-radius: 10px"><img :src="googleWorkspaceIcon" alt="" style="width: 22px; height: 22px; object-fit: contain; flex: none" />Google Workspace · Coming soon</span>
             </div>
             <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 18px">
               <div style="display: flex; gap: 16px">
@@ -400,7 +404,7 @@
               </div>
             </div>
           </div>
-          <div style="flex: 1 1 460px; min-width: 0; border: 1px solid rgba(45,212,191,.25); border-radius: 18px; background: #0B0718; overflow: hidden; box-shadow: 0 0 60px rgba(45,212,191,.08)">
+          <div class="dz" style="flex: 1 1 460px; min-width: 0; border: 1px solid rgba(45,212,191,.25); border-radius: 18px; background: #0B0718; overflow: hidden; box-shadow: 0 0 60px rgba(45,212,191,.08)">
             <div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #B9B3D1"><img :src="slackIcon" alt="" style="width: 20px; height: 20px; border-radius: 4px" /># sec-remediation<span style="margin-left: auto; display: flex; align-items: center; gap: 6px"><img :src="teamsIcon" alt="" style="width: 20px; height: 20px" />Security channel</span></div>
             <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
               <div class="ln" style="display: flex; gap: 12px">
@@ -435,26 +439,26 @@
           <div style="max-width: 860px">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// TEAMS &amp; OWNERSHIP</div>
             <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Every finding reaches the team built to fix it</h2>
-            <p style="margin: 16px 0 0; max-width: 860px; font-size: 17px; line-height: 1.65; color: #B9B3D1">Findings are automatically routed to one of four specialized teams, removing manual triage and giving every vulnerability a clear owner. A TLS misconfiguration and an authorization flaw are handled in parallel, never in the same queue. Internal engineers and external vendors work from the same register, with role-based access enforced server-side.</p>
+            <p style="margin: 16px 0 0; max-width: 860px; font-size: 17px; line-height: 1.65; color: #B9B3D1">Findings are automatically distributed team-wise across four specialized teams, with no manual triage. A TLS misconfiguration and an authorization flaw are handled in parallel, never in the same queue. Internal engineers and external vendors work from the same register, with role-based access enforced server-side.</p>
           </div>
           <div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
             <div style="flex: 1 1 220px; min-width: 0; max-width: 260px; display: flex; flex-direction: column; gap: 10px">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em">INCOMING FINDINGS</div>
-              <div class="ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.0s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF"></span>TLS 1.0 enabled</div>
-              <div class="ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.8s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #FBBF24"></span>Missing KB5034441</div>
-              <div class="ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 1.6s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #7B83EB"></span>Default admin creds</div>
-              <div class="ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 2.4000000000000004s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span>Broken access control</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.0s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF"></span>TLS 1.0 enabled</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 0.8s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #FBBF24"></span>Missing KB5034441</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 1.6s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #7B83EB"></span>Default admin creds</div>
+              <div class="lc ln" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: #0E0920; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E9E5F5; animation-delay: 2.4000000000000004s"><span class="pl" style="width: 8px; height: 8px; border-radius: 50%; background: #EF4444"></span>Broken access control</div>
             </div>
             <div class="route-map" style="flex: none; display: flex; align-items: center">
               <div style="position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center">
                 <span class="ring" style="position: absolute; inset: 10px; border-radius: 50%; border: 2px solid #2DD4BF"></span>
-                <div style="width: 96px; height: 96px; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 40px rgba(45,212,191,.35); display: flex; flex-direction: column; align-items: center; justify-content: center">
+                <div class="dz" style="width: 96px; height: 96px; border-radius: 50%; background: #241447; border: 1px solid #2DD4BF; box-shadow: 0 0 40px rgba(45,212,191,.35); display: flex; flex-direction: column; align-items: center; justify-content: center">
                   <img :src="markIcon" alt="" style="width: 34px; height: 34px" />
                   <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5EEAD4">AUTO-ROUTE</span>
                 </div>
               </div>
               <div class="route-lines" style="position: relative; width: 180px; height: 526px">
-                <svg width="180" height="526" viewBox="0 0 180 526" style="position: absolute; inset: 0" aria-hidden="true">
+                <svg class="si" width="180" height="526" viewBox="0 0 180 526" style="position: absolute; inset: 0" aria-hidden="true">
                   <path class="flow" d="M0 263 C90 263 90 59 180 59" fill="none" stroke="#2DD4BF" stroke-width="2" />
                   <path class="flow" d="M0 263 C90 263 90 195 180 195" fill="none" stroke="#FBBF24" stroke-width="2" />
                   <path class="flow" d="M0 263 C90 263 90 331 180 331" fill="none" stroke="#7B83EB" stroke-width="2" />
@@ -467,25 +471,25 @@
               </div>
             </div>
             <div class="route-cards" style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-rows: repeat(4, 118px); gap: 18px">
-              <div class="lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #2DD4BF; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #2DD4BF; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #2DD4BF">INFRASTRUCTURE FOCUS</div>
                 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Network Security</div>
                 <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">SSL/TLS weaknesses, exposed ports, insecure protocols, firewall rules and perimeter controls.</div>
                 <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">SSL/TLS · FIREWALL · OPEN PORTS</div>
               </div>
-              <div class="lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #FBBF24; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #FBBF24; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FBBF24">LIFECYCLE MANAGEMENT</div>
                 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Patch Management</div>
                 <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Missing security patches, outdated software and CVEs for which vendor fixes are available.</div>
                 <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">CVE REMEDIATION · SOFTWARE UPDATES · OS PATCHES</div>
               </div>
-              <div class="lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #7B83EB; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #7B83EB; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7B83EB">SYSTEM CONFIGURATION</div>
                 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Configuration Management</div>
                 <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Misconfigurations, weak settings, insecure defaults and system and service hardening.</div>
                 <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">HARDENING · MISCONFIGURATIONS · DEFAULTS</div>
               </div>
-              <div class="lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #EF4444; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
+              <div class="lc lift" style="border: 1px solid rgba(255,255,255,.1); border-left: 3px solid #EF4444; background: #0E0920; border-radius: 14px; padding: 16px 18px; min-height: 118px; box-sizing: border-box">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #EF4444">DESIGN &amp; ARCHITECTURE</div>
                 <div style="margin-top: 4px; font-size: 17px; font-weight: 700; color: #FFFFFF">Architectural Flaw</div>
                 <div style="margin-top: 4px; font-size: 13px; line-height: 1.5; color: #B9B3D1">Design-level weaknesses, authentication and authorization flaws, and structural risks.</div>
@@ -504,13 +508,13 @@
             <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 14px">
               <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">01</span>Define the team</div>
               <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">02</span>Add internal and external members</div>
-              <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">03</span>Allocate vulnerability ownership</div>
+              <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #FFFFFF"><span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700">03</span><span>Allocate vulnerability ownership<span style="display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.5; color: #B9B3D1">Map the assets and vulnerabilities accordingly.</span></span></div>
             </div>
           </div>
           <div style="flex: 1 1 460px; min-width: 0">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em; margin-bottom: 12px">EXAMPLE TEAMS</div>
             <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-              <div class="lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
                 <div style="display: flex">
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
@@ -519,7 +523,7 @@
                 <div style="margin-top: 12px; font-size: 16px; font-weight: 700; color: #FFFFFF">Finance Applications</div>
                 <div style="margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">BY APPLICATION</div>
               </div>
-              <div class="lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
                 <div style="display: flex; gap: -6px">
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
@@ -528,7 +532,7 @@
                 <div style="margin-top: 12px; font-size: 16px; font-weight: 700; color: #FFFFFF">Regional Data Centre</div>
                 <div style="margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">BY LOCATION</div>
               </div>
-              <div class="lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
+              <div class="lc lift" style="border: 1px solid rgba(45,212,191,.25); background: #0E0920; border-radius: 14px; padding: 18px">
                 <div style="display: flex; gap: -6px">
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #2DD4BF; border: 2px solid #0E0920; margin-left: 0px"></span>
                   <span style="width: 26px; height: 26px; border-radius: 50%; background: #7B83EB; border: 2px solid #0E0920; margin-left: -8px"></span>
@@ -542,7 +546,7 @@
           </div>
         </div>
       </section>
-      <section style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
+      <section class="dz" style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
         <div style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
           <div style="text-align: center; max-width: 820px; margin: 0 auto">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// HYBRID REMEDIATION DELIVERY</div>
@@ -606,15 +610,16 @@
         </div>
       </section>
       <section style="max-width: 1260px; margin: 0 auto; padding: 104px 24px">
-        <div style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+        <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
           <div class="g" style="position: absolute; inset: 0; opacity: .7"></div>
           <div class="scan"></div>
           <div style="position: relative">
-            <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); background: rgba(7,4,15,.5); padding: 8px 14px; border-radius: 8px">$ vaptfix demo --guided<span class="cur" style="display: inline-block; width: 8px; height: 15px; background: #2DD4BF"></span></div>
+            <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5EEAD4; border: 1px solid rgba(45,212,191,.4); background: rgba(7,4,15,.5); padding: 8px 14px; border-radius: 8px">$ vaptfix experience --as admin<span class="cur" style="display: inline-block; width: 8px; height: 15px; background: #2DD4BF"></span></div>
             <h2 style="margin: 22px auto 0; max-width: 820px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.02em; color: #FFFFFF">Move from vulnerability visibility to <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.5)">verified closure.</span></h2>
-            <p style="margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DDF2">Schedule a guided walkthrough of VAPTFIX with our security specialists.</p>
-            <div style="margin-top: 32px">
-              <a :href="demoUrl" target="_blank" rel="noopener" class="nb" style="display: inline-block; background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 34px; border-radius: 12px">Book a Demo →</a>
+            <p style="margin: 18px auto 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #E2DDF2">Step inside VAPTFIX as an Admin or a User and see exactly what you would be signing up for.</p>
+            <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+              <router-link to="/experience#admin" class="nb" style="display: inline-block; background: #2DD4BF; color: #07040F; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px">Experience as Admin →</router-link>
+              <router-link to="/experience#user" style="display: inline-block; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.06); color: #FFFFFF; font-weight: 600; font-size: 17px; padding: 17px 30px; border-radius: 12px">Experience as User</router-link>
             </div>
           </div>
         </div>
@@ -623,6 +628,7 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
     <AdminSignUpModal ref="platformSignup" :show="false" @close="() => {}" />
   </div>
 </template>
@@ -630,12 +636,14 @@
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
 import Swal from 'sweetalert2';
 import TickIcon from '@/components/marketing/TickIcon.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
+import googleWorkspaceIcon from '@/assets/images/google-workspace.svg';
 import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
@@ -644,13 +652,13 @@ const PAGE_DESCRIPTION = 'VAPTFIX capabilities: a centralized vulnerability regi
 
 export default {
   name: 'FeaturesView',
-  components: { PageRain, Header, Footer, AdminSignUpModal, TickIcon },
+  components: { ThreatRadar, PageRain, Header, Footer, AdminSignUpModal, TickIcon },
   data() {
     return {
-      demoUrl: 'https://bookings.cloud.microsoft/book/Bookyourdemo@secureitlabservices.com/?ismsaljsauthenabled=true',
       markIcon,
       slackIcon,
       teamsIcon,
+      googleWorkspaceIcon,
       previousTitle: '',
       previousDescription: '',
     };
@@ -721,22 +729,20 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 13px;
-  border: 1px solid rgba(45, 212, 191, .55);
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(45, 212, 191, .2), rgba(124, 58, 237, .26)), #0e0920;
-  box-shadow: 0 0 22px rgba(45, 212, 191, .2), inset 0 1px 0 rgba(255, 255, 255, .12);
-  color: #fff;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+  background: #0E0920;
+  color: var(--vfffffff, #fff);
   font-size: 14px;
-  font-weight: 600;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
+  transition: border-color .2s;
 }
 .vfx button.avail:hover,
 .vfx button.avail:focus-visible {
-  transform: translateY(-2px);
   border-color: #2dd4bf;
-  box-shadow: 0 0 34px rgba(45, 212, 191, .42), inset 0 1px 0 rgba(255, 255, 255, .18);
 }
+
+html.vf-light .vfx .avail { border-color: rgba(15, 23, 42, .14); }
 
 /* The route lines only make sense beside the team cards. */
 @media (max-width: 991px) {
@@ -748,6 +754,5 @@ export default {
 @media (prefers-reduced-motion: reduce) {
   .vfx .ln { animation: none; }
   .vfx .avail { transition: none; }
-  .vfx button.avail:hover, .vfx button.avail:focus-visible { transform: none; }
 }
 </style>

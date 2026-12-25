@@ -5,13 +5,12 @@
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
       <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 84px 24px 84px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
           <div class="up" style="flex: 1 1 520px; min-width: 0">
             <div style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(45,212,191,.4); background: rgba(45,212,191,.06); color: #5EEAD4; font-size: 13px; padding: 7px 14px; border-radius: 999px; font-family: 'JetBrains Mono', monospace"><span class="pl" style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>VAPTFIX ONBOARDING</div>
             <h1 style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 5.6vw, 74px); line-height: 1.03; letter-spacing: -.03em; color: #FFFFFF">One Journey. Wherever <span style="color: #2DD4BF; text-shadow: 0 0 30px rgba(45,212,191,.45)">Your Team Works.</span></h1>
-            <p style="margin: 22px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 560px">Sign up with your company email, Slack or Microsoft Teams, and keep Google Workspace in the loop. Every entry point follows the same onboarding journey.</p>
+            <p style="margin: 22px 0 0; font-size: 18px; line-height: 1.65; color: #B9B3D1; max-width: 560px">Get started on the web, in Slack or in Microsoft Teams. All three follow the same onboarding steps. Google Workspace is coming soon.</p>
             <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px">
               <a href="#flow" style="background: #2DD4BF; color: #07040F; font-weight: 600; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 0 30px rgba(45,212,191,.35)">See the product flow →</a>
               <a href="#journey" style="border: 1px solid rgba(255,255,255,.22); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">Pick your journey</a>
@@ -19,7 +18,7 @@
           </div>
           <div class="up" style="flex: 1 1 540px; min-width: 0; display: flex; justify-content: center">
             <div class="vf-art" style="position: relative; width: 540px; height: 400px; --vf-art-zoom: 0.57">
-              <svg width="540" height="400" viewBox="0 0 540 400" style="position: absolute; inset: 0" aria-hidden="true">
+              <svg class="si" width="540" height="400" viewBox="0 0 540 400" style="position: absolute; inset: 0" aria-hidden="true">
                 <path d="M236 50 C318 50 318 200 392 200" fill="none" stroke="#2DD4BF" stroke-opacity=".18" stroke-width="6" />
                 <path class="flow" d="M236 50 C318 50 318 200 392 200" fill="none" stroke="#2DD4BF" stroke-width="2" />
                 <path d="M236 150 C318 150 318 200 392 200" fill="none" stroke="#E01E5A" stroke-opacity=".18" stroke-width="6" />
@@ -33,20 +32,20 @@
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #E01E5A; box-shadow: 0 0 14px #E01E5A; offset-path: path('M236 150 C318 150 318 200 392 200'); animation-delay: 0.6s"></span>
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #7B83EB; box-shadow: 0 0 14px #7B83EB; offset-path: path('M236 250 C318 250 318 200 392 200'); animation-delay: 1.2s"></span>
               <span class="pk" style="position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FBBF24; box-shadow: 0 0 14px #FBBF24; offset-path: path('M236 350 C318 350 318 200 392 200'); animation-delay: 1.7999999999999998s"></span>
-              <div class="ng" style="position: absolute; left: 0; top: 16px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2DD4BF55; background: linear-gradient(135deg, #2DD4BF14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #2DD4BF; animation-delay: 0.0s">
+              <div class="lc ng" style="position: absolute; left: 0; top: 16px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #2DD4BF55; background: linear-gradient(135deg, #2DD4BF14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #2DD4BF; animation-delay: 0.0s">
                 <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+                  <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M3 7l9 6 9-6" />
                   </svg>
                 </span>
                 <span style="display: flex; flex-direction: column; min-width: 0">
-                  <span style="color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Company Email</span>
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #2DD4BF; white-space: nowrap">Sign up on the web</span>
+                  <span style="color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Web</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #2DD4BF; white-space: nowrap">Sign up at vaptfix.ai</span>
                 </span>
                 <span class="pl" style="margin-left: auto; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E"></span>
               </div>
-              <div class="ng" style="position: absolute; left: 0; top: 116px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #E01E5A55; background: linear-gradient(135deg, #E01E5A14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #E01E5A; animation-delay: 0.6s">
+              <div class="lc ng" style="position: absolute; left: 0; top: 116px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #E01E5A55; background: linear-gradient(135deg, #E01E5A14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #E01E5A; animation-delay: 0.6s">
                 <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
                   <img :src="slackIcon" alt="" style="width: 24px; height: 24px" />
                 </span>
@@ -56,7 +55,7 @@
                 </span>
                 <span class="pl" style="margin-left: auto; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E"></span>
               </div>
-              <div class="ng" style="position: absolute; left: 0; top: 216px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #7B83EB55; background: linear-gradient(135deg, #7B83EB14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #7B83EB; animation-delay: 1.2s">
+              <div class="lc ng" style="position: absolute; left: 0; top: 216px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #7B83EB55; background: linear-gradient(135deg, #7B83EB14, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #7B83EB; animation-delay: 1.2s">
                 <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
                   <img :src="teamsIcon" alt="" style="width: 24px; height: 24px" />
                 </span>
@@ -66,20 +65,20 @@
                 </span>
                 <span class="pl" style="margin-left: auto; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E"></span>
               </div>
-              <div class="ng" style="position: absolute; left: 0; top: 316px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #FBBF2455; background: linear-gradient(135deg, #FBBF2414, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #FBBF24; animation-delay: 1.7999999999999998s">
+              <div class="lc ng" style="position: absolute; left: 0; top: 316px; width: 236px; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid #FBBF2455; background: linear-gradient(135deg, #FBBF2414, #0E0920 70%); display: flex; align-items: center; gap: 12px; padding: 0 14px; --c: #FBBF24; animation-delay: 1.7999999999999998s">
                 <span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
                   <img :src="googleWorkspaceIcon" alt="" style="width: 24px; height: 24px" />
                 </span>
                 <span style="display: flex; flex-direction: column; min-width: 0">
                   <span style="color: #FFFFFF; font-weight: 600; font-size: 15px; white-space: nowrap">Google Workspace</span>
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #FBBF24; white-space: nowrap">Gmail · Calendar · Drive</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #FBBF24; white-space: nowrap">Coming soon</span>
                 </span>
                 <span class="pl" style="margin-left: auto; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E"></span>
               </div>
               <div style="position: absolute; left: 386px; top: 126px; width: 148px; height: 148px">
                 <span class="spin" style="position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed rgba(45,212,191,.45)"></span>
                 <span class="ring" style="position: absolute; inset: 0; border-radius: 36px; border: 2px solid #2DD4BF"></span>
-                <div style="position: absolute; inset: 0; border-radius: 36px; background: radial-gradient(circle at 50% 30%, #3A2370, #241447 70%); border: 1px solid #2DD4BF; box-shadow: 0 0 60px rgba(45,212,191,.45), inset 0 0 30px rgba(45,212,191,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+                <div class="dz" style="position: absolute; inset: 0; border-radius: 36px; background: radial-gradient(circle at 50% 30%, #3A2370, #241447 70%); border: 1px solid #2DD4BF; box-shadow: 0 0 60px rgba(45,212,191,.45), inset 0 0 30px rgba(45,212,191,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
                   <img :src="markIcon" alt="" style="width: 52px; height: 52px" />
                   <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #FFFFFF; letter-spacing: .04em">VAPTFIX</span>
                   <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: #5EEAD4">ONE JOURNEY</span>
@@ -96,14 +95,14 @@
           <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: #B9B3D1">Four steps. The model writes the plan. A person approves it before anything runs. The plan stays on record with the finding it came from and the model that wrote it.</p>
         </div>
         <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px">
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; color: #2DD4BF; text-shadow: 0 0 18px #2DD4BF66">01</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; border: 1px solid #2DD4BF; color: #2DD4BF">RULES</span>
             </div>
             <div style="margin: 14px 0 4px; border-radius: 12px; overflow: hidden">
-              <svg width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
+              <svg class="sd" width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
                 <g font-family="JetBrains Mono" font-size="9">
                   <g class="ing1">
                     <rect x="8" y="14" width="62" height="20" rx="5" fill="#0B0718" stroke="#2DD4BF" />
@@ -125,16 +124,16 @@
               </svg>
             </div>
             <h3 style="margin: 12px 0 8px; font-size: 22px; color: #FFFFFF">Ingest</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Findings come in from an uploaded assessment. Accepted today: Nessus files, AWS Security Hub exports, and custom assessment files. VAPTFIX reads the file for assets, findings, severity, and the technical evidence already in the report.</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Findings come in from an uploaded assessment. Accepted formats are Nessus files, AWS Security Hub exports and custom assessment files. VAPTFIX reads the assets, findings, severity and technical evidence already in the report.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; color: #FBBF24; text-shadow: 0 0 18px #FBBF2466">02</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; border: 1px solid #FBBF24; color: #FBBF24">RULES</span>
             </div>
             <div style="margin: 14px 0 4px; border-radius: 12px; overflow: hidden">
-              <svg width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
+              <svg class="si" width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
                 <g font-family="JetBrains Mono" font-size="9">
                   <g class="srt" style="--y:-48px">
                     <rect x="10" y="72" width="220" height="18" rx="5" fill="rgba(180,35,24,.25)" stroke="#b42318" />
@@ -152,17 +151,17 @@
                 <text x="10" y="14" font-family="JetBrains Mono" font-size="8" fill="#8E88A8">RANK BY SEVERITY → OWNER</text>
               </svg>
             </div>
-            <h3 style="margin: 12px 0 8px; font-size: 22px; color: #FFFFFF">Prioritise</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Each finding is ranked by severity. This step is rules and ownership in VAPTFIX. The model does not decide priority.</p>
+            <h3 style="margin: 12px 0 8px; font-size: 22px; color: #FFFFFF">Prioritize</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Each finding is ranked by severity. VAPTFIX does this with set rules and ownership. The model does not decide priority.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid #9BD34A; background: linear-gradient(160deg, rgba(118,185,0,.12), #0E0920 60%); border-radius: 18px; padding: 24px; box-shadow: 0 0 40px rgba(118,185,0,.15)">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid #9BD34A; background: linear-gradient(160deg, rgba(118,185,0,.12), #0E0920 60%); border-radius: 18px; padding: 24px; box-shadow: 0 0 40px rgba(118,185,0,.15)">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; color: #9BD34A; text-shadow: 0 0 18px #9BD34A66">03</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; border: 1px solid #9BD34A; color: #9BD34A">MODEL</span>
             </div>
             <div style="margin: 14px 0 4px; border-radius: 12px; overflow: hidden">
-              <div style="height: 110px; box-sizing: border-box; border-radius: 10px; background: #0B0718; border: 1px solid rgba(118,185,0,.35); padding: 10px 12px; font-family: JetBrains Mono, monospace; font-size: 10px; line-height: 1.7; overflow: hidden">
+              <div class="dz" style="height: 110px; box-sizing: border-box; border-radius: 10px; background: #0B0718; border: 1px solid rgba(118,185,0,.35); padding: 10px 12px; font-family: JetBrains Mono, monospace; font-size: 10px; line-height: 1.7; overflow: hidden">
                 <div style="color: #B5E46B">nim.plan(finding #417)</div>
                 <div class="ln" style="color: #C9C3DE; animation-delay: .4s">1. back up sshd_config</div>
                 <div class="ln" style="color: #C9C3DE; animation-delay: .9s">2. disable weak ciphers</div>
@@ -171,16 +170,16 @@
               </div>
             </div>
             <h3 style="margin: 12px 0 8px; font-size: 22px; color: #FFFFFF">Plan</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">This is the step the model performs. NVIDIA NIM processes the ingested finding and generates a remediation plan: ordered steps, a script where automation applies, instructions to verify the fix, and rollback guidance. Nothing in that plan runs automatically. A person on your team must approve it first. VAPTFIX stores the plan alongside the source finding and records which NVIDIA model generated the remediation steps, preserving traceability between the original finding and the proposed fix.</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">This is the step the model performs. NVIDIA NIM processes the ingested finding and generates a remediation plan: ordered steps, a script where automation applies, instructions to verify the fix, and rollback guidance. Nothing in that plan runs automatically. A person on your team must approve it first. VAPTFIX stores the plan with the original finding and records which NVIDIA model generated it, so every fix can be traced back to its source.</p>
           </div>
-          <div class="lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
+          <div class="lc lift" style="position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0E0920; border-radius: 18px; padding: 24px; box-shadow: none">
             <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px"></div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 700; color: #7B83EB; text-shadow: 0 0 18px #7B83EB66">04</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; border: 1px solid #7B83EB; color: #7B83EB">HUMAN-APPROVED</span>
             </div>
             <div style="margin: 14px 0 4px; border-radius: 12px; overflow: hidden">
-              <svg width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
+              <svg class="sd" width="100%" height="110" viewBox="0 0 240 110" aria-hidden="true">
                 <g font-family="JetBrains Mono" font-size="9">
                   <rect x="10" y="10" width="220" height="90" rx="10" fill="#0B0718" stroke="rgba(123,131,235,.5)" />
                   <text x="22" y="30" fill="#C7CAFB">✓ approved by @ravi</text>
@@ -192,7 +191,7 @@
               </svg>
             </div>
             <h3 style="margin: 12px 0 8px; font-size: 22px; color: #FFFFFF">Execute</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Approved work runs in the order on the plan, in the website, Slack, or Microsoft Teams. A step that changes a system waits for approval. If the change should not stand, the team stops it and follows the rollback written in the plan. The model does not execute the fix.</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #C9C3DE">Approved work is carried out in the order set in the plan, from the website, Slack or Microsoft Teams. A step that changes a system waits for approval. If a change needs to be reversed, the team stops and follows the rollback steps in the plan. The model does not execute the fix.</p>
           </div>
         </div>
       </section>
@@ -202,7 +201,7 @@
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// ONBOARDING JOURNEYS</div>
             <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Pick your entry point</h2>
           </div>
-          <div role="tablist" aria-label="Onboarding journey" style="margin: 30px auto 0; max-width: 840px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 6px; padding: 6px; border-radius: 16px; background: #0E0920; border: 1px solid rgba(255,255,255,.1)">
+          <div class="lc" role="tablist" aria-label="Onboarding journey" style="margin: 30px auto 0; max-width: 1080px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 6px; padding: 6px; border-radius: 16px; background: #0E0920; border: 1px solid rgba(255,255,255,.1)">
             <button v-for="(tb, tbIndex) in tabs" :key="tbIndex" type="button" role="tab" :aria-selected="tb.sel" @click="tb.pick" style="cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 11px; padding: 13px 10px; font: 600 14px Inter, sans-serif" :style="{ background: tb.bg, color: tb.fg, boxShadow: tb.glow }"><img v-if="tb.img" :src="tb.img" alt="" style="width: 18px; height: 18px; border-radius: 4px; background: #FFFFFF" />{{ tb.label }}</button>
           </div>
           <div :key="activeChannel" class="tb" style="margin-top: 36px">
@@ -223,8 +222,8 @@
               <div style="position: relative; margin-top: 20px; padding-left: 34px">
                 <div style="position: absolute; left: 17px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, #2DD4BF, rgba(123,131,235,.4))"></div>
                 <div v-for="(s, sIndex) in p.steps" :key="sIndex" style="position: relative; margin-bottom: 14px">
-                  <span class="lit" style="position: absolute; left: -34px; top: 14px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700" :style="{ animationDelay: s.delay }">{{ s.no }}</span>
-                  <div class="lift" style="margin-left: 16px; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 14px; padding: 16px 18px">
+                  <span class="lc lit" style="position: absolute; left: -34px; top: 14px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(45,212,191,.25); background: #0E0920; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700" :style="{ animationDelay: s.delay }">{{ s.no }}</span>
+                  <div class="lc lift" style="margin-left: 16px; border: 1px solid rgba(255,255,255,.09); background: #0E0920; border-radius: 14px; padding: 16px 18px">
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
                       <span style="font-size: 17px; font-weight: 700; color: #FFFFFF">{{ s.t }}</span>
                       <span v-if="s.tag" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em; padding: 3px 7px; border-radius: 5px" :style="{ border: `1px solid ${s.tagColor}`, color: s.tagColor }">{{ s.tag }}</span>
@@ -246,10 +245,10 @@
                   </div>
                 </div>
               </div>
-              <div v-if="p.channels.length" style="margin: 6px 0 0 50px; border: 1px solid rgba(45,212,191,.35); border-radius: 14px; padding: 16px; background: #0B0718">
+              <div class="lc" v-if="p.channels.length" style="margin: 6px 0 0 50px; border: 1px solid rgba(45,212,191,.35); border-radius: 14px; padding: 16px; background: #0B0718">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #8E88A8">{{ p.chTitle }}</div>
                 <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px">
-                  <div v-for="(ch, chIndex) in p.channels" :key="chIndex" class="lit" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,.2); background: rgba(14,9,32,.9)" :style="{ animationDelay: ch.delay }">{{ ch.x }}</div>
+                  <div v-for="(ch, chIndex) in p.channels" :key="chIndex" class="lc2 lit" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,.2); background: rgba(14,9,32,.9)" :style="{ animationDelay: ch.delay }">{{ ch.x }}</div>
                 </div>
               </div>
             </div>
@@ -262,6 +261,7 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
 
     <SignUpModal v-if="showSignInModal" :show="showSignInModal" @close="closeModal" />
     <AdminSignUpModal v-if="showAdminSignUpModal" :show="showAdminSignUpModal" @close="closeAdminSignUpModal" @open-signin="handleOpenSignIn" />
@@ -271,7 +271,7 @@
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import SignUpModal from '@/components/admin-component/SignUpModal.vue';
 import AdminSignUpModal from '@/components/admin-component/AdminSignUpModal.vue';
 import { SEV } from '@/utils/severityColors';
@@ -288,10 +288,10 @@ import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 const CHANNELS = [
-  { id: 'email', label: 'Company Email' },
+  { id: 'email', label: 'Web' },
   { id: 'slack', label: 'Slack', img: slackIcon },
   { id: 'teams', label: 'Microsoft Teams', img: teamsIcon },
-  { id: 'gws', label: 'Google Workspace', img: googleWorkspaceIcon },
+  { id: 'gws', label: 'Google Workspace · Coming soon', img: googleWorkspaceIcon },
 ];
 const TAG_COLORS = {
   VAPTFIX: '#2DD4BF',
@@ -305,7 +305,7 @@ const RISK_COLORS = { Critical: SEV.critical, High: SEV.high, Medium: SEV.medium
 
 export default {
   name: 'HowVaptfixWorksView',
-  components: { PageRain, Header, Footer, MatrixRain, SignUpModal, AdminSignUpModal },
+  components: { ThreatRadar, PageRain, Header, Footer, SignUpModal, AdminSignUpModal },
 
   data() {
     return {
@@ -467,10 +467,4 @@ export default {
 @media (prefers-reduced-motion: reduce) {
   .vfx .ng, .vfx .ing1, .vfx .srt, .vfx .exb, .vfx .exd { animation: none; }
 }
-</style>
-
-<style>
-/* Light theme: the entry-point cards fade in from see-through, which turns pale on the
-   light page. A dark base keeps them like the dark design. */
-html.vf-light .vfx .ng { background-color: #0E0920 !important; }
 </style>

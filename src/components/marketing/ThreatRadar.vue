@@ -1,6 +1,6 @@
 <template>
   <div v-if="feed && !paused" class="radar">
-    <div v-if="open" id="threat-radar-panel" class="radar-panel" role="dialog" aria-label="Live threat radar">
+    <div v-if="open" id="threat-radar-panel" class="lc radar-panel" role="dialog" aria-label="Live threat radar">
       <div class="radar-head">
         <span class="pl radar-dot radar-dot-glow"></span>
         <span class="radar-title">Live threat radar</span>
@@ -38,7 +38,7 @@
         <router-link to="/live" class="radar-all">All live disclosures →</router-link>
       </div>
     </div>
-    <button type="button" class="radar-pill" :aria-expanded="open" aria-controls="threat-radar-panel" @click="open = !open">
+    <button type="button" class="lc radar-pill" :aria-expanded="open" aria-controls="threat-radar-panel" @click="open = !open">
       <span class="pl radar-dot"></span>
       <span>
         <template v-if="feed.newToday"><b>{{ feed.newToday }}</b> new today</template>
@@ -106,6 +106,7 @@ export default {
 </script>
 
 <style scoped>
+/* The --vf... colours exist in the light theme only (src/assets/vfx-theme.css). */
 .radar, .radar * { box-sizing: border-box; }
 .radar {
   position: fixed;
@@ -141,32 +142,32 @@ export default {
 .radar-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(45, 212, 191, .16); }
 .radar-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; }
 .radar-dot-glow { box-shadow: 0 0 10px #ef4444; }
-.radar-title { flex: 1; font-weight: 700; font-size: 15px; color: #fff; }
-.radar-count { font-size: 12px; color: #b9b3d1; }
-.radar-min { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .07); color: #fff; font-weight: 600; font-size: 18px; }
+.radar-title { flex: 1; font-weight: 700; font-size: 15px; color: var(--vfffffff, #fff); }
+.radar-count { font-size: 12px; color: var(--vfb9b3d1, #b9b3d1); }
+.radar-min { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: var(--vfw08, rgba(255, 255, 255, .07)); color: var(--vfffffff, #fff); font-weight: 600; font-size: 18px; }
 .radar-tabs { display: flex; flex: none; gap: 6px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; }
 .radar-tabs::-webkit-scrollbar { display: none; }
-.radar-tab { flex: none; padding: 6px 11px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; background: transparent; color: #b9b3d1; font-weight: 600; font-size: 12.5px; }
+.radar-tab { flex: none; padding: 6px 11px; border: 1px solid var(--vfbd, rgba(255, 255, 255, .14)); border-radius: 999px; background: transparent; color: var(--vfb9b3d1, #b9b3d1); font-weight: 600; font-size: 12.5px; }
 .radar-tab.is-on { background: #2dd4bf; border-color: #2dd4bf; color: #07040f; }
 .radar-list { min-height: 0; max-height: 330px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(45, 212, 191, .4) transparent; }
-.radar-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, .05); color: inherit; }
+.radar-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--vfbd, rgba(255, 255, 255, .05)); color: inherit; }
 .radar-row:hover { background: rgba(45, 212, 191, .06); }
 .radar-sev { width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; }
 .radar-text { min-width: 0; }
-.radar-name { display: block; overflow: hidden; color: #fff; font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
-.radar-meta { display: block; margin-top: 2px; color: #b9b3d1; font-size: 12px; }
-.radar-id { color: #5eead4; font-family: 'JetBrains Mono', monospace; }
-.radar-date { color: #8e88a8; font-size: 12px; white-space: nowrap; }
-.radar-empty { margin: 0; padding: 26px 16px; border-top: 1px solid rgba(255, 255, 255, .05); color: #b9b3d1; font-size: 13.5px; }
+.radar-name { display: block; overflow: hidden; color: var(--vfffffff, #fff); font-size: 13.5px; text-overflow: ellipsis; white-space: nowrap; }
+.radar-meta { display: block; margin-top: 2px; color: var(--vfb9b3d1, #b9b3d1); font-size: 12px; }
+.radar-id { color: var(--vf5eead4, #5eead4); font-family: 'JetBrains Mono', monospace; }
+.radar-date { color: var(--vf8e88a8, #8e88a8); font-size: 12px; white-space: nowrap; }
+.radar-empty { margin: 0; padding: 26px 16px; border-top: 1px solid var(--vfbd, rgba(255, 255, 255, .05)); color: var(--vfb9b3d1, #b9b3d1); font-size: 13.5px; }
 .radar-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-top: 1px solid rgba(45, 212, 191, .16); }
 .radar-cta { padding: 11px 14px; border: 0; border-radius: 10px; background: #2dd4bf; color: #07040f; font-weight: 600; font-size: 14px; }
 .radar-cta:hover { background: #5eead4; }
-.radar-all { color: #2dd4bf; font-size: 13px; }
-.radar-all:hover { color: #5eead4; }
-.radar-pill { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 11px 16px; border: 1px solid rgba(45, 212, 191, .45); border-radius: 999px; background: rgba(14, 9, 32, .96); color: #e9e5f5; font-weight: 500; font-size: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 30px rgba(45, 212, 191, .15); }
-.radar-pill b { color: #fff; font-weight: 700; }
-.radar-pill .radar-hot { color: #fca5a5; }
-.radar-chevron { color: #2dd4bf; }
+.radar-all { color: var(--vf2dd4bf, #2dd4bf); font-size: 13px; }
+.radar-all:hover { color: var(--vf5eead4, #5eead4); }
+.radar-pill { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 11px 16px; border: 1px solid rgba(45, 212, 191, .45); border-radius: 999px; background: rgba(14, 9, 32, .96); color: var(--vfe9e5f5, #e9e5f5); font-weight: 500; font-size: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5), 0 0 30px rgba(45, 212, 191, .15); }
+.radar-pill b { color: var(--vfffffff, #fff); font-weight: 700; }
+.radar-pill .radar-hot { color: var(--vffca5a5, #fca5a5); }
+.radar-chevron { color: var(--vf2dd4bf, #2dd4bf); }
 .pl { animation: radar-pulse 1.6s ease-in-out infinite; }
 @keyframes radar-pulse { 50% { opacity: .3; } }
 

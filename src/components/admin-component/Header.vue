@@ -1,7 +1,7 @@
 <template>
   <main>
     <nav class="navbar navbar-expand-xl fixed-top" :class="{ 'is-solid': !isMarketingPage }">
-      <div class="container-fluid nav-inner" :class="{ 'has-live': isHomePage }">
+      <div class="container-fluid nav-inner">
         <router-link :to="appHomePath" class="nav-brand">
           <img v-if="lightTheme && isMarketingPage" src="@/assets/images/vaptfix-ai-logo-black.svg" alt="VAPTFIX home" width="176" height="40">
           <img v-else src="@/assets/images/vaptfix-ai-logo.svg" alt="VAPTFIX home" width="176" height="40">
@@ -575,10 +575,10 @@ export default {
 }
 
 .nav-inner {
-  max-width: 1308px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 0 24px !important;
-  gap: 22px;
+  gap: 14px;
 }
 
 .nav-brand img {
@@ -616,23 +616,6 @@ export default {
   color: #fca5a5;
 }
 
-/* Room between the last link (Partners) and the Experience As button. */
-@media (min-width: 1200px) {
-  .header-cta { margin-left: 28px; }
-}
-
-/* The home page has one more link (Live Threats), so its header row is wider. */
-.nav-inner.has-live { max-width: 1440px; }
-
-@media (min-width: 1200px) and (max-width: 1499.98px) {
-  .nav-inner.has-live { gap: 12px; }
-  .nav-inner.has-live .nav-brand img { width: 140px; height: 32px; }
-  .nav-inner.has-live .navbar-nav { gap: 14px; }
-  .nav-inner.has-live .navbar .navbar-nav .nav-link,
-  .nav-inner.has-live .navbar-nav .nav-link { font-size: 13px; }
-  .nav-inner.has-live .header-cta { margin-left: 14px; gap: 10px !important; }
-}
-
 /* ── Partners dropdown to match website theme ── */
 .dropdown-menu {
   background: #0e0920;
@@ -660,16 +643,20 @@ export default {
 }
 
 .nav-signin {
-  padding: 12px 6px;
-  border: 0;
-  background: transparent;
-  color: #e9e5f5;
+  padding: 11px 18px;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.08);
+  color: #ffffff;
   font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .nav-signin:hover {
-  color: #5eead4;
+  background: rgba(45, 212, 191, 0.18);
+  border-color: #2dd4bf;
 }
 
 .nav-start {
@@ -696,12 +683,25 @@ export default {
   .nav-start { animation: none; }
 }
 
-/* The full link row only just fits here. */
-@media (min-width: 1200px) and (max-width: 1299.98px) {
-  .nav-inner { gap: 14px; }
-  .header-cta { margin-left: 16px; }
-  .nav-brand img { width: 154px; height: 35px; }
+/* One line from the logo to Get Started. */
+@media (min-width: 1200px) {
   .navbar-nav { gap: 16px; }
+  .navbar .navbar-nav .nav-link { font-size: 13.5px; }
+  .header-cta { gap: 14px !important; }
+  .header-cta :deep(summary),
+  .nav-signin,
+  .nav-start { padding-left: 15px; padding-right: 15px; font-size: 13.5px; }
+}
+
+@media (min-width: 1200px) and (max-width: 1389.98px) {
+  .nav-inner { gap: 10px; padding: 0 16px !important; }
+  .nav-brand img { width: 141px; height: 32px; }
+  .navbar-nav { gap: 12px; }
+  .navbar .navbar-nav .nav-link { font-size: 13px; }
+  .header-cta { gap: 10px !important; }
+  .header-cta :deep(summary),
+  .nav-signin,
+  .nav-start { padding-left: 12px; padding-right: 12px; font-size: 13px; }
 }
 
 @media (max-width: 1199.98px) {
@@ -756,9 +756,9 @@ export default {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: #e9e5f5;
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.07);
+  color: #5eead4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -792,17 +792,11 @@ html.vf-light .navbar .navbar-nav .nav-link-current {
 }
 
 html.vf-light .nav-signin {
-  color: #1e293b;
-}
-
-html.vf-light .nav-signin:hover {
-  color: #0d9488;
+  color: #0f172a;
 }
 
 html.vf-light .nav-theme {
-  color: #0f172a;
-  border-color: rgba(15, 23, 42, 0.16);
-  background: rgba(15, 23, 42, 0.04);
+  color: #0f766e;
 }
 
 html.vf-light .navbar-toggler {

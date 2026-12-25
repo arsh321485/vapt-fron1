@@ -5,7 +5,6 @@
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
       <section class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div class="live-hero">
           <div class="live-eyebrow"><span class="pl live-dot"></span>LIVE THREATS</div>
@@ -65,20 +64,21 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import { FEED_TABS, FEED_TTL_MS, SEVERITY_COLORS, formatFeedDate, loadThreatFeed } from '@/services/threatFeed';
 import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
 export default {
   name: 'LiveThreatsView',
-  components: { PageRain, Header, Footer, MatrixRain },
+  components: { ThreatRadar, PageRain, Header, Footer },
   data() {
     return {
       feed: null,

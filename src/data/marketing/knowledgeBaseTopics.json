@@ -52,6 +52,12 @@
         "step": false
       },
       {
+        "t": "li",
+        "k": "",
+        "x": "Native workflows inside Slack and Microsoft Teams, with Google Workspace coming soon",
+        "step": false
+      },
+      {
         "t": "h",
         "x": "Implementation"
       },
@@ -147,7 +153,7 @@
       {
         "t": "li",
         "k": "Guided Remediation",
-        "x": "The assigned team is provided guided remediation steps and escalation support",
+        "x": "The assigned team is provided guided remediation steps and escalation support, on the website or inside Slack or Microsoft Teams (Google Workspace coming soon)",
         "step": true
       },
       {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div role="tablist" aria-label="Choose the app" style="margin: 0 auto 22px; width: fit-content; display: flex; gap: 6px; padding: 5px; border-radius: 14px; background: #0E0920; border: 1px solid rgba(255,255,255,.12)">
+    <div class="lc" role="tablist" aria-label="Choose the app" style="margin: 0 auto 22px; width: fit-content; display: flex; gap: 6px; padding: 5px; border-radius: 14px; background: #0E0920; border: 1px solid rgba(255,255,255,.12)">
       <button
         v-for="t in appTabs"
         :key="t.id"
@@ -17,7 +17,7 @@
 
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
       <div style="flex: 3 1 760px; min-width: 0">
-        <div style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(45,212,191,.35); background: #0B0718; box-shadow: 0 20px 60px rgba(0,0,0,.45)">
+        <div class="dz" style="position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(45,212,191,.35); background: #0B0718; box-shadow: 0 20px 60px rgba(0,0,0,.45)">
           <!-- App title bar -->
           <div style="display: flex; align-items: center; gap: 10px; padding: 9px 12px" :style="{ background: app.top }">
             <span style="width: 9px; height: 9px; border-radius: 50%; background: #EF4444"></span>
@@ -29,8 +29,23 @@
           </div>
 
           <div class="dm-screen" style="height: 470px">
+            <!-- SCREENSHOT -->
+            <div v-if="shot" :key="sceneIndex" class="dm-light" style="height: 100%; display: flex; flex-direction: column; background: #F5F5F5">
+              <div style="flex: none; display: flex; align-items: center; gap: 10px; height: 42px; box-sizing: border-box; padding: 0 14px; border-bottom: 1px solid #E1E1E1; background: #FFFFFF">
+                <span style="flex: none; width: 24px; height: 24px; border-radius: 50%; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700" :style="{ background: shot.avBg }">{{ shot.role[0] }}</span>
+                <span style="font-size: 13px; font-weight: 700; color: #242424">{{ shot.role }}</span>
+                <span style="min-width: 0; margin-left: auto; font-size: 12.5px; color: #616161; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ shot.chan }}</span>
+              </div>
+              <div style="flex: 1; min-height: 0; overflow: hidden; padding: 0 12px">
+                <div style="position: relative; width: 100%; margin: 0 auto; transition: transform .12s linear" :style="{ maxWidth: shot.maxWidth, transform: `translateY(min(0px, calc((428px - 100%) * ${shot.pan})))` }">
+                  <img :src="shot.src" :alt="shot.alt" style="display: block; width: 100%; height: auto" :style="{ aspectRatio: shot.ratio }" />
+                  <span v-if="shot.cursor" aria-hidden="true" style="position: absolute; width: 0; height: 0" :style="{ left: `${shot.x}%`, top: `${shot.y}%` }"><span :class="cursorClass" style="left: 0; top: 0"><svg width="30" height="34" viewBox="0 0 30 34"><path :d="CURSOR" fill="#FFFFFF" stroke="#07040F" stroke-width="2" stroke-linejoin="round" /></svg></span></span>
+                </div>
+              </div>
+            </div>
+
             <!-- CHAT -->
-            <div v-if="scene.view === 'chat'" class="dm-chat" style="display: grid; grid-template-columns: 210px minmax(0, 1fr); height: 100%">
+            <div v-else-if="scene.view === 'chat'" class="dm-chat" style="display: grid; grid-template-columns: 210px minmax(0, 1fr); height: 100%">
               <div class="dm-side" style="padding: 12px 8px; overflow: hidden" :style="{ background: app.side }">
                 <div style="padding: 4px 8px 10px; font-size: 13.5px; font-weight: 700; color: #FFFFFF">{{ app.space }}</div>
                 <div
@@ -164,6 +179,8 @@
             <div style="flex: 1 1 200px; position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.12)">
               <div style="height: 100%; background: #2DD4BF; border-radius: 4px" :style="{ width: `${percent}%` }"></div>
               <span v-for="t in ticks" :key="t" style="position: absolute; top: -3px; width: 2px; height: 14px; background: rgba(255,255,255,.45)" :style="{ left: `${t}%` }"></span>
+              <input class="dm-seek" type="range" min="0" :max="total" :step="sceneMs / 4" :value="seekValue" aria-label="Move through the video" :aria-valuetext="`${fmt(time)} of ${fmt(total)}, step ${sceneIndex + 1}`" @input="seek" />
+              <span class="dm-knob" :style="{ left: `${percent}%` }"></span>
             </div>
             <span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9B3D1">{{ fmt(time) }} / {{ fmt(total) }}</span>
             <button type="button" aria-label="Playback speed" class="dm-ctl" style="padding: 0 10px; font: 700 12px 'JetBrains Mono', monospace" @click="cycleSpeed">{{ speed }}×</button>
@@ -188,7 +205,7 @@
       </div>
 
       <!-- Chapters -->
-      <div style="flex: 1 1 280px; min-width: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0E0920; padding: 14px">
+      <div class="lc" style="flex: 1 1 280px; min-width: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #0E0920; padding: 14px">
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #8E88A8; padding: 4px 6px 10px">CHAPTERS · CLICK TO JUMP</div>
         <div style="display: flex; flex-direction: column; gap: 4px">
           <button
@@ -199,7 +216,7 @@
             :style="{ border: `1px solid ${c.on ? '#2DD4BF' : 'transparent'}`, background: c.on ? 'rgba(45,212,191,.12)' : 'transparent' }"
             @click="jump(c.start)"
           >
-            <span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11px" :style="{ color: c.on ? '#2DD4BF' : '#8E88A8' }">{{ fmt(c.start * SCENE_MS) }}</span>
+            <span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11px" :style="{ color: c.on ? '#2DD4BF' : '#8E88A8' }">{{ fmt(c.start * sceneMs) }}</span>
             <span style="font-size: 13.5px" :style="{ color: c.on ? '#FFFFFF' : '#C9C3DE' }">{{ c.t }}</span>
           </button>
         </div>
@@ -210,6 +227,7 @@
 
 <script>
 import DEMO from '@/data/marketing/experienceDemo.json';
+import TEAMS_SHOTS from '@/data/marketing/experienceDemoShots.json';
 import teamsIcon from '@/assets/images/teams.png';
 import slackIcon from '@/assets/images/slack.png';
 
@@ -217,6 +235,12 @@ const SCENE_MS = 3200;
 const TICK_MS = 100;
 // The click lands this far into each scene.
 const PRESS_AT = 0.72;
+// The screenshots of the Teams demo, by file name without extension. Until every picture of
+// experienceDemoShots.json is in this folder, the Teams demo plays its chat version instead.
+const SHOT_FILES = import.meta.glob('@/assets/images/experience/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
+const SHOTS = Object.fromEntries(Object.entries(SHOT_FILES).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]));
+const HAS_SHOTS = TEAMS_SHOTS.scenes.every((s) => !s.img || SHOTS[s.img]);
+const APPS = { ...DEMO, teams: HAS_SHOTS ? TEAMS_SHOTS : DEMO.teams };
 const LOGOS = { teams: teamsIcon, slack: slackIcon };
 const PEOPLE = { bot: ['VAPTFIX', '#241447'], priya: ['Priya · Admin', '#0D9488'], karan: ['Karan · Patch Management', '#4F46E5'] };
 const CURSOR = 'M3 2 L3 26 L9.5 20 L14 31 L18.5 29 L14 18.5 L23 18.5 Z';
@@ -227,21 +251,54 @@ const CURSOR = 'M3 2 L3 26 L9.5 20 L14 31 L18.5 29 L14 18.5 L23 18.5 Z';
  */
 export default {
   name: 'DemoPlayer',
+  emits: ['summary'],
   data() {
     return {
       appId: 'teams',
       time: 0,
       playing: false,
-      speed: 2, // Plays at 2× by default; the speed button still cycles through 1× and 1.5×.
+      speed: 1,
       clicks: true,
       music: true,
-      SCENE_MS,
       CURSOR,
     };
   },
   computed: {
     app() {
-      return DEMO[this.appId];
+      return APPS[this.appId];
+    },
+    sceneMs() {
+      return this.app.scn || SCENE_MS;
+    },
+    /** What the page's intro line says about this demo. */
+    summary() {
+      return { appName: this.app.appName, length: this.fmt(this.total) };
+    },
+    /** The screenshot of this scene: it pans down, and back up when the click lands near the top. */
+    shot() {
+      const s = this.scene;
+      if (s.view !== 'shot') return null;
+      const f = this.sceneTime / this.sceneMs;
+      const seg = (a, b) => Math.max(0, Math.min(1, (f - a) / (b - a)));
+      let pan = 0;
+      if (this.time > 0) pan = s.x && s.y < 45 ? seg(0.12, 0.38) - seg(0.46, 0.62) : seg(0.15, 0.55);
+      return {
+        src: SHOTS[s.img],
+        alt: `${s.title} in Microsoft Teams`,
+        role: s.role,
+        avBg: s.role.startsWith('P') ? '#0D9488' : '#4F46E5',
+        chan: s.chan,
+        maxWidth: `${Math.round(s.w * 1.08)}px`,
+        ratio: `${s.w} / ${s.h}`,
+        pan: Math.round(pan * 1000) / 1000,
+        x: s.x,
+        y: s.y,
+        cursor: !!s.x && f > 0.5,
+      };
+    },
+    seekValue() {
+      const step = this.sceneMs / 4;
+      return Math.min(this.total, Math.round(this.time / step) * step);
     },
     appLogo() {
       return LOGOS[this.app.logo];
@@ -256,31 +313,31 @@ export default {
       return this.app.scenes.length;
     },
     total() {
-      return this.sceneCount * SCENE_MS;
+      return this.sceneCount * this.sceneMs;
     },
     sceneIndex() {
-      return Math.min(this.sceneCount - 1, Math.floor(this.time / SCENE_MS));
+      return Math.min(this.sceneCount - 1, Math.floor(this.time / this.sceneMs));
     },
     scene() {
       return this.app.scenes[this.sceneIndex];
     },
     sceneTime() {
-      return this.time - this.sceneIndex * SCENE_MS;
+      return this.time - this.sceneIndex * this.sceneMs;
     },
     pressed() {
-      return this.sceneTime > SCENE_MS * PRESS_AT;
+      return this.sceneTime > this.sceneMs * PRESS_AT;
     },
     pressedClass() {
       return this.pressed ? 'dm-press' : '';
     },
     cursorOn() {
-      return this.sceneTime > SCENE_MS * 0.36 || (this.time > 0 && !this.playing && this.sceneTime > 0);
+      return this.sceneTime > this.sceneMs * 0.36 || (this.time > 0 && !this.playing && this.sceneTime > 0);
     },
     cursorClass() {
       return `dm-cur${this.pressed ? ' dm-click' : ''}`;
     },
     progress() {
-      return Math.min(100, Math.round((this.sceneTime / (SCENE_MS * 0.8)) * 100));
+      return Math.min(100, Math.round((this.sceneTime / (this.sceneMs * 0.8)) * 100));
     },
     percent() {
       return Math.round((this.time / this.total) * 1000) / 10;
@@ -330,6 +387,14 @@ export default {
       });
     },
   },
+  watch: {
+    summary: {
+      immediate: true,
+      handler(value) {
+        this.$emit('summary', value);
+      },
+    },
+  },
   beforeUnmount() {
     this.stopTimer();
     this.stopMusic();
@@ -368,12 +433,12 @@ export default {
       }
       this.time = after;
       // Click sound when the cursor presses this scene's button.
-      const index = Math.floor(after / SCENE_MS);
+      const index = Math.floor(after / this.sceneMs);
       const sc = this.app.scenes[index];
-      const pressAt = SCENE_MS * PRESS_AT;
-      const t0 = before - index * SCENE_MS;
-      const t1 = after - index * SCENE_MS;
-      const hasTarget = sc.view === 'chat' ? sc.msgs.some((m) => m.btns && m.btns.length) : !!sc.btn;
+      const pressAt = this.sceneMs * PRESS_AT;
+      const t0 = before - index * this.sceneMs;
+      const t1 = after - index * this.sceneMs;
+      const hasTarget = sc.view === 'chat' ? sc.msgs.some((m) => m.btns && m.btns.length) : !!(sc.btn || sc.x);
       if (this.clicks && hasTarget && t0 < pressAt && t1 >= pressAt) this.clickSound();
     },
     toggle() {
@@ -388,10 +453,13 @@ export default {
       this.startTimer();
     },
     jump(index) {
-      this.time = Math.max(0, Math.min(this.sceneCount - 1, index)) * SCENE_MS + 1;
+      this.time = Math.max(0, Math.min(this.sceneCount - 1, index)) * this.sceneMs + 1;
       this.playing = true;
       this.startMusic();
       this.startTimer();
+    },
+    seek(e) {
+      this.time = Math.max(1, Math.min(this.total, Number(e.target.value)));
     },
     restart() {
       this.time = 0;
@@ -527,5 +595,45 @@ export default {
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: transparent;
   color: #ffffff;
+}
+
+/* Invisible range input over the progress bar; the knob shows the position. */
+.dm-seek {
+  position: absolute;
+  left: -9px;
+  top: -14px;
+  width: calc(100% + 18px);
+  height: 36px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+  touch-action: pan-y;
+}
+
+.dm-knob {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #2dd4bf;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.15s;
+}
+
+.dm-seek:hover ~ .dm-knob,
+.dm-seek:active ~ .dm-knob {
+  transform: scale(1.25);
+}
+
+.dm-seek:focus-visible ~ .dm-knob {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 </style>

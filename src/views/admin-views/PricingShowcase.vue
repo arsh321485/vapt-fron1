@@ -2,7 +2,6 @@
   <main class="vfx" style="position: relative; isolation: isolate">
     <PageRain />
     <section id="top" class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-      <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55" />
       <div class="scan"></div>
       <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 88px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
         <div v-if="notice || error || overCeiling" class="notices">
@@ -22,17 +21,17 @@
             <a href="#plans" style="border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.03); color: #FFFFFF; font-weight: 500; font-size: 16px; padding: 16px 26px; border-radius: 12px">See plans</a>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9B3D1">
-            <span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.12); padding: 7px 12px; border-radius: 8px"><img :src="slackIcon" alt="" style="width: 14px; height: 14px; border-radius: 3px" /><img :src="teamsIcon" alt="" style="width: 14px; height: 14px" />Slack &amp; Teams native</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.12); padding: 7px 12px; border-radius: 8px"><img :src="slackIcon" alt="" style="width: 14px; height: 14px; border-radius: 3px" /><img :src="teamsIcon" alt="" style="width: 14px; height: 14px" /><img :src="googleWorkspaceIcon" alt="" style="width: 14px; height: 14px; object-fit: contain; flex: none" />Slack &amp; Teams native · Google Workspace coming soon</span>
             <span style="border: 1px solid rgba(255,255,255,.12); padding: 7px 12px; border-radius: 8px">✓ Multiple report uploads</span>
           </div>
         </div>
         <div class="up" style="flex: 1 1 380px; min-width: 0; position: relative; height: 380px">
-          <div class="float" style="position: absolute; left: 0; top: 140px; width: 220px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px">
+          <div class="lc float" style="position: absolute; left: 0; top: 140px; width: 220px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8E88A8">FREEMIUM</div>
             <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$0</div>
             <div style="font-size: 13px; color: #B9B3D1">free for 30 days · 5 IPs</div>
           </div>
-          <div class="float nb" style="position: absolute; right: 0; top: 0; width: 240px; border: 1px solid #2DD4BF; background: rgba(36,20,71,.95); border-radius: 16px; padding: 18px; animation-delay: 1.2s">
+          <div class="lc float nb" style="position: absolute; right: 0; top: 0; width: 240px; border: 1px solid #2DD4BF; background: rgba(36,20,71,.95); border-radius: 16px; padding: 18px; animation-delay: 1.2s">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5EEAD4">MANAGEMENT ONLY</div>
             <div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$300</div>
             <div style="font-size: 13px; color: #D6D1E8">per block · 3 months</div>
@@ -41,7 +40,7 @@
             </div>
             <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8E88A8">100 assets · 1,000 vulns</div>
           </div>
-          <div class="float" style="position: absolute; right: 20px; bottom: 0; width: 260px; border: 1px solid rgba(123,131,235,.5); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px; animation-delay: 2.4s">
+          <div class="lc float" style="position: absolute; right: 20px; bottom: 0; width: 260px; border: 1px solid rgba(123,131,235,.5); background: rgba(14,9,32,.92); border-radius: 16px; padding: 18px; animation-delay: 2.4s">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C3C7F5">MANAGEMENT + TESTING</div>
             <div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #FFFFFF">$300 <span style="font-size: 15px; color: #B9B3D1">+ per asset</span></div>
             <div style="font-size: 13px; color: #B9B3D1">platform fee · 6 months</div>
@@ -59,7 +58,7 @@
         <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Start free. Scale when you're ready.</h2>
       </div>
       <div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-        <div class="lift" style="position: relative; overflow: hidden; flex: 1 1 340px; min-width: 0; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 22px; padding: 30px">
+        <div class="lc lift" style="position: relative; overflow: hidden; flex: 1 1 340px; min-width: 0; border: 1px solid rgba(255,255,255,.14); background: #0E0920; border-radius: 22px; padding: 30px">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8E88A8; letter-spacing: .1em">FREEMIUM</div>
           <div style="margin-top: 6px; font-size: 16px; color: #D6D1E8">Try VAPTFIX with your team</div>
           <div style="margin-top: 18px; display: flex; align-items: baseline; gap: 8px">
@@ -89,7 +88,7 @@
             </li>
             <li style="display: flex; gap: 10px">
               <TickIcon />
-              <span>Straight to Slack or Teams, no web client needed</span>
+              <span>Straight to Slack or Teams, no web client needed (Google Workspace coming soon)</span>
             </li>
             <li style="display: flex; gap: 10px">
               <TickIcon />
@@ -113,7 +112,7 @@
             </li>
           </ul>
         </div>
-        <div class="lift nb" style="position: relative; overflow: hidden; flex: 1.4 1 480px; min-width: 0; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 70%); border-radius: 22px; padding: 30px">
+        <div class="dz lift nb" style="position: relative; overflow: hidden; flex: 1.4 1 480px; min-width: 0; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 70%); border-radius: 22px; padding: 30px">
           <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 3px"></div>
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5EEAD4; letter-spacing: .1em">PREMIUM</div>
@@ -330,9 +329,9 @@
               </tr>
               <tr>
                 <th scope="row" style="color: #B9B3D1; font-weight: 600">Access</th>
-                <td style="color: #E9E5F5">Slack / Teams only</td>
-                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Web dashboard + Slack / Teams</td>
-                <td style="color: #FFFFFF">Web dashboard + Slack / Teams</td>
+                <td style="color: #E9E5F5">Slack / Teams only (Google Workspace coming soon)</td>
+                <td style="background: rgba(45,212,191,.05); color: #FFFFFF">Web dashboard + Slack / Teams (Google Workspace coming soon)</td>
+                <td style="color: #FFFFFF">Web dashboard + Slack / Teams (Google Workspace coming soon)</td>
               </tr>
             </tbody>
           </table>
@@ -346,7 +345,7 @@
         <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #B9B3D1">Choose a plan, add your assets and see exactly what you'll pay. No hidden fees, no surprises.</p>
       </div>
       <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
-        <div style="flex: 1.3 1 520px; min-width: 0; border: 1px solid rgba(45,212,191,.22); background: #0E0920; border-radius: 22px; padding: 28px">
+        <div class="lc" style="flex: 1.3 1 520px; min-width: 0; border: 1px solid rgba(45,212,191,.22); background: #0E0920; border-radius: 22px; padding: 28px">
           <div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">1</span>Choose your plan</div>
           <div role="radiogroup" aria-label="Plan" class="plan-options" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
             <button v-for="(p, pIndex) in plansList" :key="pIndex" type="button" role="radio" :aria-checked="p.on" :disabled="p.locked" @click="p.pick" class="plan-option" style="text-align: left; border-radius: 14px; padding: 14px" :style="{ border: `1px solid ${p.border}`, background: p.bg, boxShadow: p.glow }">
@@ -361,7 +360,7 @@
           <div style="margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">2</span>Tick your assets and set quantities</div>
           <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
             <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="6" rx="1.5" />
                 <rect x="3" y="14" width="18" height="6" rx="1.5" />
                 <circle cx="7" cy="7" r=".8" fill="#2DD4BF" />
@@ -378,7 +377,7 @@
           </div>
           <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
             <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
               </svg>
@@ -393,7 +392,7 @@
           </div>
           <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
             <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
+              <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true">
                 <rect x="7" y="2" width="10" height="20" rx="2" />
                 <path d="M11 18h2" />
               </svg>
@@ -410,7 +409,7 @@
             <div style="margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 8px; background: #2DD4BF; color: #07040F; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">3</span>How many vulnerabilities are in your reports?</div>
             <div class="qty-row" style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07)">
               <span style="flex: none; width: 42px; height: 42px; border-radius: 11px; background: rgba(45,212,191,.1); display: flex; align-items: center; justify-content: center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true">
+                <svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.8" aria-hidden="true">
                   <rect x="8" y="7" width="8" height="12" rx="4" />
                   <path d="M12 7V5M8 11H4M16 11h4M8 15H4M16 15h4M9 4l1.5 2M15 4l-1.5 2" />
                 </svg>
@@ -425,7 +424,7 @@
             </div>
           </template>
         </div>
-        <div class="nb" style="flex: 1 1 380px; min-width: 0; position: relative; overflow: hidden; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 80%); border-radius: 22px; padding: 28px">
+        <div class="dz nb" style="flex: 1 1 380px; min-width: 0; position: relative; overflow: hidden; border: 1px solid #2DD4BF; background: linear-gradient(180deg, #241447, #0E0920 80%); border-radius: 22px; padding: 28px">
           <div class="scan"></div>
           <div style="position: relative">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #5EEAD4">{{ q.title }}</div>
@@ -463,7 +462,7 @@
         </div>
       </div>
     </section>
-    <section style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
+    <section class="dz" style="background: #241447; border-top: 1px solid rgba(45,212,191,.2); border-bottom: 1px solid rgba(45,212,191,.2)">
       <div style="max-width: 1260px; margin: 0 auto; padding: 96px 24px">
         <div style="max-width: 760px">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .14em; color: #2DD4BF">// MANAGEMENT + TESTING</div>
@@ -599,7 +598,7 @@
         <h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -.02em; color: #FFFFFF">Questions, answered</h2>
       </div>
       <div style="margin-top: 36px; display: flex; flex-direction: column; gap: 12px">
-        <div v-for="(item, index) in faqs" :key="item.q" style="background: #0E0920; border-radius: 16px; overflow: hidden" :style="{ border: openFaq === index ? '1px solid rgba(45,212,191,.5)' : '1px solid rgba(255,255,255,.1)' }">
+        <div class="lc" v-for="(item, index) in faqs" :key="item.q" style="background: #0E0920; border-radius: 16px; overflow: hidden" :style="{ border: openFaq === index ? '1px solid rgba(45,212,191,.5)' : '1px solid rgba(255,255,255,.1)' }">
           <button type="button" :aria-expanded="openFaq === index" @click="openFaq = openFaq === index ? -1 : index" style="cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; border: 0; background: transparent; padding: 20px 22px; font: 600 16px Inter, sans-serif; color: #FFFFFF">
             <span>{{ item.q }}</span>
             <span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: rgba(45,212,191,.12); color: #2DD4BF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 18px">{{ openFaq === index ? '−' : '+' }}</span>
@@ -609,7 +608,7 @@
       </div>
     </section>
     <section style="max-width: 1260px; margin: 0 auto; padding: 0 24px 104px">
-      <div style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
+      <div class="dz" style="position: relative; overflow: hidden; border-radius: 28px; padding: 72px 48px; background: radial-gradient(ellipse at 50% 0%, #3A2270 0%, #241447 55%, #160C30 100%); border: 1px solid rgba(45,212,191,.45); box-shadow: 0 0 80px rgba(45,212,191,.18); text-align: center">
         <div class="g" style="position: absolute; inset: 0; opacity: .7"></div>
         <div class="scan"></div>
         <div style="position: relative">
@@ -628,10 +627,10 @@
 
 <script>
 import TickIcon from '@/components/marketing/TickIcon.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import slackIcon from '@/assets/images/slack.png';
 import teamsIcon from '@/assets/images/teams.png';
+import googleWorkspaceIcon from '@/assets/images/google-workspace.svg';
 import PageRain from '@/components/marketing/PageRain.vue';
 import '@/assets/vfx.css';
 
@@ -692,7 +691,7 @@ const FAQS = [
   },
   {
     q: 'What are the Freemium limits?',
-    a: 'Freemium is free for 30 days and covers 5 IPs only. Each uploaded report must be less than 1 MB. It works straight in Slack or Teams, with no web client.',
+    a: 'Freemium is free for 30 days and covers 5 IPs only. Each uploaded report must be less than 1 MB. It works straight in Slack or Microsoft Teams, with no web client. Google Workspace is coming soon.',
   },
   {
     q: 'Can I mix Management Only and Management + Testing?',
@@ -706,7 +705,7 @@ const percent = (used, limit) => `${Math.min(100, (used / limit) * 100)}%`;
 
 export default {
   name: 'PricingShowcase',
-  components: { PageRain, MatrixRain, TickIcon },
+  components: { PageRain, TickIcon },
   props: {
     freemiumLocked: { type: Boolean, default: false },
     managementLocked: { type: Boolean, default: false },
@@ -726,6 +725,7 @@ export default {
       markIcon,
       slackIcon,
       teamsIcon,
+      googleWorkspaceIcon,
       faqs: FAQS,
       openFaq: 0,
       plan: 'mgmt',
@@ -970,8 +970,8 @@ export default {
 .vfx .t tbody tr:hover td, .vfx .t tbody tr:hover th {background:rgba(45,212,191,.04)}
 .vfx .qbtn {cursor:pointer;width:40px;height:40px;border-radius:10px;border:1px solid rgba(45,212,191,.35);background:#0A0618;color:#2DD4BF;font:700 18px Inter,sans-serif}
 .vfx .qbtn:hover {background:rgba(45,212,191,.12)}
-.vfx .chip {cursor:pointer;font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:999px;border:1px dashed rgba(45,212,191,.45);background:transparent;color:#C9C3DE}
-.vfx .chip:hover {border-style:solid;color:#FFFFFF}
+.vfx .chip {cursor:pointer;font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:999px;border:1px dashed rgba(45,212,191,.45);background:transparent;color:var(--vfc9c3de,#C9C3DE)}
+.vfx .chip:hover {border-style:solid;color:var(--vfffffff,#FFFFFF)}
 .vfx .cnt {animation:cnt .4s cubic-bezier(.2,.8,.2,1.2)}
 @keyframes cnt{from{transform:translateY(8px);opacity:.3}}
 .vfx .float {animation:float 5s ease-in-out infinite}

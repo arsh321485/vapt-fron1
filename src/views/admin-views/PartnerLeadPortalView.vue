@@ -1,13 +1,12 @@
 <template>
   <div>
-    <Header />
+    <Header ref="pageHeader" />
 
     <main class="vfx" style="position: relative; isolation: isolate">
       <PageRain />
 
       <!-- HERO -->
       <section class="g" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(45,212,191,.12)">
-        <MatrixRain aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45" />
         <div class="scan"></div>
         <div style="position: relative; max-width: 1260px; margin: 0 auto; padding: 84px 24px 70px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
           <div class="up" style="flex: 1 1 560px; min-width: 0">
@@ -32,12 +31,12 @@
 
       <section style="position: relative; max-width: 980px; margin: 0 auto; padding: 70px 24px 100px; display: flex; flex-direction: column; gap: 24px">
         <!-- PARTNER VERIFICATION -->
-        <div style="position: relative; border: 1px solid rgba(45,212,191,.3); background: #0E0920; border-radius: 22px; padding: 30px; overflow: hidden">
+        <div class="lc" style="position: relative; border: 1px solid rgba(45,212,191,.3); background: #0E0920; border-radius: 22px; padding: 30px; overflow: hidden">
           <div class="scan"></div>
           <div style="position: relative; display: flex; align-items: center; gap: 14px">
             <div style="position: relative; width: 52px; height: 52px; flex: none">
               <span class="spin" style="position: absolute; inset: 0; border-radius: 14px; border: 1px dashed #2DD4BF"></span>
-              <div style="position: absolute; inset: 6px; border-radius: 10px; background: #241447; display: flex; align-items: center; justify-content: center">
+              <div class="dz" style="position: absolute; inset: 6px; border-radius: 10px; background: #241447; display: flex; align-items: center; justify-content: center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="1.8" aria-hidden="true">
                   <rect x="5" y="10" width="14" height="10" rx="2" />
                   <path d="M8 10V7a4 4 0 018 0v3" />
@@ -58,7 +57,7 @@
                   v-model="verifyEmailInput"
                   type="email"
                   placeholder="you@partnercompany.com"
-                  class="fi"
+                  class="lc2 fi"
                   :aria-invalid="!!verifyError"
                   style="flex: 1 1 220px; min-width: 0; font: 15px Inter, sans-serif; color: #FFFFFF; background: #0B0718; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 14px"
                   @input="verifyError = ''"
@@ -78,7 +77,7 @@
         </div>
 
         <!-- LEAD FORM (after verification) -->
-        <div v-if="isVerified" class="tb" style="position: relative; border: 1px solid rgba(45,212,191,.3); background: linear-gradient(180deg, #0E0920, #0B0718); border-radius: 22px; padding: 30px; box-shadow: 0 0 60px rgba(45,212,191,.08)">
+        <div v-if="isVerified" class="lc tb" style="position: relative; border: 1px solid rgba(45,212,191,.3); background: linear-gradient(180deg, #0E0920, #0B0718); border-radius: 22px; padding: 30px; box-shadow: 0 0 60px rgba(45,212,191,.08)">
           <div class="shim" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 22px 22px 0 0"></div>
           <form novalidate @submit.prevent="submitLead">
             <div class="steps-row" style="display: grid; gap: 8px">
@@ -101,31 +100,31 @@
                 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                   <label class="lf" style="grid-column: 1 / -1">
                     <span class="ll">Lead Company Name</span>
-                    <input v-model="lead.companyName" type="text" placeholder="Enterprise Logic Corp" class="fi" />
+                    <input v-model="lead.companyName" type="text" placeholder="Enterprise Logic Corp" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Contact Name</span>
-                    <input v-model="lead.contactName" type="text" placeholder="Robert Smith" class="fi" />
+                    <input v-model="lead.contactName" type="text" placeholder="Robert Smith" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Job Title</span>
-                    <input v-model="lead.jobTitle" type="text" placeholder="Chief Information Security Officer" class="fi" />
+                    <input v-model="lead.jobTitle" type="text" placeholder="Chief Information Security Officer" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Email</span>
-                    <input v-model="lead.email" type="email" placeholder="r.smith@enterprise.com" class="fi" />
+                    <input v-model="lead.email" type="email" placeholder="r.smith@enterprise.com" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Phone</span>
-                    <input v-model="lead.phone" type="tel" placeholder="+44 20 7946 0000" class="fi" />
+                    <input v-model="lead.phone" type="tel" placeholder="+44 20 7946 0000" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Website</span>
-                    <input v-model="lead.website" type="url" placeholder="https://www.enterprise-logic.com" class="fi" />
+                    <input v-model="lead.website" type="url" placeholder="https://www.enterprise-logic.com" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Country</span>
-                    <select v-model="lead.country" class="fi">
+                    <select v-model="lead.country" class="lc2 fi">
                       <option v-for="c in countries" :key="c" :value="c" style="background: #0E0920">{{ c }}</option>
                     </select>
                   </label>
@@ -141,31 +140,31 @@
                 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
                   <label class="lf">
                     <span class="ll">Product or Service of Interest</span>
-                    <select v-model="lead.product" class="fi">
+                    <select v-model="lead.product" class="lc2 fi">
                       <option v-for="p in products" :key="p" :value="p" style="background: #0E0920">{{ p }}</option>
                     </select>
                   </label>
                   <label class="lf">
                     <span class="ll">Lead Status</span>
-                    <select v-model="lead.status" class="fi">
+                    <select v-model="lead.status" class="lc2 fi">
                       <option v-for="s in statuses" :key="s" :value="s" style="background: #0E0920">{{ s }}</option>
                     </select>
                   </label>
                   <label class="lf" style="grid-column: 1 / -1">
                     <span class="ll">Use Case / Need</span>
-                    <textarea v-model="lead.useCase" rows="3" placeholder="Describe the specific problem or regulatory requirement driving this interest..." class="fi" style="resize: vertical"></textarea>
+                    <textarea v-model="lead.useCase" rows="3" placeholder="Describe the specific problem or regulatory requirement driving this interest..." class="lc2 fi" style="resize: vertical"></textarea>
                   </label>
                   <label class="lf">
                     <span class="ll">Estimated Deal Value ($)</span>
-                    <input v-model="lead.dealValue" type="number" min="0" placeholder="50000" class="fi" />
+                    <input v-model="lead.dealValue" type="number" min="0" placeholder="50000" class="lc2 fi" />
                   </label>
                   <label class="lf">
                     <span class="ll">Expected Close Date</span>
-                    <input v-model="lead.closeDate" type="date" class="fi" style="color-scheme: dark" />
+                    <input v-model="lead.closeDate" type="date" class="lc2 fi"  />
                   </label>
                   <label class="lf" style="grid-column: 1 / -1">
                     <span class="ll">Notes</span>
-                    <textarea v-model="lead.notes" rows="2" placeholder="Any additional context for the sales team..." class="fi" style="resize: vertical"></textarea>
+                    <textarea v-model="lead.notes" rows="2" placeholder="Any additional context for the sales team..." class="lc2 fi" style="resize: vertical"></textarea>
                   </label>
                   <label style="grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #C9C3DE; cursor: pointer">
                     <input v-model="consent1" type="checkbox" style="margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #2DD4BF" />
@@ -190,13 +189,14 @@
     </main>
 
     <Footer />
+    <ThreatRadar @check="$refs.pageHeader.openAdminSignUpModal()" />
   </div>
 </template>
 
 <script>
 import Header from '@/components/admin-component/Header.vue';
 import Footer from '@/components/admin-component/Footer.vue';
-import MatrixRain from '@/components/marketing/MatrixRain.vue';
+import ThreatRadar from '@/components/marketing/ThreatRadar.vue';
 import PageRain from '@/components/marketing/PageRain.vue';
 import markIcon from '@/assets/images/vaptfix-mark.svg';
 import '@/assets/vfx.css';
@@ -205,7 +205,7 @@ const STEP_TITLES = ['Lead Information', 'Opportunity Details'];
 
 export default {
   name: 'PartnerLeadPortalView',
-  components: { Header, Footer, MatrixRain, PageRain },
+  components: { ThreatRadar, Header, Footer, PageRain },
   data() {
     return {
       markIcon,
@@ -293,12 +293,12 @@ export default {
 
 <style scoped>
 .vfx .lf { display: flex; flex-direction: column; gap: 7px; }
-.vfx .ll { font-size: 13px; font-weight: 600; color: #E9E5F5; }
+.vfx .ll { font-size: 13px; font-weight: 600; color: var(--vfe9e5f5, #E9E5F5); }
 .vfx .fi {
   box-sizing: border-box;
   width: 100%;
   font: 15px Inter, sans-serif;
-  color: #FFFFFF;
+  color: var(--vfffffff, #FFFFFF);
   background: #0B0718;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 10px;
@@ -307,5 +307,6 @@ export default {
 .vfx .fi:focus { outline: none; border-color: #2DD4BF !important; box-shadow: 0 0 0 3px rgba(45, 212, 191, .2); }
 .vfx .fi::placeholder { color: #6B6585; }
 .vfx .fi[aria-invalid='true'] { border-color: #EF4444 !important; }
+html.vf-light .vfx .fi { border-color: rgba(15, 23, 42, .16); }
 .vfx .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 </style>

@@ -23,7 +23,13 @@ export const MARKETING_PATHS = [
   '/partner',
   '/partner-lead-portal',
   '/live',
+  '/nvidia-inception',
   '/experience',
+  '/privacy',
+  '/terms',
+  '/support',
+  '/dpa',
+  '/sub-processors',
 ];
 
 export function isMarketingPath(path) {

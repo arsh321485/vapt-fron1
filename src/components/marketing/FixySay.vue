@@ -1,6 +1,6 @@
 <template>
-  <div :class="['fx-say', sayClass]" :style="bubbleStyle">
-    <span aria-hidden="true" style="position: absolute; left: -8px; top: 26px; width: 14px; height: 14px; background: #1A1038; border-left: 1px solid rgba(45,212,191,.45); border-bottom: 1px solid rgba(45,212,191,.45); transform: rotate(45deg)"></span>
+  <div :class="['lc2 fx-say', sayClass]" :style="bubbleStyle">
+    <span class="lc ar" aria-hidden="true" style="position: absolute; left: -8px; top: 26px; width: 14px; height: 14px; background: #1A1038; border-left: 1px solid rgba(45,212,191,.45); border-bottom: 1px solid rgba(45,212,191,.45); transform: rotate(45deg)"></span>
     <span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #5EEAD4; margin-bottom: 4px">FIXY</span>
     <slot />
   </div>
